@@ -1,0 +1,12 @@
+$spacers: (0: 0, 1: .25rem, 2: .5rem, 3: 1rem, 4: 1.5rem, 5: 3rem)
+$properties: (m: margin, p: padding)
+$sides: (t: top, b: bottom, l: left, r: right)
+
+@each $key, $value in $spacers
+    @each $abbr, $prop in $properties
+        .#{$abbr}-#{$key}
+            #{$prop}: $value
+
+        @each $s, $side in $sides
+            .#{$abbr}#{$s}-#{$key}
+                #{$prop}-#{$side}: $value

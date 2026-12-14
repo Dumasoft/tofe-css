@@ -1,0 +1,66 @@
+@use '../tools/mixins' as *
+
+.zone-document-upload
+    display: flex
+    align-items: center
+    gap: 14px
+    margin-bottom: 10px
+    padding: 14px 16px
+    background: white
+    border: 1px solid var(--border)
+    border-radius: 10px
+
+    .icon
+        flex-shrink: 0
+
+    .rounded-icon
+        +square-box
+        background: var(--background-input)
+        color: #888
+        &.blue
+            background: #E6F1FB
+            color: #0C447C
+
+    .info-document
+        flex: 1
+        min-width: 0
+        line-height: 1.25
+        p
+            margin: 0
+            padding: 0
+        b
+            font-size: 16px
+            font-weight: 500
+            color: var(--secondary-color)
+        .info
+            font-size: 14px
+            color: #999
+        b, .info
+            display: block
+            overflow: hidden
+            text-overflow: ellipsis
+            white-space: nowrap
+
+    .upload-document
+        flex-shrink: 0
+
+    .btn--upload
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        height: 34px
+        margin: 0
+        padding: 0 14px
+        border: 1px solid var(--border)
+        border-radius: 8px
+        background: #fff
+        color: var(--principal-color)
+        font-size: 14px
+        font-weight: 500
+        line-height: 1
+        cursor: pointer
+        transition: background .15s, color .15s, border-color .15s
+        &:hover
+            background: var(--principal-color)
+            color: #fff
+            border-color: var(--principal-color)

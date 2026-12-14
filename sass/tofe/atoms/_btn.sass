@@ -67,14 +67,14 @@
         color: white
         transition: background-color 500ms linear
         &:hover, &:focus
-            background-color: darkred
+            background-color: color-mix(in srgb, var(--gray-button), black 10%)
             transition: background-color 500ms linear
     &--blue
         background-color: var(--blue-button)
         color: white
         transition: background-color 500ms linear
         &:hover, &:focus
-            background-color: darkred
+            background-color: color-mix(in srgb, var(--blue-button), black 10%)
             transition: background-color 500ms linear
     &--book
         border-radius: .5rem

@@ -15,9 +15,140 @@
     &--red-duma
         background: var(--red-duma)
         color: white
+    &--book
+        border-radius: 10px
+        font-size: .8rem
+        line-height: 20px
+        min-height: 20px
+        min-width: 20px
+        vertical-align: middle
+        text-align: center
+        padding: 5px 10px
+        box-sizing: border-box
+        margin-right: 20px
+        &.gray
+            background: #F4F4F2
+            color: #9CA3AF
+        &.yellow
+            background: #FAEEDA
+            color: #854F0B
+        &.green
+            background: #E1F5EE
+            color: #0F6E56
+        &.blue
+            background: #E6F1FB
+            color: #185FA5
+        &.red
+            background: #FCEBEB
+            color: #A32D2D
 
 .circle-color
     width: 15px
     height: 15px
     border-radius: 50%
+
+.book-section
+    background: white
+    border: 1px solid var(--border)
+    border-radius: 10px
+    padding: 14px 16px
+    margin-bottom: 10px
+    display: flex
+    align-items: center
+    gap: 14px
+
+    & .icon
+        display: flex
+        align-items: center
+        justify-content: center
+        flex-shrink: 0
+        width: 34px
+        height: 34px
+        border-radius: 8px
+        background: var(--background-input)
+        color: #888
+        font-size: 15px
+
+    & .info
+        display: flex
+        flex-direction: column
+        flex: 1
+        line-height: 1.25
+        & b
+            font-weight: 500
+            color: var(--secondary-color)
+            font-size: 16px
+        & span
+            font-size: 14px
+            color: #999
+
+    & input[type="checkbox"]
+        position: absolute
+        width: 0
+        height: 0
+        margin: 0
+        opacity: 0
+        pointer-events: none
+
+    & input[type="checkbox"] + label.track
+        display: block
+        float: none
+        position: relative
+        flex-shrink: 0
+        box-sizing: border-box
+        width: 42px !important
+        min-width: 0 !important
+        height: 24px !important
+        margin: 0 !important
+        padding: 0 !important
+        background: #d4d4d4
+        border-radius: 24px
+        cursor: pointer
+        transition: background .18s
+        &::before
+            content: '' !important
+            position: absolute !important
+            top: 3px !important
+            left: 3px !important
+            width: 18px !important
+            height: 18px !important
+            margin: 0 !important
+            border: none !important
+            border-radius: 50% !important
+            background: #fff !important
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .2) !important
+            transform: none !important
+            transition: transform .18s
+        &::after
+            content: none !important
+
+    & input[type="checkbox"]:checked + label.track
+        background: var(--principal-color)
+        &::before
+            content: '' !important
+            transform: translateX(18px) !important
+
+    & .download
+        display: flex
+        align-items: center
+        justify-content: center
+        flex-shrink: 0
+        width: 34px
+        height: 34px
+        border-radius: 8px
+        border: 1px solid var(--border)
+        background: #fff
+        color: var(--principal-color)
+        text-decoration: none
+        font-size: 15px
+        transition: background .15s, color .15s, border-color .15s
+        &:hover
+            background: var(--principal-color)
+            color: #fff
+            border-color: var(--principal-color)
+
+
+
+
+
 
