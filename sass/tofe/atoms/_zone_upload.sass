@@ -64,3 +64,34 @@
             background: var(--principal-color)
             color: #fff
             border-color: var(--principal-color)
+
+// Imagen con botón para cambiarla (ImageUploadWidget: avatar del perfil, portada del libro)
+.zone-image-upload
+    position: relative
+    display: inline-block
+    & img
+        display: block
+        max-width: 100%
+        &:not([src])
+            display: none
+    & label
+        display: flex
+        align-items: center
+        justify-content: center
+        position: absolute
+        right: 10px
+        bottom: 10px
+        width: 44px
+        height: 44px
+        border: 2px solid white
+        border-radius: 50%
+        background: var(--principal-color)
+        color: white
+        font-size: 1.1rem
+        cursor: pointer
+        transition: background .15s
+        &:hover
+            background: var(--secondary-color)
+    // Sin imagen solo queda el botón
+    & img:not([src]) + label
+        position: static
