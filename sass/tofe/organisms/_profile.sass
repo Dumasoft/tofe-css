@@ -17,31 +17,39 @@
     &--content
         display: grid
         grid-template-columns: 300px calc(100% - 300px)
+    // Pestañas de la cuenta: mismos colores que el menú lateral y las migas
     &--tabs
-        margin-bottom: 1.5rem
-        border-bottom: 1px solid #e2e2e2
+        margin-bottom: 2rem
+        border-bottom: 1px solid var(--border)
         & ul
             display: flex
             flex-wrap: wrap
-            gap: .5rem
+            gap: 1.5rem
             margin: 0
             padding: 0
             list-style: none
         & li
+            padding: 0
             list-style: none
             & a
                 display: inline-flex
                 align-items: center
-                gap: .5rem
-                padding: .75rem 1rem
+                gap: .6rem
+                margin-bottom: -1px
+                padding: .9rem .2rem
                 border-bottom: 3px solid transparent
-                color: inherit
+                font-size: 1rem
+                color: var(--text-breadcrumb)
                 text-decoration: none
+                transition: color .2s, border-color .2s
+                & i
+                    color: var(--principal-color)
                 &:hover
-                    border-bottom-color: #e2e2e2
+                    color: var(--secondary-color)
             &.active a
-                border-bottom-color: currentColor
-                font-weight: bold
+                border-bottom-color: var(--principal-color)
+                font-weight: 700
+                color: var(--secondary-color)
     &--actions
         margin: 30px 0
     .profile--header
