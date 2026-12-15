@@ -18,21 +18,31 @@ body .container
         display: grid
         place-items: center
         &--bookriders
+            padding: 2rem 1rem
+            & .form
+                width: 100%
+                max-width: 550px
             & .card
+                width: 100%
                 font-size: 14px
+                background-color: white
+                border: 1px solid var(--border)
+                border-radius: 12px
+                padding: 2rem 2.5rem
                 &--header
                     text-align: center
+                    margin-bottom: 1.5rem
                     & svg
-                        width: 4.9rem
+                        width: 2rem
                     h1
-                        font-size: 35px
-                        margin: 30px 0
+                        font-size: 26px
+                        margin: 12px 0 6px
                     h2
                         font-family: var(--regular-font), sans-serif
-                &--body, &--footer
-                    width: 100%
-                    max-width: 400px
-                    margin: 0 auto
+                        font-size: 15px
+                        font-weight: normal
+                        color: var(--text-breadcrumb)
+                        margin: 0
                 &--footer
                     justify-content: center
                     align-content: center
@@ -43,6 +53,40 @@ body .container
                         font-family: var(--bold-font), sans-serif
                         text-decoration: underline !important
                         text-underline-offset: 4px
+                // Ayuda y errores de cada campo: texto pequeño junto al campo, en vez del bloque rojo común
+                & .helptext
+                    display: block
+                    margin-top: 4px
+                    font-size: 12px
+                    color: var(--text-breadcrumb)
+                & .errorlist
+                    margin: 0
+                    padding: 0
+                    background-color: transparent
+                    color: var(--red)
+                    font-size: 12px
+                    // Errores generales del formulario (credenciales, demasiados intentos): recuadro suave
+                    &.nonfield
+                        margin-bottom: 1rem
+                        padding: 10px 12px
+                        border-radius: 8px
+                        background-color: color-mix(in srgb, var(--red) 10%, white)
+                & input[aria-invalid="true"]
+                    border-color: var(--red)
+                // Campos pintados uno a uno (registro): separación entre campos y filas de dos columnas
+                & .form-field
+                    margin-bottom: 1rem
+                & .form-row
+                    display: grid
+                    grid-template-columns: repeat(2, minmax(0, 1fr))
+                    gap: 12px
+                // Fila de "Recuérdame" y "¿Has olvidado la contraseña?" del login
+                & .flex--space
+                    display: flex
+                    flex-wrap: wrap
+                    justify-content: space-between
+                    align-items: center
+                    gap: 8px
         &--hispt, &--dumasoft
             min-height: 100vh
             & .card
@@ -109,3 +153,10 @@ body .container
                 & button
                     width: 100%
 
+
+@media screen and (max-width: 47.5rem)
+    body .container--login--bookriders .card
+        padding: 1.5rem 1.25rem
+        & .form-row
+            grid-template-columns: minmax(0, 1fr)
+            gap: 0
