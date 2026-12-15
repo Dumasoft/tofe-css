@@ -68,6 +68,33 @@
     &--icon
         font-size: 32px
 
+// Planes de la cuenta del usuario
+.plans
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+    gap: 1.5rem
+    margin-top: 1.5rem
+    &--card
+        display: flex
+        flex-direction: column
+        gap: .75rem
+        padding: 1.5rem
+        border: 1px solid #e2e2e2
+        border-radius: 12px
+        background: #fff
+        &--current
+            border: 2px solid currentColor
+        & h2
+            margin: 0
+        & ul
+            flex: 1
+            margin: 0
+            padding-left: 1.2rem
+        & span, & button
+            align-self: flex-start
+        & span
+            font-weight: bold
+
 @media screen and (max-width: 48rem)
     .pricing
         grid-template-columns: 1fr
