@@ -74,13 +74,15 @@
         max-width: 100%
         &:not([src])
             display: none
-    & label
+    // Con más peso que `.module label` del admin, que también lo pinta dentro de los formularios
+    & &--button
         display: flex
         align-items: center
         justify-content: center
         position: absolute
         right: 10px
         bottom: 10px
+        margin: 0
         width: 44px
         height: 44px
         border: 2px solid white
@@ -93,5 +95,5 @@
         &:hover
             background: var(--secondary-color)
     // Sin imagen solo queda el botón
-    & img:not([src]) + label
+    & img:not([src]) + &--button
         position: static
