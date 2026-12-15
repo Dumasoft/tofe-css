@@ -18,7 +18,6 @@
         display: grid
         grid-template-columns: 300px calc(100% - 300px)
         margin-bottom: 2rem
-    // Pestañas de la cuenta: mismos colores que el menú lateral y las migas
     &--tabs
         margin-bottom: 2rem
         border-bottom: 1px solid var(--border)
@@ -53,11 +52,12 @@
                 color: var(--secondary-color)
     &--actions
         margin: 30px 0
-    // Los planes de la cuenta usan las tarjetas de precios de la home, con menos aire alrededor
     & .pricing
         padding: 2.5rem 0 0
         &--card
             min-height: 0
+    & .library--header
+        align-items: center
     .profile--header
         padding: 0 0 30px 0
 

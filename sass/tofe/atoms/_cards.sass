@@ -80,6 +80,14 @@
         border-bottom: 1px solid var(--border, #CCCCCC)
         &:hover
             background: rgba(89, 194, 181, .05)
+    & .card:has(> .card__avatar)
+        grid-template-columns: auto 1fr auto
+    & .card__avatar
+        width: 56px
+        height: 56px
+        border: 1px solid var(--border)
+        border-radius: 50%
+        object-fit: cover
     & .card__title
         margin: 0
         padding: 0
@@ -102,7 +110,6 @@
         align-items: center
         gap: .4rem
         margin-top: .6rem
-        // Insignias de color y estrellas que pintan las columnas con su propio HTML
         & .badge--book
             align-self: center
             margin: 0
