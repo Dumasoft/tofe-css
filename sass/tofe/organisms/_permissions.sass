@@ -1,0 +1,84 @@
+// Tabla de permisos (grupos y usuarios del admin): un desplegable por aplicación, una fila por modelo y
+// una columna por acción
+.permissions
+    display: grid
+    flex: 1
+    gap: .5rem
+    &__app
+        border: 1px solid var(--border)
+        border-radius: 8px
+        background: white
+        overflow: hidden
+    &__title
+        display: flex
+        align-items: center
+        gap: .75rem
+        padding: .75rem 1rem
+        cursor: pointer
+        list-style: none
+        font-family: var(--bold-font), sans-serif
+        color: var(--secondary-color)
+        &::-webkit-details-marker
+            display: none
+        &::after
+            font-family: var(--fontawesome-font), sans-serif
+            font-weight: 900
+            font-size: .625rem
+            content: "\f054"
+            color: var(--text-breadcrumb)
+            transition: transform .2s ease
+    &__app[open] &__title::after
+        transform: rotate(90deg)
+    &__count
+        margin-left: auto
+        font-family: var(--regular-font), sans-serif
+        font-size: .8125rem
+        white-space: nowrap
+        color: var(--text-breadcrumb)
+    &__table
+        width: 100%
+        border-collapse: collapse
+        // Sin el fondo de las cabeceras ni las filas de dos colores de las tablas. Las reglas generales de tablas
+        // (normalize y container) llevan !important en el fondo, el relleno y la letra: aquí también hace falta
+        & thead
+            background: none
+        & tr
+            background: none !important
+        & th, & td
+            padding: .5rem .75rem !important
+            border: 0
+            border-top: 1px solid var(--border)
+            vertical-align: middle
+        & thead th
+            background: none
+            font-size: .75rem !important
+            font-weight: 600 !important
+            text-transform: none
+            text-align: center
+            color: var(--text-breadcrumb)
+        & tbody th
+            text-align: left
+            font-size: .875rem !important
+            color: var(--secondary-color)
+        & td
+            width: 4.5rem
+            text-align: center
+        & input
+            width: 1.1rem
+            height: 1.1rem
+            margin: 0
+            accent-color: var(--principal-color)
+            cursor: pointer
+    // En móvil, columnas de acción estrechas y sin relleno para que quepan las cuatro junto al nombre
+    @media screen and (max-width: 47.5rem)
+        &__title
+            padding: .75rem
+        &__table
+            & th, & td
+                padding: .5rem 0 !important
+            & thead th
+                font-size: .6875rem !important
+            & tbody th
+                padding: .5rem .75rem !important
+            & td
+                width: 3rem

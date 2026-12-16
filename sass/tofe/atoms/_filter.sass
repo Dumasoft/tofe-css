@@ -1,8 +1,11 @@
 .filter
     &--items
         display: flex
-        height: 36px
+        height: 40px
     &--input
+        // Misma altura que el botón de buscar (btn--book)
+        height: 40px !important
+        box-sizing: border-box !important
         width: 180px !important
         border: 1px solid var(--border) !important
         padding: .5rem !important
@@ -11,5 +14,85 @@
         border-radius: 10px !important
         background: transparent !important
         color: black !important
+        font-size: .9rem !important
         &:focus
             border: 1px solid var(--principal-color) !important
+    &--bar
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        gap: .5rem
+        margin: 0 0 1rem
+    &--dropdown
+        position: relative
+        & > summary
+            list-style: none
+            &::-webkit-details-marker
+                display: none
+        &[open] .filter--button i
+            transform: rotate(180deg)
+    &--button
+        display: inline-flex
+        align-items: center
+        gap: .4rem
+        padding: .35rem .8rem
+        border: 1px solid var(--border)
+        border-radius: 999px
+        background: white
+        font-size: .85rem
+        color: #55505A
+        cursor: pointer
+        user-select: none
+        &:hover
+            border-color: var(--principal-color)
+        & i
+            font-size: .65rem
+            color: var(--text-breadcrumb)
+            transition: transform .2s
+    &--active .filter--button
+        border-color: var(--principal-color)
+        background: rgba(89, 194, 181, .1)
+        color: var(--secondary-color)
+    &--menu
+        position: absolute
+        top: calc(100% + .3rem)
+        left: 0
+        z-index: 20
+        min-width: 200px
+        max-height: 320px
+        overflow-y: auto
+        padding: .4rem 0
+        background: white
+        border: 1px solid var(--border)
+        border-radius: 10px
+        box-shadow: 0 6px 20px rgba(0, 0, 0, .08)
+    &--option
+        display: block
+        padding: .4rem 1rem
+        font-size: .85rem
+        white-space: nowrap
+        color: var(--color-web-text) !important
+        &:hover
+            background: rgba(89, 194, 181, .08)
+    &--selected
+        font-weight: 700
+        color: var(--principal-color) !important
+    &--clear
+        font-size: .85rem
+        color: var(--text-breadcrumb) !important
+        &:hover
+            color: var(--principal-color) !important
+
+// En móvil el desplegable ocupa el ancho de la barra de filtros, bajo el filtro pulsado, para no salirse por la derecha
+@media screen and (max-width: 47.5rem)
+    .filter
+        &--bar
+            position: relative
+        &--dropdown
+            position: static
+        &--menu
+            top: auto
+            left: 0
+            right: 0
+            min-width: 0
+            margin-top: .3rem

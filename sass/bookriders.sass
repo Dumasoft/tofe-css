@@ -1,3 +1,12 @@
+// La fuente del tema. El admin y el login ya la traen en sus CSS; la web pública solo carga este y tofe
+@font-face
+    font-family: "nunito-regular"
+    src: url("../fonts/NunitoSans-Regular.ttf")
+
+@font-face
+    font-family: "nunito-bold"
+    src: url("../fonts/NunitoSans-Bold.ttf")
+
 body, html
     height: 100%
 
@@ -74,3 +83,40 @@ html
             --yellow-pastel: #FADEA0
             --blue-button: #349BE8
             --gray-button: #9E989D
+
+// La columna de un campo no crece con lo que lleva dentro: select2 fija por código el ancho de su selector y el nombre
+// de un adjunto no se parte. Este CSS se carga antes que tofe, por eso div.book-field y no .book-field
+div.book-field
+    grid-template-columns: minmax(0, 1fr)
+
+// En móvil la cabecera necesita sitio para el logo y sus dos botones (menú lateral y opciones)
+@media screen and (max-width: 47.5rem)
+    header .menu
+        padding: 0 1rem
+    // Cabecera de los listados: el buscador ocupa todo el ancho y el botón de añadir pasa debajo. Este CSS se carga
+    // antes que tofe, por eso div.library--header y no .library--header
+    div.library--header
+        grid-template-columns: 1fr
+        gap: .75rem
+        & .filter--items label
+            flex: 1
+        & .filter--input
+            width: 100% !important
+        // Un buscador en el hueco del botón (Buscar amigos) también ocupa todo el ancho
+        & .library--add:has(.filter--items)
+            margin-left: 0
+    // Formularios: menos relleno en la tarjeta, el selector de un campo relacionado a todo el ancho con sus botones
+    // debajo, y los botones de guardar en varias filas sin partir su texto
+    div.content-admin-book
+        padding: 1.25rem
+    div.edition-flow
+        padding: 0
+    form .related-widget-wrapper
+        gap: .5rem
+        & .select2-container
+            flex-basis: 100% !important
+            margin-right: 0
+    div.submit--admin
+        flex-wrap: wrap
+        & .btn
+            white-space: nowrap

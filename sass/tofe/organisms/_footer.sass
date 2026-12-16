@@ -57,36 +57,69 @@
             color: var(--red-duma)
         & p
             font-size: .8rem
+    // Pie de la web pública de BookRiders: la ola, la marca y tres columnas de enlaces, y abajo el copyright
     &--bookriders
-        & svg
+        margin-top: auto
+        font-weight: normal
+        & > svg
+            display: block
             width: 100%
+            height: auto
         & .content
+            margin-top: -1px
+            padding: 3.5rem 1.5rem 2rem
             background-color: var(--secondary-color)
-            margin-top: -5px
-            min-height: 100px
+            color: rgba(255, 255, 255, .7)
+        & a
+            color: rgba(255, 255, 255, .7)
+            font-size: .875rem
+            text-decoration: none
+            &:hover
+                color: white
+        & .footer--columns
             display: grid
-            place-items: center
-            color: white
-            padding-top: 3.10rem
-            padding-bottom: 5.60rem
+            grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr))
+            gap: 2.5rem
+            max-width: 67rem
+            margin: 0 auto
+            padding-bottom: 2.5rem
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        & .footer--brand
             & svg
-                width: 242px
-                text-align: center
-                margin-bottom: 1.8rem
+                width: 11rem
+                margin-bottom: 1rem
+            & p
+                max-width: 17rem
+                margin: 0
+                font-size: .875rem
+                line-height: 1.6
+        & .footer--column
+            & h2
+                margin: 0 0 1rem
+                color: white
+                font-size: .75rem
+                letter-spacing: .08em
+                text-transform: uppercase
             & ul
-                list-style: none
+                display: grid
+                gap: .625rem
                 margin: 0
                 padding: 0
-                text-align: center
-                & li
-                    margin: 1rem
+                list-style: none
+        & .footer--bottom
+            display: flex
+            flex-wrap: wrap
+            justify-content: space-between
+            gap: 1rem
+            max-width: 67rem
+            margin: 0 auto
+            padding-top: 1.5rem
+            font-size: .8125rem
+            & span
+                display: inline
             & a
-                color: white
-                font-size: .9rem
-            & .design
-                margin-top: 5.60rem
-                & a
-                    font-family: var(--bold-font), sans serif
+                font-family: var(--bold-font), sans-serif
+                font-size: .8125rem
     &--copyright
         display: grid
         grid-template-columns: 55px 100px
@@ -107,3 +140,14 @@
         gap: 2rem
         & span
             justify-self: end
+
+
+@media screen and (max-width: 47.5rem)
+    .footer--bookriders
+        & .content
+            padding: 2.5rem 1.25rem 1.5rem
+        & .footer--columns
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+            gap: 2rem 1.5rem
+        & .footer--brand
+            grid-column: 1 / -1

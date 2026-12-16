@@ -58,6 +58,35 @@
         align-items: center
     .profile--header
         padding: 0 0 30px 0
+    &--qr
+        display: inline-block
+        padding: 1rem
+        border: 1px solid var(--border)
+        border-radius: 12px
+        background: white
+        & svg
+            display: block
+            width: 200px
+            height: 200px
+    &--secret
+        padding: .2rem .5rem
+        border-radius: 8px
+        background: var(--background-input)
+        word-break: break-all
+    &--codes
+        display: grid
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr))
+        gap: .8rem
+        margin: 1rem 0 2rem
+        & code
+            padding: .8rem 1rem
+            border: 1px solid var(--border)
+            border-radius: 8px
+            background: var(--background-input)
+            font-family: monospace
+            font-size: 1rem
+            letter-spacing: .1em
+            text-align: center
 
 .image-profile
     display: block
@@ -79,3 +108,20 @@
     width: 280px
     & .btn
         width: 280px
+
+// En móvil: la foto encima de los datos y las pestañas en una sola fila que se desliza
+@media screen and (max-width: 47.5rem)
+    .profile
+        &--content
+            grid-template-columns: 1fr
+            gap: 1.5rem
+        &--tabs ul
+            position: relative
+            flex-wrap: nowrap
+            gap: 1.25rem
+            overflow-x: auto
+            scrollbar-width: none
+        &--tabs li a
+            white-space: nowrap
+    .image-profile img, .upload-file-label, .button-upload-image, .button-upload-image .btn
+        max-width: 100%

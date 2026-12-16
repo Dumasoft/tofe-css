@@ -158,6 +158,107 @@
                         color: white !important
 
 
+
+// Menú lateral del admin de BookRiders (Dumasoft sigue con .menu--lateral). Fijo al hacer scroll, con los
+// títulos de sección y los iconos de las opciones alineados en la misma columna. Es un popover: en escritorio
+// se anulan los estilos del navegador para que siempre se vea; en móvil se abre desde la cabecera.
+.sidebar-menu
+    display: block
+    position: sticky
+    inset: auto
+    top: 0
+    max-height: 100vh
+    overflow-y: auto
+    box-sizing: border-box
+    width: 17rem
+    height: auto
+    margin: 0
+    padding: 1.5rem .75rem 2rem
+    border: 0
+    background: none
+    color: inherit
+    list-style: none
+    @media screen and (max-width: 47.5rem)
+        &:not(:popover-open)
+            display: none
+        &:popover-open
+            position: fixed
+            inset: 0 auto 0 0
+            height: 100dvh
+            max-height: none
+            max-width: 85vw
+            background: white
+            box-shadow: 0 0 24px rgba(0, 0, 0, .15)
+        &::backdrop
+            background: var(--background-modal)
+    &__section, &__item
+        margin: 0
+        padding: 0
+        list-style: none
+        font-size: .875rem
+        line-height: 1.25rem
+    &__section + &__section, &__item + &__item
+        margin-top: .125rem
+    &__title
+        display: flex
+        align-items: center
+        justify-content: space-between
+        gap: .5rem
+        padding: .5rem .75rem
+        border-radius: 8px
+        cursor: pointer
+        list-style: none
+        font-family: var(--bold-font), sans-serif
+        color: var(--secondary-color)
+        transition: background-color .15s ease
+        &::-webkit-details-marker
+            display: none
+        &::after
+            font-family: var(--fontawesome-font), sans-serif
+            font-weight: 900
+            font-size: .625rem
+            content: "\f054"
+            color: var(--text-breadcrumb)
+            transition: transform .2s ease
+        &:hover
+            background-color: var(--background-web)
+    & details[open] &__title::after
+        transform: rotate(90deg)
+    &__items
+        margin: 0
+        padding: 0 0 .5rem
+        list-style: none
+    &__item
+        & > a
+            display: flex
+            align-items: center
+            gap: .75rem
+            padding: .5rem .75rem
+            border-radius: 8px
+            color: var(--color-web-text)
+            text-decoration: none
+            transition: background-color .15s ease, color .15s ease
+            & i
+                width: 1rem
+                flex-shrink: 0
+                text-align: center
+                color: var(--text-breadcrumb)
+                transition: color .15s ease
+            &:hover
+                background-color: color-mix(in srgb, var(--principal-color) 12%, transparent)
+                color: var(--secondary-color)
+                & i
+                    color: var(--principal-color)
+        &.active > a
+            background-color: var(--principal-color)
+            color: white
+            font-family: var(--bold-font), sans-serif
+            & i
+                color: white
+    & a:focus-visible, &__title:focus-visible
+        outline: 2px solid var(--principal-color)
+        outline-offset: 2px
+
 .menu--movil
     background-color: var(--principal-color)
     border-top: 1px solid #373a36
@@ -216,3 +317,6 @@ details[open] .menu-section-title::after
             display: none
         &--smarthphone
             display: block
+            // Los iconos de la cabecera, en fila (BookRiders tiene dos: menú lateral y opciones)
+            &.o-list--horizontal
+                display: flex

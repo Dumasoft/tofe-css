@@ -66,6 +66,10 @@
     &--current
         border: 2px solid var(--principal-color)
 
+    // El botón de cambiar de plan, separado de lo que incluye
+    &--card > .btn
+        margin: .5rem 0 1rem
+
     &--basic
         & .pricing--icon
             color: #9E989D
@@ -81,3 +85,43 @@
 @media screen and (max-width: 48rem)
     .pricing
         grid-template-columns: 1fr
+
+// Comparación del plan actual con el nuevo antes de cambiar, con el nuevo resaltado. Las reglas generales de
+// tablas (normalize y container) llevan !important en el fondo, el relleno y la letra: aquí también hace falta
+.plan-change
+    width: 100%
+    margin: 1.5rem 0
+    border: 1px solid var(--border)
+    border-radius: 8px
+    border-collapse: separate
+    border-spacing: 0
+    overflow: hidden
+    & thead
+        background: none
+    & tr
+        background: none !important
+    & th, & td
+        padding: .75rem 1rem !important
+        border: 0
+        vertical-align: middle
+        text-align: left
+    & tbody tr > *
+        border-top: 1px solid var(--border)
+    & thead th
+        font-size: .75rem !important
+        font-weight: 600 !important
+        text-transform: none
+        color: var(--text-breadcrumb)
+    & tbody th
+        font-size: .875rem !important
+        color: var(--text-breadcrumb)
+    & td
+        font-size: .9375rem !important
+        color: var(--secondary-color)
+    & tr > :last-child
+        background: color-mix(in srgb, var(--principal-color) 8%, white) !important
+    & thead th:last-child
+        color: var(--principal-color)
+    @media screen and (max-width: 47.5rem)
+        & th, & td
+            padding: .625rem .5rem !important

@@ -47,41 +47,8 @@
     height: 15px
     border-radius: 50%
 
-.book-section
-    background: white
-    border: 1px solid var(--border)
-    border-radius: 10px
-    padding: 14px 16px
-    margin-bottom: 10px
-    display: flex
-    align-items: center
-    gap: 14px
-
-    & .icon
-        display: flex
-        align-items: center
-        justify-content: center
-        flex-shrink: 0
-        width: 34px
-        height: 34px
-        border-radius: 8px
-        background: var(--background-input)
-        color: #888
-        font-size: 15px
-
-    & .info
-        display: flex
-        flex-direction: column
-        flex: 1
-        line-height: 1.25
-        & b
-            font-weight: 500
-            color: var(--secondary-color)
-            font-size: 16px
-        & span
-            font-size: 14px
-            color: #999
-
+// Interruptor de las casillas (CustomCheckbox): en una book-section o junto a su texto (.book-check)
+.book-section, .book-check
     & input[type="checkbox"]
         position: absolute
         width: 0
@@ -127,6 +94,41 @@
         &::before
             content: '' !important
             transform: translateX(18px) !important
+
+.book-section
+    background: white
+    border: 1px solid var(--border)
+    border-radius: 10px
+    padding: 14px 16px
+    margin-bottom: 10px
+    display: flex
+    align-items: center
+    gap: 14px
+
+    & .icon
+        display: flex
+        align-items: center
+        justify-content: center
+        flex-shrink: 0
+        width: 34px
+        height: 34px
+        border-radius: 8px
+        background: var(--background-input)
+        color: #888
+        font-size: 15px
+
+    & .info
+        display: flex
+        flex-direction: column
+        flex: 1
+        line-height: 1.25
+        & b
+            font-weight: 500
+            color: var(--secondary-color)
+            font-size: 16px
+        & span
+            font-size: 14px
+            color: #999
 
     & .download
         display: flex

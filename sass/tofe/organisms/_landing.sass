@@ -1,0 +1,443 @@
+// Web pública de BookRiders: cabecera con su menú, secciones del inicio, recorrido, maqueta de la app y llamada
+// final. Clases propias (landing), así no cambia nada en Dumasoft ni en HISPT.
+
+$landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .08)
+
+// Cabecera: el usuario y el botón del menú, que abre una tarjeta (popover) debajo
+.landing-header__actions
+    display: flex
+    gap: .25rem
+    & button
+        display: flex
+        align-items: center
+        padding: 0 10px
+        color: var(--secondary-color)
+        font-size: 1.5rem
+        cursor: pointer
+        &:hover
+            color: var(--principal-color)
+
+.landing-menu
+    position: fixed
+    inset: 4.5rem 2.5rem auto auto
+    box-sizing: border-box
+    width: 13rem
+    margin: 0
+    padding: .75rem
+    border: 1px solid #E5E7EB
+    border-radius: 1rem
+    background: white
+    box-shadow: $landing-shadow
+    &:popover-open
+        display: flex
+        flex-direction: column
+        gap: .125rem
+    & > a
+        padding: .5rem .625rem
+        border-radius: .5rem
+        color: var(--secondary-color)
+        font-size: .875rem
+        text-decoration: none
+        &:hover
+            background: #F3F4F6
+    &__footer
+        margin-top: .5rem
+        padding-top: .75rem
+        border-top: 1px solid #E5E7EB
+
+.landing
+    color: var(--secondary-color)
+    &__hero
+        padding: 3rem 1.5rem 0
+        text-align: center
+    &__section
+        box-sizing: border-box
+        max-width: 70rem
+        margin: 0 auto
+        padding: 6rem 1.5rem 0
+        text-align: center
+        scroll-margin-top: 1rem
+    &__star
+        display: inline-block
+        width: 2.75rem
+        margin-bottom: 1.5rem
+        & svg
+            display: block
+            width: 100%
+            fill: var(--secondary-color)
+    &__title
+        max-width: 40rem
+        margin: 0 auto 1rem
+        font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem)
+        line-height: 1.25
+        color: var(--secondary-color)
+        &--hero
+            max-width: 46rem
+            font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem)
+            line-height: 1.15
+    &__lead
+        max-width: 34rem
+        margin: 0 auto 1.75rem
+        font-size: 1.0625rem
+        line-height: 1.6
+        color: var(--text-breadcrumb)
+    // Los botones de la portada y de la llamada final, a su tamaño (en tofe .btn es flex y ocuparía todo el ancho)
+    &__hero > .btn, & .landing-cta .btn
+        display: inline-flex
+        padding: 0 1.5rem
+    &__illustration
+        max-width: 40rem
+        margin: 3.5rem auto 0
+        & svg
+            display: block
+            width: 100%
+            height: auto
+    &__highlight
+        color: var(--principal-color)
+    & .presentation-grid
+        margin-top: 3rem
+        text-align: left
+    & .pricing
+        padding-bottom: 0
+        text-align: left
+    & .pricing--plus
+        box-shadow: 0 24px 48px -24px rgba(26, 45, 60, .3)
+
+// Recorrido: un cohete, una línea de puntos con una tarjeta por paso y una estrella al final. La línea va en
+// la columna izquierda ($landing-line: su centro) y el bloque entero se centra en la página.
+$landing-line: 1.25rem
+
+.landing-steps
+    display: grid
+    justify-items: start
+    width: fit-content
+    max-width: 100%
+    margin: 5rem auto 0
+    text-align: left
+    &__rocket, &__end
+        width: $landing-line * 2
+        text-align: center
+    &__rocket
+        font-size: 2.25rem
+        transform: rotate(-45deg)
+        --fa-secondary-opacity: .3
+    &__end svg
+        width: 1.75rem
+        fill: var(--secondary-color)
+    &__list
+        position: relative
+        display: grid
+        gap: 1.5rem
+        margin: 0
+        padding: 2rem 0
+        list-style: none
+        &::before
+            content: ""
+            position: absolute
+            inset: 0 auto 0 calc(#{$landing-line} - 3px)
+            width: 6px
+            background: radial-gradient(circle, var(--secondary-color) 2px, transparent 2.5px) center top / 6px 16px repeat-y
+        & li
+            position: relative
+            margin-left: $landing-line * 2 + 1.5rem
+            padding: 1rem 1.25rem
+            border-radius: 1rem
+            background: white
+            box-shadow: $landing-shadow
+            font-size: .95rem
+            line-height: 1.5
+            &::before
+                content: ""
+                position: absolute
+                top: 50%
+                left: calc(-#{$landing-line + 1.5rem} - 7px)
+                width: 14px
+                height: 14px
+                margin-top: -7px
+                border-radius: 50%
+                background: var(--secondary-color)
+                box-shadow: 0 0 0 6px var(--background-web)
+
+// Maqueta del listado de Mis libros, dibujada con HTML (sections/home_app.html)
+.landing-app
+    max-width: 60rem
+    margin: 3rem auto 0
+    overflow: hidden
+    border-radius: 1rem
+    background: white
+    box-shadow: 0 0 0 1px rgba(26, 45, 60, .06), 0 40px 80px -32px rgba(26, 45, 60, .4)
+    text-align: left
+    font-size: .8125rem
+    &__bar
+        display: flex
+        align-items: center
+        height: 3rem
+        padding: 0 1.25rem
+        background: var(--menu-dark)
+        color: white
+        & svg
+            width: 7.5rem
+    &__icons
+        display: flex
+        gap: 1rem
+        margin-left: auto
+        font-size: .875rem
+    &__body
+        display: grid
+        grid-template-columns: 12rem minmax(0, 1fr)
+    &__menu
+        display: flex
+        flex-direction: column
+        gap: .125rem
+        padding: 1.25rem .75rem
+        border-right: 1px solid #EEE
+        & b
+            margin: .75rem .5rem .25rem
+            font-size: .75rem
+            &:first-child
+                margin-top: 0
+        & span
+            display: flex
+            align-items: center
+            gap: .625rem
+            padding: .4rem .625rem
+            border-radius: .5rem
+            color: #6B7280
+            & i
+                width: 1rem
+                text-align: center
+        & .is-active
+            background: var(--principal-color)
+            color: white
+    &__main
+        padding: 1.25rem 1.5rem 1.5rem
+        background: var(--background-web)
+    &__toolbar
+        display: flex
+        align-items: center
+        gap: .5rem
+        margin-bottom: 1rem
+    &__search
+        width: 10rem
+        padding: .5rem .75rem
+        border: 1px solid #D9D9D9
+        border-radius: .5rem
+        background: white
+        color: var(--text-breadcrumb)
+    &__button
+        padding: .5rem .875rem
+        border-radius: .5rem
+        background: var(--secondary-color)
+        color: white
+        &--add
+            margin-left: auto
+            background: var(--principal-color)
+    &__books
+        padding: 0 1.25rem
+        border-radius: .75rem
+        background: white
+    &__book
+        display: grid
+        grid-template-columns: 3.25rem minmax(0, 1fr) auto
+        align-items: center
+        gap: 1rem
+        padding: 1rem 0
+        & + &
+            border-top: 1px solid #EEE
+    &__cover
+        display: flex
+        align-items: flex-end
+        box-sizing: border-box
+        aspect-ratio: 2 / 3
+        padding: .3rem
+        border-radius: .25rem
+        box-shadow: inset 3px 0 0 rgba(0, 0, 0, .15)
+        color: white
+        font-family: var(--bold-font), sans-serif
+        font-size: .45rem
+        line-height: 1.2
+        &--navy
+            background: var(--secondary-color)
+        &--red
+            background: var(--red-duma)
+        &--teal
+            background: var(--principal-color)
+    &__data
+        display: grid
+        gap: .125rem
+        & strong
+            font-size: .95rem
+    &__stars
+        color: var(--principal-color)
+        letter-spacing: .1em
+    &__author
+        color: var(--text-breadcrumb)
+    &__meta
+        color: var(--principal-color)
+        font-size: .75rem
+    &__status
+        padding: .2rem .625rem
+        border: 1px solid #E5E7EB
+        border-radius: 999px
+        color: #6B7280
+        font-size: .75rem
+        &--read
+            border-color: var(--principal-color)
+            color: var(--principal-color)
+
+// Llamada final: una tarjeta con el emblema que se monta sobre la ola del pie (el pie le deja sitio arriba)
+.landing-cta
+    position: relative
+    z-index: 1
+    margin-bottom: -9rem
+    padding: 9rem 1.5rem 0
+    &__card
+        position: relative
+        max-width: 40rem
+        margin: 0 auto
+        padding: 5.5rem 2.5rem 2.75rem
+        border-radius: 1.5rem
+        background: white
+        box-shadow: 0 30px 60px -30px rgba(26, 45, 60, .35)
+        text-align: center
+    &__emblem
+        position: absolute
+        top: 0
+        left: 50%
+        box-sizing: border-box
+        width: 8rem
+        height: 8rem
+        padding: .75rem
+        border-radius: 50%
+        background: var(--secondary-color)
+        box-shadow: 0 0 0 .5rem white
+        transform: translate(-50%, -50%)
+        & svg
+            display: block
+            width: 100%
+            height: 100%
+
+// Páginas legales del pie (privacidad, aviso legal y cookies): enlaces a las tres y una tarjeta con el texto
+.legal-page
+    box-sizing: border-box
+    width: 100%
+    max-width: 48rem
+    margin: 0 auto
+    padding: 2rem 1.5rem 4rem
+    color: var(--secondary-color)
+    &__nav
+        display: flex
+        justify-content: center
+        gap: .25rem
+        margin-bottom: 1.5rem
+        & a
+            padding: .5rem 1rem
+            border-radius: 999px
+            color: var(--secondary-color)
+            font-size: .875rem
+            text-decoration: none
+            &:hover
+                background: #E9EAEB
+            &[aria-current="page"]
+                background: var(--secondary-color)
+                color: white
+    &__card
+        padding: 3rem
+        border: 1px solid #E5E7EB
+        border-radius: 1.5rem
+        background: white
+        font-size: .9375rem
+        line-height: 1.7
+        & h1
+            margin: 0
+            font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem)
+            line-height: 1.2
+        & h2
+            margin: 2.25rem 0 .75rem
+            font-size: 1.125rem
+        & p, & ul
+            margin: 0 0 1rem
+        & ul
+            padding-left: 1.25rem
+            & li + li
+                margin-top: .5rem
+        & a
+            color: var(--principal-color)
+    &__updated
+        color: var(--text-breadcrumb)
+        font-size: .875rem
+    // Ficha del titular y lista de cookies: bloques con el nombre a la izquierda y el texto a la derecha
+    &__owner, &__cookies
+        display: grid
+        margin: 0 0 1rem
+        border: 1px solid #E5E7EB
+        border-radius: .75rem
+        & dt
+            font-family: var(--bold-font), sans-serif
+        & dd
+            margin: 0
+    &__owner
+        grid-template-columns: 7rem minmax(0, 1fr)
+        gap: .5rem 1rem
+        padding: 1rem 1.25rem
+    &__cookies
+        & > div
+            display: grid
+            grid-template-columns: 7rem minmax(0, 1fr)
+            gap: .25rem 1rem
+            padding: 1rem 1.25rem
+            & + div
+                border-top: 1px solid #E5E7EB
+        & dd
+            grid-column: 2
+            & + dd
+                color: var(--text-breadcrumb)
+                font-size: .875rem
+
+.landing + .footer--bookriders .content
+    padding-top: 12rem
+
+@media screen and (max-width: 47.5rem)
+    // El logo, más pequeño para que no se junte con los botones
+    .landing-header .logo svg
+        width: 10rem
+    .landing-menu
+        inset: 4rem 1rem auto auto
+    .landing
+        &__hero
+            padding-top: 2rem
+        &__section
+            padding: 4rem 1.25rem 0
+        &__lead
+            font-size: 1rem
+    .landing-app
+        &__body
+            grid-template-columns: minmax(0, 1fr)
+        &__menu
+            display: none
+        &__main
+            padding: 1rem
+        &__search
+            flex: 1
+            width: auto
+        &__button--add
+            display: none
+        &__books
+            padding: 0 1rem
+        &__book
+            grid-template-columns: 3rem minmax(0, 1fr)
+        &__status
+            grid-column: 2
+            justify-self: start
+    .landing-cta
+        padding-top: 7rem
+        &__card
+            padding: 5rem 1.5rem 2rem
+    .legal-page
+        padding: 1.5rem 1rem 3rem
+        &__card
+            padding: 1.75rem 1.25rem
+        &__owner, &__cookies > div
+            grid-template-columns: minmax(0, 1fr)
+        &__cookies dd
+            grid-column: 1
