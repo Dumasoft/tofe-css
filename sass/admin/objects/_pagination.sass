@@ -1,4 +1,6 @@
-.paginator
+// .paginator es la de Django; .pagination--bookriders, la de BookRiders (admin/pagination.html), que no usa la clase de
+// Django porque sus estilos (changelists.css) pisan el fondo y el color de los enlaces
+.paginator, .pagination--bookriders
     border-bottom: none !important
     border-top: none !important
     background: transparent !important
@@ -22,3 +24,14 @@
         &:hover
             background-color: #1A2D3C
 
+.pagination--bookriders
+    & a, & span
+        // En móvil encogen para caber en una fila, pero siguen siendo cuadrados
+        height: auto
+        aspect-ratio: 1
+        color: white
+        font-family: var(--bold-font), sans-serif
+        font-size: 16px
+        text-decoration: none
+    & a:hover
+        opacity: .85
