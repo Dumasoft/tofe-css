@@ -88,7 +88,7 @@ $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .0
     &__illustration
         max-width: 40rem
         margin: 3.5rem auto 0
-        & svg
+        & img
             display: block
             width: 100%
             height: auto
@@ -103,9 +103,13 @@ $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .0
     & .pricing--plus
         box-shadow: 0 24px 48px -24px rgba(26, 45, 60, .3)
 
-// Recorrido: un cohete, una línea de puntos con una tarjeta por paso y una estrella al final. La línea va en
-// la columna izquierda ($landing-line: su centro) y el bloque entero se centra en la página.
+// Recorrido: un cohete, puntos con una tarjeta por paso y una estrella al final. Los puntos van en la columna
+// izquierda ($landing-line: su centro) y el bloque entero se centra en la página.
 $landing-line: 1.25rem
+$landing-gap: 2.5rem
+// Espacio entre la última tarjeta y la estrella: así el último punto pequeño queda a la misma distancia que los
+// demás. Por arriba es menor, porque en el diseño el cohete va más pegado al primer punto
+$landing-end: $landing-gap + 1.75rem
 
 .landing-steps
     display: grid
@@ -117,26 +121,35 @@ $landing-line: 1.25rem
     &__rocket, &__end
         width: $landing-line * 2
         text-align: center
-    &__rocket
-        font-size: 2.25rem
-        transform: rotate(-45deg)
-        --fa-secondary-opacity: .3
+    &__rocket svg
+        display: block
+        width: 2.25rem
+        margin: 0 auto
     &__end svg
         width: 1.75rem
         fill: var(--secondary-color)
+    // Como en el diseño, puntos sueltos: uno grande a la altura de cada paso y uno pequeño en cada hueco, también
+    // entre el cohete y el primer paso y entre el último y la estrella. Las imágenes las da la plantilla con su
+    // ruta en static (--landing-dot y --landing-dot-big)
     &__list
         position: relative
         display: grid
-        gap: 1.5rem
+        gap: $landing-gap
         margin: 0
-        padding: 2rem 0
+        padding: $landing-gap + .5rem 0 $landing-end
         list-style: none
-        &::before
+        & li::after, &::after
             content: ""
             position: absolute
-            inset: 0 auto 0 calc(#{$landing-line} - 3px)
+            left: calc(#{$landing-line} - 3px)
             width: 6px
-            background: radial-gradient(circle, var(--secondary-color) 2px, transparent 2.5px) center top / 6px 16px repeat-y
+            height: 7px
+            background: var(--landing-dot) center / contain no-repeat
+        & li::after
+            top: calc(#{$landing-gap} / -2 - 3.5px)
+            left: calc(-#{$landing-line + 1.5rem} - 3px)
+        &::after
+            bottom: calc(#{$landing-end} - #{$landing-gap} / 2 - 3.5px)
         & li
             position: relative
             margin-left: $landing-line * 2 + 1.5rem
@@ -150,13 +163,11 @@ $landing-line: 1.25rem
                 content: ""
                 position: absolute
                 top: 50%
-                left: calc(-#{$landing-line + 1.5rem} - 7px)
-                width: 14px
-                height: 14px
-                margin-top: -7px
-                border-radius: 50%
-                background: var(--secondary-color)
-                box-shadow: 0 0 0 6px var(--background-web)
+                left: calc(-#{$landing-line + 1.5rem} - 6px)
+                width: 12px
+                height: 12px
+                margin-top: -6px
+                background: var(--landing-dot-big) center / contain no-repeat
 
 // Maqueta del listado de Mis libros, dibujada con HTML (sections/home_app.html)
 .landing-app
@@ -295,7 +306,7 @@ $landing-line: 1.25rem
         position: relative
         max-width: 40rem
         margin: 0 auto
-        padding: 5.5rem 2.5rem 2.75rem
+        padding: 6.5rem 2.5rem 2.75rem
         border-radius: 1.5rem
         background: white
         box-shadow: 0 30px 60px -30px rgba(26, 45, 60, .35)
@@ -304,15 +315,10 @@ $landing-line: 1.25rem
         position: absolute
         top: 0
         left: 50%
-        box-sizing: border-box
-        width: 8rem
-        height: 8rem
-        padding: .75rem
-        border-radius: 50%
-        background: var(--secondary-color)
-        box-shadow: 0 0 0 .5rem white
+        width: 9rem
+        height: 9rem
         transform: translate(-50%, -50%)
-        & svg
+        & img
             display: block
             width: 100%
             height: 100%
@@ -432,7 +438,7 @@ $landing-line: 1.25rem
     .landing-cta
         padding-top: 7rem
         &__card
-            padding: 5rem 1.5rem 2rem
+            padding: 6.5rem 1.5rem 2rem
     .legal-page
         padding: 1.5rem 1rem 3rem
         &__card

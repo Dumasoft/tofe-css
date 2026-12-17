@@ -1,19 +1,82 @@
 .profile
     & .fa-infinity
         color: var(--principal-color)
-    &--icon
-        background: var(--secondary-color)
-        color: white
-        padding: 10px
-        width: 20px
-        text-align: center
-    &--info
-        margin-bottom: 10px
+    // Icono de los datos: un cuadrado redondeado con el tono de la marca y el icono a dos colores. Con .profile
+    // delante para que no lo pisen el ancho y la altura de línea de Font Awesome, que se carga después
+    .profile &--icon
         display: grid
-        grid-gap: 1rem
-        grid-template-columns: 40px calc(100% - 40px - 1rem)
+        flex: none
+        place-items: center
+        width: 2.5rem
+        height: 2.5rem
+        border-radius: .75rem
+        background: color-mix(in srgb, var(--principal-color) 14%, white)
+        font-size: 1.05rem
+        line-height: 1
+    &--icon, &--stat i
+        --fa-primary-color: var(--secondary-color)
+        --fa-secondary-color: var(--principal-color)
+        --fa-secondary-opacity: 1
+    &--info
+        display: flex
         align-items: center
-        font-weight: 100
+        gap: .9rem
+        margin-bottom: .75rem
+        color: var(--secondary-color)
+        & a
+            color: var(--principal-color)
+            font-weight: 700
+    // Totales (libros, artículos y notas): una tarjeta por cada uno con la cifra destacada
+    &--stats
+        display: grid
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+        gap: .75rem
+        max-width: 30rem
+        margin-top: 1.5rem
+    &--stat
+        display: grid
+        gap: .1rem
+        padding: 1rem 1.1rem
+        border-radius: 12px
+        background: var(--background-web)
+        & i
+            margin-bottom: .5rem
+            font-size: 1.25rem
+        & strong
+            font-size: 1.5rem
+            line-height: 1.1
+            color: var(--secondary-color)
+        & span
+            font-size: .85rem
+            color: var(--text-breadcrumb)
+    &--biography h2
+        margin-bottom: .5rem
+    // Estado de la verificación en dos pasos: gris si está desactivada, con el tono de la marca si está activada
+    &--status
+        display: flex
+        align-items: center
+        gap: 1rem
+        margin: 1rem 0 1.5rem
+        padding: 1rem 1.25rem
+        border-radius: 12px
+        background: var(--background-web)
+        & .profile--icon
+            background: white
+            --fa-primary-color: var(--text-breadcrumb)
+            --fa-secondary-color: var(--text-breadcrumb)
+            --fa-secondary-opacity: .4
+        & p
+            margin: 0
+            line-height: 1.5
+        & strong
+            display: block
+            color: var(--secondary-color)
+        &--on
+            background: color-mix(in srgb, var(--principal-color) 12%, white)
+            & .profile--icon
+                --fa-primary-color: var(--secondary-color)
+                --fa-secondary-color: var(--principal-color)
+                --fa-secondary-opacity: 1
     &--content
         display: grid
         grid-template-columns: 300px calc(100% - 300px)

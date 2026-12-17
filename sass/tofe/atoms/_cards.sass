@@ -132,6 +132,8 @@
         & i
             margin-right: .2rem
             color: var(--principal-color, #59C2B5)
+    & .card__form
+        margin: .75rem 0 0
     & .card__actions
         & a
             font-size: 1.25rem
@@ -139,3 +141,16 @@
             &:hover
                 color: var(--principal-color, #59C2B5)
 
+
+// En móvil: las filas a ras del título de la página y el título algo más pequeño, para que los nombres largos no
+// ocupen tres líneas
+@media screen and (max-width: 47.5rem)
+    .card-list
+        & .card
+            gap: .85rem
+            padding: 1rem 0
+        & .card__avatar
+            width: 48px
+            height: 48px
+        & .card__title
+            font-size: 1.05rem
