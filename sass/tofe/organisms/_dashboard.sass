@@ -57,6 +57,9 @@
         display: grid
         grid-template-columns: 280px auto
         margin-bottom: 2rem
+        // Los cambios para cuando la tarjeta no cabe al lado de la ilustración dependen del ancho de la sección
+        // (con o sin menú lateral), no del de la pantalla: ver el @container del final
+        container-type: inline-size
     &--resume
         h1
             font-size: 1.5rem
@@ -141,3 +144,21 @@
                 & svg
                     width: 11px
 
+// Sin sitio para la tarjeta al lado: la ilustración pasa a ser una franja encima y la tarjeta ocupa todo el ancho
+@container (max-width: 52rem)
+    .dashboard--resume
+        & > svg
+            position: static
+            grid-column: 1 / -1
+            width: 100%
+            height: 11rem
+            border-radius: 20px 20px 0 0
+        & .resume
+            grid-column: 1 / -1
+            border-radius: 0 0 20px 20px
+            padding: 1.5rem 1.25rem
+
+// En el móvil, notas y amigos en dos columnas (los libros siguen en tres, con portadas más pequeñas)
+@container (max-width: 30rem)
+    .dashboard--resume .resume--grid:not(.three)
+        grid-template-columns: repeat(2, 1fr)

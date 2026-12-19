@@ -132,9 +132,14 @@
         & i
             margin-right: .2rem
             color: var(--principal-color, #59C2B5)
-    & .card__form
-        margin: .75rem 0 0
     & .card__actions
+        display: flex
+        align-items: center
+        gap: 1rem
+        & form
+            margin: 0
+        & .btn
+            gap: .4rem
         & a
             font-size: 1.25rem
             color: var(--text-breadcrumb, #9E989D)
@@ -154,3 +159,11 @@
             height: 48px
         & .card__title
             font-size: 1.05rem
+        // El botón se queda en su icono para no estrechar el nombre
+        & .card__actions
+            gap: .75rem
+            & .btn
+                width: 40px
+                padding: 0
+                & span
+                    display: none

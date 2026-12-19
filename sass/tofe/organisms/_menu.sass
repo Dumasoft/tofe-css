@@ -320,3 +320,70 @@ details[open] .menu-section-title::after
             // Los iconos de la cabecera, en fila (BookRiders tiene dos: menú lateral y opciones)
             &.o-list--horizontal
                 display: flex
+
+
+// Cabecera compacta de Dumasoft: barra más baja, logo y enlaces más pequeños y alineados con el contenido
+// (.o-container). Clase propia para que la cabecera de BookRiders y HISPT no cambie.
+.menu.menu--compact
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1.5rem
+    height: 3.5rem
+    padding: 0 max(1rem, calc((100% - 1140px) / 2 + 1rem))
+    & .logo
+        display: flex
+        align-items: center
+        & svg
+            width: 9.5rem
+            height: auto
+            padding: 0
+    & .menu--desktop
+        align-items: center
+        gap: .25rem
+        margin: 0 0 0 auto
+        & li
+            height: auto
+    & .menu--desktop a
+        padding: .4375rem .875rem
+        border-radius: 999px
+        color: #fff
+        font-size: .9375rem
+        line-height: 1.2
+        text-decoration: none
+        transition: background-color .15s ease
+        &:hover, &:focus-visible
+            background-color: rgba(255, 255, 255, .16)
+            color: #fff
+        &[aria-current="page"]
+            background-color: rgba(255, 255, 255, .22)
+    & .menu--smarthphone i
+        font-size: 1.25rem
+    @media screen and (max-width: 47.5rem)
+        & .menu--desktop
+            display: none
+
+// Desplegable de móvil a juego con la cabecera compacta de Dumasoft. El JS solo cambia su display
+.menu--movil.menu--movil-compact
+    z-index: 10
+    // El texto de los enlaces queda alineado con el logo (.25rem + .75rem de relleno)
+    padding: .5rem .25rem .75rem
+    border-top: 1px solid rgba(255, 255, 255, .2)
+    box-shadow: 0 8px 16px rgba(26, 45, 60, .12)
+    & ul
+        display: flex
+        flex-direction: column
+        gap: .125rem
+        & li a
+            padding: .625rem .75rem
+            border-radius: .5rem
+            color: #fff
+            font-size: 1rem
+            line-height: 1.25
+            text-decoration: none
+            transition: background-color .15s ease
+            &:hover, &:focus-visible
+                background-color: rgba(255, 255, 255, .16)
+                color: #fff
+            &[aria-current="page"]
+                background-color: rgba(255, 255, 255, .22)
