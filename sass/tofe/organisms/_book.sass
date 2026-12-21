@@ -118,6 +118,10 @@ body:has(.errornote-custom)
         background: none
 
 .book-field
+    // Textos sin espacios (el resumen de la contraseña de un usuario, valores de solo lectura): se parten para no
+    // desbordar en móvil
+    & .readonly, & bdi
+        overflow-wrap: anywhere
     &.has-error
         & input
             border: 1px solid red
@@ -245,6 +249,9 @@ div.book-options
             position: static
             width: 10rem
             margin: 0 auto
+    // Dos fechas con hora (flatpickr de Dumasoft) no caben en la misma fila: una debajo de otra
+    .book-line--inline > .book-field:has(.flatpickr)
+        flex-basis: 100%
     .book-row
         padding: 1rem 0
         & .content-admin-book
