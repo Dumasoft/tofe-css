@@ -1,0 +1,339 @@
+// Panel de la portada del admin de Dumasoft (apps/dashboard): saludo, cifras, gráfica de tareas,
+// tareas pendientes y últimos mensajes. Las tarjetas siguen el estilo de las de la web (catálogo, contacto).
+
+$panel-border: #E6E8EB
+$panel-soft: #F7F8FA
+$panel-text: #555A5F
+$panel-muted: #8A9099
+$panel-shadow: 0 1px 2px rgba(26, 45, 60, .04), 0 4px 16px rgba(26, 45, 60, .05)
+
+.admin-panel
+    display: flex
+    flex-direction: column
+    gap: 1.5rem
+    max-width: 1200px
+    padding: .5rem 0 2rem
+    color: $panel-text
+    font-family: var(--regular-font), sans-serif
+
+    // Saludo
+    &__eyebrow
+        margin: 0 0 .375rem
+        color: var(--principal-color)
+        font-size: .75rem
+        font-weight: 600
+        letter-spacing: .12em
+        text-transform: uppercase
+        &::first-letter
+            text-transform: uppercase
+    &__title
+        margin: 0
+        padding: 0
+        color: var(--secondary-color)
+        font-family: var(--bold-font), sans-serif
+        font-size: 1.875rem
+        line-height: 1.2
+    &__lead
+        margin: .375rem 0 0
+        font-size: 1rem
+
+    // Cifras
+    &__stats
+        display: grid
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        gap: 1rem
+        @media screen and (max-width: 64rem)
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+    &__stat
+        display: grid
+        grid-template-columns: auto 1fr
+        grid-template-areas: "icon value" "icon label"
+        align-items: center
+        column-gap: 1rem
+        padding: 1.125rem 1.25rem
+        border: 1px solid $panel-border
+        border-radius: 1rem
+        background: white
+        box-shadow: $panel-shadow
+        text-decoration: none
+        transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease
+        &:hover, &:focus-visible
+            border-color: color-mix(in srgb, var(--principal-color) 40%, $panel-border)
+            box-shadow: 0 8px 24px rgba(26, 45, 60, .08)
+            transform: translateY(-2px)
+        &:focus-visible
+            outline: 2px solid var(--principal-color)
+            outline-offset: 2px
+        // En móvil el icono va encima: al lado no deja sitio al texto
+        @media screen and (max-width: 30rem)
+            grid-template-columns: 1fr
+            grid-template-areas: "icon" "value" "label"
+            row-gap: .25rem
+            padding: 1rem
+            & .admin-panel__stat-icon
+                width: 2.5rem
+                height: 2.5rem
+                margin-bottom: .375rem
+                font-size: 1.0625rem
+    &__stat-icon
+        grid-area: icon
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 3rem
+        height: 3rem
+        border-radius: .875rem
+        background: color-mix(in srgb, var(--principal-color) 10%, white)
+        color: var(--principal-color)
+        font-size: 1.25rem
+    &__stat-value
+        grid-area: value
+        color: var(--secondary-color)
+        font-family: var(--bold-font), sans-serif
+        font-size: 1.75rem
+        font-weight: 600
+        line-height: 1.1
+    &__stat-label
+        grid-area: label
+        color: $panel-text
+        font-size: .875rem
+
+    // Tarjetas: gráfica a todo el ancho; tareas y mensajes, en dos columnas
+    &__grid
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 1rem
+        @media screen and (max-width: 64rem)
+            grid-template-columns: minmax(0, 1fr)
+    &__card
+        display: flex
+        flex-direction: column
+        min-width: 0
+        padding: 1.25rem 1.25rem 1rem
+        border: 1px solid $panel-border
+        border-radius: 1rem
+        background: white
+        box-shadow: $panel-shadow
+        &--chart
+            grid-column: 1 / -1
+    &__card-header
+        display: flex
+        align-items: flex-start
+        justify-content: space-between
+        gap: 1rem
+        margin-bottom: .75rem
+    &__card-title
+        margin: 0
+        padding: 0
+        background: none
+        color: var(--secondary-color)
+        font-family: var(--bold-font), sans-serif
+        // admin.css fija los h2 a 24px con !important
+        font-size: 1.0625rem !important
+        font-weight: 600
+        text-transform: none
+        letter-spacing: 0
+    &__card-subtitle
+        margin: .125rem 0 0
+        color: $panel-muted
+        font-size: .8125rem
+    &__more
+        flex-shrink: 0
+        padding: .375rem .75rem
+        border-radius: 999px
+        background: $panel-soft
+        color: var(--secondary-color)
+        font-size: .8125rem
+        font-weight: 600
+        text-decoration: none
+        transition: background-color .15s ease, color .15s ease
+        &:hover, &:focus-visible
+            background: color-mix(in srgb, var(--principal-color) 12%, white)
+            color: var(--principal-color)
+
+    // Gráfica
+    &__totals
+        display: flex
+        gap: 1.5rem
+        margin: 0
+    &__total
+        & dt
+            display: flex
+            align-items: center
+            gap: .375rem
+            color: $panel-muted
+            font-size: .75rem
+            &::before
+                content: ""
+                width: .5rem
+                height: .5rem
+                border-radius: 50%
+        & dd
+            margin: 0
+            color: var(--secondary-color)
+            font-family: var(--bold-font), sans-serif
+            font-size: 1.25rem
+            font-weight: 600
+        &--created dt::before
+            background: var(--secondary-color)
+        &--done dt::before
+            background: var(--principal-color)
+    &__chart
+        min-height: 260px
+        margin: 0 -.5rem
+
+    // Tareas pendientes
+    &__tasks, &__messages
+        margin: 0
+        padding: 0
+        list-style: none
+        & li
+            margin: 0
+            padding: 0
+            list-style: none
+    // Doble clase: el reset de los li de la lista (.admin-panel__tasks li) no debe quitarle el relleno
+    &__tasks &__task
+        display: grid
+        grid-template-columns: auto minmax(0, 1fr) auto
+        align-items: center
+        gap: .75rem
+        padding: .625rem 0
+        border-top: 1px solid $panel-border
+        transition: opacity .2s ease
+        &:first-child
+            border-top: 0
+        &.is-done
+            opacity: .45
+            & .admin-panel__task-title
+                text-decoration: line-through !important
+    &__check
+        position: relative
+        display: flex
+        cursor: pointer
+        & input
+            position: absolute
+            opacity: 0
+            width: 100%
+            height: 100%
+            margin: 0
+            cursor: pointer
+        & input:focus-visible + .admin-panel__checkmark
+            outline: 2px solid var(--principal-color)
+            outline-offset: 2px
+        & input:checked + .admin-panel__checkmark
+            border-color: var(--principal-color)
+            background: var(--principal-color)
+            color: white
+    &__checkmark
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 1.25rem
+        height: 1.25rem
+        border: 1.5px solid #C9CDD3
+        border-radius: .375rem
+        color: transparent
+        font-size: .6875rem
+        transition: background-color .15s ease, border-color .15s ease
+    &__task-title
+        overflow: hidden
+        color: var(--secondary-color) !important
+        font-size: .9375rem
+        text-overflow: ellipsis
+        white-space: nowrap
+        text-decoration: none
+        &:hover
+            color: var(--principal-color) !important
+    &__task-meta
+        display: flex
+        align-items: center
+        gap: .5rem
+    &__task-project
+        max-width: 9rem
+        overflow: hidden
+        color: $panel-muted
+        font-size: .75rem
+        text-overflow: ellipsis
+        white-space: nowrap
+    &__priority
+        padding: .125rem .5rem
+        border-radius: 999px
+        background: $panel-soft
+        color: $panel-text
+        font-size: .6875rem
+        font-weight: 600
+        white-space: nowrap
+        &--low
+            background: #E8F4FD
+            color: #1D6FA8
+        &--normal
+            background: $panel-soft
+            color: $panel-text
+        &--medium
+            background: #E7F7EE
+            color: #23824F
+        &--important
+            background: #FFF4D6
+            color: #946200
+        &--urgent
+            background: color-mix(in srgb, var(--principal-color) 14%, white)
+            color: #C02A3F
+
+    // Mensajes
+    &__message
+        display: grid
+        grid-template-columns: auto minmax(0, 1fr) auto
+        align-items: center
+        gap: .75rem
+        margin: 0 -.5rem
+        padding: .625rem .5rem
+        border-radius: .625rem
+        text-decoration: none
+        transition: background-color .15s ease
+        &:hover, &:focus-visible
+            background: $panel-soft
+    &__avatar
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 2.25rem
+        height: 2.25rem
+        border-radius: 50%
+        background: var(--secondary-color)
+        color: white
+        font-family: var(--bold-font), sans-serif
+        font-size: .875rem
+        font-weight: 600
+    &__message-body
+        display: flex
+        flex-direction: column
+        min-width: 0
+    &__message-from, &__message-subject
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+    &__message-from
+        color: var(--secondary-color)
+        font-size: .9375rem
+        font-weight: 600
+    &__message-subject
+        color: $panel-text
+        font-size: .8125rem
+    &__message-time
+        color: $panel-muted
+        font-size: .75rem
+        white-space: nowrap
+
+    &__empty
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: .5rem
+        margin: auto 0
+        padding: 2rem 1rem
+        color: $panel-muted
+        font-size: .875rem
+        text-align: center
+        & i
+            color: color-mix(in srgb, var(--principal-color) 60%, white)
+            font-size: 1.75rem

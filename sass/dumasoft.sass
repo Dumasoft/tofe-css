@@ -1,3 +1,21 @@
+// Tipografías de dumasoft (SIL Open Font License 1.1, licencias en recursos/fonts/OFL-*.txt)
+// Sora para títulos e Inter para el texto. El logo sigue en Nasalization.
+@font-face
+    font-family: "Sora"
+    src: url("../fonts/Sora-latin.woff2") format("woff2")
+    font-weight: 100 800
+    font-style: normal
+    font-display: swap
+
+@font-face
+    font-family: "Inter"
+    src: url("../fonts/Inter-latin.woff2") format("woff2")
+    // Desde 400: los estilos compartidos piden pesos 100-300 pensados para
+    // fuentes sin versión fina; así se muestran en regular y no casi invisibles
+    font-weight: 400 900
+    font-style: normal
+    font-display: swap
+
 html
     &:root
         --text-breadcrumb: #9E989D
@@ -26,10 +44,10 @@ html
         --dark-secondary-color: #1a1c1a
         --dark-primary-color: #be3744
         --border: #CCCCCC
-        --principal-font: 'Source Sans Pro', sans-serif
-        --secondary-font: 'Nasalization'
-        --regular-font: 'nunito-regular'
-        --bold-font: 'Nasalization'
+        --principal-font: 'Inter', sans-serif
+        --secondary-font: 'Sora'
+        --regular-font: 'Inter'
+        --bold-font: 'Sora'
         --background-input: #f4f4f4
         --fontawesome-font: 'Font Awesome 7 Pro'
         --yellow-pastel: #FADEA0
@@ -62,12 +80,26 @@ html
             --dark-secondary-color: #1a1c1a
             --dark-primary-color: #be3744
             --border: #CCCCCC
-            --principal-font: 'Source Sans Pro', sans-serif
-            --secondary-font: 'Nasalization'
-            --regular-font: 'nunito-regular'
-            --bold-font: 'Nasalization'
+            --principal-font: 'Inter', sans-serif
+            --secondary-font: 'Sora'
+            --regular-font: 'Inter'
+            --bold-font: 'Sora'
             --background-input: #f4f4f4
             --fontawesome-font: 'Font Awesome 7 Pro'
             --yellow-pastel: #FADEA0
             --blue-button: #349BE8
             --gray-button: #9E989D
+
+// Sora se ve pesada a 700: los títulos van en semibold
+h1, h2, h3, h4, h5, h6
+    font-weight: 600
+
+// Las negritas dentro del texto siguen en Inter, no en la fuente de títulos
+p, li, td, label, small
+    b, strong
+        font-family: var(--regular-font), sans-serif
+
+// Los botones compartidos fijan "nunito-bold", que dumasoft no carga
+.btn.btn--book
+    font-family: var(--regular-font), sans-serif
+    font-weight: 600

@@ -1,0 +1,129 @@
+// Home de Dumasoft: secciones que acompañan a la rejilla de presentación («Por qué lo hacemos»,
+// «¿Sabías que…?» y «Novedades»). Se apoyan en las clases del catálogo (catalog__section, catalog__header,
+// catalog-chip) y añaden las suyas con el prefijo home-, así no cambia nada en BookRiders ni en HISPT.
+
+$home-muted: #6B7280
+$home-soft: #F7F7F8
+$home-tablet: 64rem
+$home-mobile: 47.5rem
+
+=home-link
+    display: inline-flex
+    align-items: center
+    gap: .375rem
+    color: var(--principal-color)
+    font-family: var(--bold-font), sans-serif
+    font-size: .875rem
+    text-decoration: none
+    & i
+        transition: transform .2s
+    &:hover i
+        transform: translateX(3px)
+
+// Enlace al producto dentro de la rejilla de presentación
+.presentation-dumasoft .presentation-grid--link
+    +home-link
+    margin-top: .25rem
+
+// Por qué lo hacemos
+.home-principles
+    padding-top: 2rem
+    &__grid
+        display: grid
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        gap: 2.5rem
+        margin: 0
+        padding: 0
+        list-style: none
+        text-align: center
+    &__icon
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        width: 3.5rem
+        height: 3.5rem
+        margin-bottom: 1rem
+        border-radius: .875rem
+        background: color-mix(in srgb, var(--principal-color) 12%, white)
+        color: var(--principal-color)
+        font-size: 1.5rem
+    &__item
+        & h3
+            margin: 0 0 .5rem
+            font-size: 1.25rem
+            line-height: 1.3
+        & p
+            margin: 0
+            color: $home-muted
+            line-height: 1.6
+
+// ¿Sabías que…?: banda oscura con un dato a la izquierda y una ilustración a la derecha
+.home-feature
+    &__inner
+        display: grid
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr)
+        gap: 4rem
+        align-items: center
+    &__title
+        margin: 0 0 1rem
+        font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem)
+        line-height: 1.2
+        & strong
+            color: var(--principal-color)
+            font-weight: inherit
+    &__text
+        max-width: 34rem
+        margin: 0 0 2rem
+        color: rgba(255, 255, 255, .7)
+        font-size: 1.0625rem
+        line-height: 1.7
+    &__illustration
+        display: flex
+        justify-content: center
+        padding: 2rem
+        border-radius: 1.5rem
+        background: $home-soft
+        & svg
+            width: 100%
+            max-width: 100%
+            height: 17.5rem
+
+// Novedades: cabecera a la izquierda y línea de tiempo a la derecha
+.home-news
+    &__inner
+        display: grid
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr)
+        gap: 4rem
+        align-items: start
+    &__header
+        margin: 0
+    &__more
+        +home-link
+        margin-top: 1.5rem
+    &__list
+        color: var(--secondary-color)
+        & h3 a
+            color: inherit
+            text-decoration: none
+            &:hover
+                color: var(--principal-color)
+        & time
+            white-space: nowrap
+        & p
+            margin: .75rem 0 0
+            color: $home-muted
+            line-height: 1.6
+
+@media screen and (max-width: $home-tablet)
+    .home-principles__grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    .home-feature__inner, .home-news__inner
+        grid-template-columns: minmax(0, 1fr)
+        gap: 2.5rem
+
+@media screen and (max-width: $home-mobile)
+    .home-principles__grid
+        grid-template-columns: minmax(0, 1fr)
+        gap: 2rem
+    .home-feature__illustration
+        display: none

@@ -15,7 +15,7 @@ $catalog-mobile: 47.5rem
     display: inline-block
     margin-bottom: .75rem
     color: var(--principal-color)
-    font-family: var(--bold-font), sans-serif
+    font-family: var(--regular-font), sans-serif
     font-size: .75rem
     letter-spacing: .12em
     text-transform: uppercase
@@ -93,6 +93,10 @@ $catalog-mobile: 47.5rem
     &__header
         max-width: 40rem
         margin-bottom: 2.5rem
+        &--center
+            margin-right: auto
+            margin-left: auto
+            text-align: center
         & h2
             margin: 0 0 .75rem
             font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem)
@@ -150,9 +154,12 @@ $catalog-mobile: 47.5rem
         overflow: hidden
         border-bottom: 1px solid $catalog-border
         background: $catalog-soft
-        & svg
+        & svg,
+        & > img
             width: 100%
             height: 100%
+        & > img
+            object-fit: contain
         &--screenshot
             align-items: flex-end
             padding: 3rem 1.5rem 0
@@ -406,9 +413,13 @@ $catalog-mobile: 47.5rem
         display: flex
         align-items: center
         justify-content: center
-        & svg
+        & svg,
+        & > img
             width: 100%
             max-height: 26rem
+        & > img
+            height: auto
+            object-fit: contain
         &--icon
             aspect-ratio: 4 / 3
             border-radius: 1.5rem
@@ -517,9 +528,10 @@ $catalog-mobile: 47.5rem
                 content: ""
                 position: absolute
                 top: .3rem
-                left: calc(-1.75rem - 7px)
-                width: 12px
-                height: 12px
+                left: calc(-1.75rem - 9px)
+                box-sizing: border-box
+                width: 16px
+                height: 16px
                 border: 2px solid var(--background-web)
                 border-radius: 50%
                 background: var(--principal-color)

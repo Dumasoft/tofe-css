@@ -1,0 +1,90 @@
+// Páginas legales de Dumasoft (política de privacidad). Usan la cabecera del catálogo (catalog__hero)
+// y añaden sus clases con el prefijo legal-page, así no cambia el .privacy que usan otros proyectos.
+
+$legal-border: #E5E7EB
+$legal-muted: #6B7280
+
+.legal-page
+    counter-reset: legal-section
+    &__updated
+        gap: .375rem
+        color: $legal-muted
+    &__body
+        max-width: 48rem
+        padding-bottom: 5rem
+    &__summary
+        margin-bottom: 3rem
+        padding: 2rem
+        border-radius: 1.25rem
+        background: color-mix(in srgb, var(--principal-color) 6%, white)
+        & h2
+            margin: 0 0 1rem
+            font-size: 1.25rem
+        & ul
+            display: grid
+            gap: .75rem
+            margin: 0
+            padding: 0
+            list-style: none
+        & li
+            display: flex
+            gap: .75rem
+            line-height: 1.6
+        & i
+            margin-top: .3rem
+            color: var(--principal-color)
+    &__content
+        & section
+            padding: 2rem 0
+            border-top: 1px solid $legal-border
+            counter-increment: legal-section
+            &:first-child
+                padding-top: 0
+                border-top: 0
+        & h2
+            display: flex
+            align-items: baseline
+            gap: .75rem
+            margin: 0 0 1rem
+            font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem)
+            line-height: 1.3
+            &::before
+                content: counter(legal-section, decimal-leading-zero)
+                color: var(--principal-color)
+                font-size: .875rem
+        & h3
+            margin: 1.5rem 0 .5rem
+            font-size: 1.0625rem
+        & p, & li
+            color: $legal-muted
+            font-size: 1rem
+            line-height: 1.7
+        & p
+            margin: 0 0 1rem
+            &:last-child
+                margin-bottom: 0
+        & ul
+            margin: 0
+            padding-left: 1.25rem
+            & li + li
+                margin-top: .375rem
+    & a
+        color: var(--principal-color)
+    &__contact
+        display: flex
+        align-items: center
+        gap: 1rem
+        margin-top: 1rem
+        padding: 1.5rem
+        border: 1px solid $legal-border
+        border-radius: 1rem
+        & p
+            margin: 0
+            color: $legal-muted
+            line-height: 1.6
+
+@media screen and (max-width: 47.5rem)
+    .legal-page__summary
+        padding: 1.5rem
+    .legal-page__contact
+        align-items: flex-start
