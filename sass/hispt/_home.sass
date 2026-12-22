@@ -1,0 +1,359 @@
+// Portada de HISPT: destacados, últimos artículos, buscador de recursos, efeméride, herramientas y webs de origen
+
+@use 'variables' as *
+
+=image-frame
+    display: block
+    overflow: hidden
+    background: $paper
+    & img
+        display: block
+        width: 100%
+        height: 100%
+        object-fit: cover
+        filter: grayscale(.15)
+        transition: transform .5s, filter .5s
+    &:hover img
+        transform: scale(1.03)
+        filter: none
+
+=title-link
+    color: $black
+    text-decoration: none
+    background-image: linear-gradient($granate, $granate)
+    background-size: 0 2px
+    background-position: 0 100%
+    background-repeat: no-repeat
+    transition: background-size .25s, color .25s
+    &:hover
+        color: $granate
+        background-size: 100% 2px
+
+.hispt-hero
+    background: $black
+    // Reserva el alto del slider mientras se registra el componente, para que la página no salte
+    & dumasoft-slider
+        --slider-max-width: 75rem
+        --slider-accent: #{$granate}
+        --slider-accent-hover: #{$granate-dark}
+        --slider-background: #{$black}
+        display: block
+        min-height: clamp(22rem, 62vh, 38rem)
+
+// Artículo destacado: imagen grande a la izquierda y ficha a la derecha
+.hispt-featured
+    display: grid
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr)
+    gap: 3rem
+    align-items: center
+    padding-bottom: 3rem
+    margin-bottom: 3rem
+    border-bottom: 4px double $black
+    &__image
+        +image-frame
+        aspect-ratio: 4 / 3
+    &__title
+        margin: 1rem 0
+        font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem)
+        font-weight: 900
+        line-height: 1.08
+        & a
+            +title-link
+    &__summary
+        margin: 0
+        font-family: $serif
+        font-size: 1.125rem
+        line-height: 1.65
+
+.hispt-articles
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 3rem 2.5rem
+
+.hispt-card
+    display: flex
+    flex-direction: column
+    &__image
+        +image-frame
+        aspect-ratio: 3 / 2
+        margin-bottom: 1.25rem
+    &__title
+        margin: .625rem 0 0
+        font-size: 1.375rem
+        font-weight: 700
+        line-height: 1.2
+        & a
+            +title-link
+    &__summary
+        margin: .875rem 0 0
+        color: $muted
+        font-family: $serif
+        line-height: 1.6
+
+// Buscador de recursos: banda negra
+.hispt-search
+    padding: 5rem 0
+    background: $black
+    color: rgba(white, .75)
+    &__intro
+        max-width: 48rem
+    &__title
+        margin: 1rem 0
+        color: white
+        font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem)
+        font-weight: 900
+        line-height: 1.1
+    &__text
+        margin: 0
+        font-family: $serif
+        font-size: 1.125rem
+        line-height: 1.65
+    &__form
+        display: flex
+        max-width: 48rem
+        margin-top: 2.5rem
+        border: 2px solid white
+        & input
+            flex: 1
+            min-width: 0
+            padding: 1.125rem 1.25rem
+            border: 0
+            background: transparent
+            color: white
+            font-family: $serif
+            font-size: 1.25rem
+            &::placeholder
+                color: rgba(white, .45)
+            &:focus
+                outline: none
+        &:focus-within
+            border-color: $granate
+        & button
+            padding: 0 2rem
+            border: 0
+            background: $granate
+            color: white
+            font-family: $sans
+            font-size: .875rem
+            font-weight: 700
+            letter-spacing: .12em
+            text-transform: uppercase
+            cursor: pointer
+            &:hover
+                background: $granate-dark
+    &__periods
+        display: flex
+        flex-wrap: wrap
+        gap: .5rem
+        margin-top: 1.25rem
+        & a
+            padding: .375rem .875rem
+            border: 1px solid rgba(white, .35)
+            color: white
+            font-size: .875rem
+            text-decoration: none
+            &:hover
+                border-color: $granate
+                background: $granate
+    &__steps
+        display: grid
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+        gap: 2.5rem
+        margin: 4rem 0 0
+        padding: 2rem 0 0
+        border-top: 1px solid rgba(white, .2)
+        list-style: none
+        counter-reset: paso
+        & li
+            counter-increment: paso
+            font-family: $serif
+            font-size: 1.0625rem
+            line-height: 1.55
+            &::before
+                content: counter(paso, decimal-leading-zero)
+                display: block
+                margin-bottom: .75rem
+                color: $granate
+                font-family: $sans
+                font-size: 2.5rem
+                font-weight: 900
+                line-height: 1
+        & strong
+            color: white
+            font-family: $serif
+    &__types
+        display: grid
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        margin: 3rem 0 0
+        padding: 0
+        border: 1px solid rgba(white, .2)
+        list-style: none
+        & li
+            padding: 1.5rem
+            & + li
+                border-left: 1px solid rgba(white, .2)
+        & h3
+            margin: 0 0 .5rem
+            color: white
+            font-size: 1rem
+            font-weight: 700
+            letter-spacing: .06em
+            text-transform: uppercase
+        & p
+            margin: 0
+            font-size: .9375rem
+            line-height: 1.5
+
+// Efeméride (ficha con borde punteado) y herramientas en dos columnas
+.hispt-split
+    display: grid
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+    gap: 4rem
+    align-items: start
+
+.hispt-ephemeris
+    padding: 2rem
+    border: 2px dotted $black
+    outline: 1px solid $black
+    outline-offset: -10px
+    & > p
+        margin: 0
+        font-family: $serif
+        font-size: 1.0625rem
+        line-height: 1.6
+    &__date
+        display: grid
+        grid-template-columns: auto 1fr
+        column-gap: 1rem
+        align-items: end
+        margin: 1.5rem 0 1rem !important
+        padding-bottom: 1rem
+        border-bottom: 1px solid $black
+    &__day
+        grid-row: span 2
+        color: $granate
+        font-family: $sans
+        font-size: 5rem
+        font-weight: 900
+        line-height: .8
+    &__month
+        color: $black
+        font-family: $sans
+        font-size: 1rem
+        font-weight: 700
+        letter-spacing: .12em
+        text-transform: uppercase
+    &__year
+        color: $muted
+        font-style: italic
+    &__title
+        margin: 0 0 .75rem
+        color: $black
+        font-size: 1.5rem
+        font-weight: 900
+        line-height: 1.15
+
+.hispt-tools
+    & .hispt-heading
+        margin-bottom: 0
+    & ul
+        margin: 0
+        padding: 0
+        list-style: none
+    &__item
+        display: grid
+        grid-template-columns: 3.5rem minmax(0, 1fr) auto
+        gap: 1rem
+        align-items: baseline
+        padding: 1.25rem 0
+        border-bottom: 1px solid $rule
+        & h3
+            margin: 0
+            font-size: 1.125rem
+            font-weight: 700
+            & a
+                +title-link
+        & p
+            margin: .25rem 0 0
+            color: $muted
+            font-family: $serif
+        &.is-soon h3
+            color: $muted
+    &__number
+        color: $granate
+        font-size: 1.5rem
+        font-weight: 900
+    &__soon
+        padding: .125rem .5rem
+        background: $paper
+        color: $muted
+        font-size: .6875rem
+        font-weight: 700
+        letter-spacing: .1em
+        text-transform: uppercase
+        white-space: nowrap
+
+// Webs de origen
+.hispt-sources
+    padding: 2.5rem 0 4rem
+    &__title
+        margin: 0 0 1.25rem
+        color: $muted
+        font-size: .75rem
+        font-weight: 700
+        letter-spacing: .14em
+        text-align: center
+        text-transform: uppercase
+    & ul
+        display: flex
+        flex-wrap: wrap
+        justify-content: center
+        gap: .5rem 0
+        margin: 0
+        padding: 1.25rem 0
+        border-top: 4px solid $black
+        border-bottom: 1px solid $black
+        list-style: none
+    & li
+        color: $black
+        font-family: $serif
+        font-size: 1.125rem
+        font-style: italic
+        & + li::before
+            content: '✦'
+            margin: 0 1rem
+            color: $granate
+            font-size: .75rem
+            font-style: normal
+            vertical-align: middle
+
+@media screen and (max-width: $tablet)
+    .hispt-featured, .hispt-split
+        grid-template-columns: minmax(0, 1fr)
+        gap: 2rem
+    .hispt-articles
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    .hispt-search__types
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        & li:nth-child(3)
+            border-left: 0
+        & li:nth-child(n + 3)
+            border-top: 1px solid rgba(white, .2)
+
+@media screen and (max-width: $mobile)
+    .hispt-section
+        padding: 3rem 0
+    .hispt-articles, .hispt-search__steps, .hispt-search__types
+        grid-template-columns: minmax(0, 1fr)
+    .hispt-search__steps
+        gap: 1.5rem
+    .hispt-search__types li + li
+        border-left: 0
+        border-top: 1px solid rgba(white, .2)
+    .hispt-search__form button
+        padding: 0 1.25rem
+    .hispt-tools__item
+        grid-template-columns: 2.5rem minmax(0, 1fr)
+    .hispt-tools__soon
+        grid-column: 2
+        justify-self: start

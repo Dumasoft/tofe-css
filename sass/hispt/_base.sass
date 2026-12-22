@@ -1,0 +1,145 @@
+// Base de la web pública de HISPT: fuentes, paleta y piezas comunes (contenedor, títulos de sección, etiquetas y
+// fichas). Todas las clases llevan el prefijo hispt- para no afectar a BookRiders ni a Dumasoft.
+
+@use 'variables' as *
+
+@mixin font($file, $weight, $style: normal)
+    @font-face
+        font-family: 'Source Sans Pro'
+        src: url('../fonts/SourceSansPro-#{$file}.ttf') format('truetype')
+        font-weight: $weight
+        font-style: $style
+        font-display: swap
+
+@include font('Regular', 400)
+@include font('Italic', 400, italic)
+@include font('SemiBold', 600)
+@include font('Bold', 700)
+@include font('Black', 900)
+
+body.hispt
+    display: flex
+    flex-direction: column
+    min-height: 100vh
+    margin: 0
+    background: white
+    color: $ink
+    font-family: $sans
+    -webkit-font-smoothing: antialiased
+    & main
+        flex: 1
+    & h1, & h2, & h3, & h4
+        font-family: $sans
+    & a
+        color: inherit
+    & :focus-visible
+        outline: 2px solid $granate
+        outline-offset: 3px
+
+.hispt-sr-only
+    position: absolute
+    width: 1px
+    height: 1px
+    overflow: hidden
+    clip: rect(0 0 0 0)
+    white-space: nowrap
+
+.hispt-container
+    width: 100%
+    max-width: 75rem
+    margin: 0 auto
+    padding: 0 1.5rem
+    box-sizing: border-box
+
+.hispt-section
+    padding: 4.5rem 0
+
+// Las anclas del menú no quedan tapadas por la cabecera fija
+[id]
+    scroll-margin-top: 6rem
+
+// Título de sección entre dos reglas: una gruesa arriba y una fina abajo
+.hispt-heading
+    display: flex
+    align-items: baseline
+    justify-content: space-between
+    gap: 1rem
+    margin-bottom: 2.5rem
+    padding: .875rem 0
+    border-top: 4px solid $black
+    border-bottom: 1px solid $black
+    &__title
+        margin: 0
+        color: $black
+        font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem)
+        font-weight: 900
+        letter-spacing: .02em
+        line-height: 1.1
+        text-transform: uppercase
+    &__meta
+        margin: 0
+        color: $muted
+        font-family: $serif
+        font-style: italic
+
+// Etiqueta de época o tipo: versalitas en granate con una raya delante
+.hispt-label
+    display: inline-flex
+    align-items: center
+    gap: .5rem
+    color: $granate
+    font-size: .75rem
+    font-weight: 700
+    letter-spacing: .14em
+    text-transform: uppercase
+    &::before
+        content: ''
+        width: 1.25rem
+        height: 2px
+        background: currentColor
+    &--light
+        color: white
+
+// Ficha de datos: la etiqueta pequeña encima y el valor debajo, separados por reglas verticales
+.hispt-record
+    display: flex
+    flex-wrap: wrap
+    margin: 1.25rem 0 0
+    border-top: 1px solid $rule
+    border-bottom: 1px solid $rule
+    & > div
+        padding: .625rem 1.25rem .625rem 0
+        margin-right: 1.25rem
+        border-right: 1px solid $rule
+        &:last-child
+            border-right: 0
+            margin-right: 0
+    & dt
+        color: $muted
+        font-size: .75rem
+        letter-spacing: .04em
+    & dd
+        margin: .125rem 0 0
+        color: $black
+        font-family: $serif
+        font-size: 1rem
+    &--compact
+        margin-top: .75rem
+        & > div
+            padding: .375rem .875rem .375rem 0
+            margin-right: .875rem
+        & dd
+            font-size: .9375rem
+
+.hispt-tags
+    display: flex
+    flex-wrap: wrap
+    gap: .5rem
+    margin: 1.25rem 0 0
+    padding: 0
+    list-style: none
+    & li
+        padding: .25rem .625rem
+        border: 1px solid $black
+        font-size: .8125rem
+        font-weight: 600

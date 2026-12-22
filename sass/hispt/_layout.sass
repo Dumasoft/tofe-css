@@ -1,0 +1,283 @@
+// Cabecera y pie de la web pública de HISPT
+
+@use 'variables' as *
+
+.hispt-header
+    position: sticky
+    top: 0
+    z-index: 20
+    background: white
+    // La ondulada queda colgando bajo la cabecera
+    &::after
+        content: ''
+        position: absolute
+        left: 0
+        right: 0
+        bottom: -6px
+        height: 6px
+        background: url($wave) repeat-x
+    &__inner
+        display: flex
+        align-items: center
+        gap: 2.5rem
+        max-width: 75rem
+        height: 4.5rem
+        margin: 0 auto
+        padding: 0 1.5rem
+        box-sizing: border-box
+    &__logo
+        display: flex
+        flex-shrink: 0
+        & svg
+            width: auto
+            height: 2.5rem
+    &__nav
+        flex: 1
+        & ul
+            display: flex
+            gap: 2rem
+            margin: 0
+            padding: 0
+            list-style: none
+        & a
+            position: relative
+            display: block
+            padding: .5rem 0
+            color: $black
+            font-size: .875rem
+            font-weight: 700
+            letter-spacing: .1em
+            text-decoration: none
+            text-transform: uppercase
+            &::after
+                content: ''
+                position: absolute
+                left: 0
+                right: 0
+                bottom: 0
+                height: 2px
+                background: $granate
+                transform: scaleX(0)
+                transform-origin: left
+                transition: transform .2s
+            &:hover::after
+                transform: scaleX(1)
+    &__search
+        display: flex
+        padding: .5rem
+        color: $black
+        & svg
+            width: 1.5rem
+            height: 1.5rem
+            fill: none
+            stroke: currentColor
+            stroke-width: 1.8
+            stroke-linecap: round
+        &:hover
+            color: $granate
+
+.hispt-footer
+    position: relative
+    margin-top: auto
+    padding-top: 4rem
+    background: $black
+    color: rgba(white, .7)
+    &::before
+        content: ''
+        position: absolute
+        left: 0
+        right: 0
+        top: 0
+        height: 6px
+        background: url($wave-light) repeat-x
+    &__inner
+        display: grid
+        grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr))
+        gap: 3rem
+        max-width: 75rem
+        margin: 0 auto
+        padding: 0 1.5rem 3rem
+        box-sizing: border-box
+    &__brand
+        & svg
+            width: 7rem
+            height: auto
+        & p
+            max-width: 26rem
+            margin: 1.25rem 0 0
+            font-family: $serif
+            font-size: 1.0625rem
+            line-height: 1.6
+    &__column
+        & h2
+            margin: 0 0 1rem
+            color: white
+            font-size: .75rem
+            font-weight: 700
+            letter-spacing: .14em
+            text-transform: uppercase
+        & ul
+            margin: 0
+            padding: 0
+            list-style: none
+        & li + li
+            margin-top: .5rem
+        & a
+            color: rgba(white, .7)
+            text-decoration: none
+            &:hover
+                color: white
+    &__bottom
+        display: flex
+        align-items: center
+        justify-content: space-between
+        max-width: 75rem
+        margin: 0 auto
+        padding: 1.25rem 1.5rem
+        border-top: 1px solid rgba(white, .15)
+        box-sizing: border-box
+        font-size: .875rem
+    &__duma
+        display: flex
+        & svg
+            width: 6.5rem
+            height: auto
+            fill: rgba(white, .7)
+
+@media screen and (max-width: $tablet)
+    .hispt-header__inner
+        gap: 1.5rem
+    .hispt-header__nav ul
+        gap: 1.25rem
+
+// Botón del menú y frase del panel: solo en móvil
+.hispt-header__toggle, .hispt-header__claim
+    display: none
+
+@media screen and (max-width: $mobile)
+    .hispt-header__inner
+        gap: .5rem
+    .hispt-header__logo
+        flex: 1
+        & svg
+            height: 2.25rem
+
+    // Sin JavaScript el menú pasa a una segunda fila que se desplaza en horizontal
+    .hispt-header:not([data-menu-ready])
+        & .hispt-header__inner
+            flex-wrap: wrap
+            height: auto
+            padding-top: .75rem
+            gap: 0
+        & .hispt-header__nav
+            order: 3
+            flex-basis: 100%
+            overflow-x: auto
+            & ul
+                gap: 1.25rem
+
+    // Con JavaScript: botón «Menú» y panel negro a pantalla completa bajo la cabecera
+    .hispt-header[data-menu-ready]
+        & .hispt-header__inner
+            height: 4rem
+        & .hispt-header__toggle
+            display: inline-flex
+            align-items: center
+            gap: .625rem
+            padding: .5rem 0 .5rem .5rem
+            border: 0
+            background: none
+            color: $black
+            font-family: $sans
+            font-size: .8125rem
+            font-weight: 700
+            letter-spacing: .12em
+            text-transform: uppercase
+            cursor: pointer
+        // Dos rayas que se cruzan en una X al abrir
+        & .hispt-header__icon
+            position: relative
+            width: 1.375rem
+            height: 2px
+            &::before, &::after
+                content: ''
+                position: absolute
+                left: 0
+                width: 100%
+                height: 2px
+                background: currentColor
+                transition: transform .25s
+            &::before
+                top: -4px
+            &::after
+                top: 4px
+        &.is-open .hispt-header__icon
+            &::before
+                transform: translateY(4px) rotate(45deg)
+            &::after
+                transform: translateY(-4px) rotate(-45deg)
+        & .hispt-header__nav
+            position: fixed
+            top: 4rem
+            left: 0
+            right: 0
+            bottom: 0
+            display: flex
+            flex-direction: column
+            padding: 1.5rem 1.5rem 2rem
+            overflow-y: auto
+            background: $black
+            visibility: hidden
+            opacity: 0
+            transform: translateY(-.75rem)
+            & ul
+                flex-direction: column
+                gap: 0
+                counter-reset: menu
+            & li
+                border-bottom: 1px solid rgba(white, .15)
+            & a
+                display: flex
+                align-items: baseline
+                gap: 1rem
+                padding: 1.125rem 0
+                color: white
+                font-size: 1.75rem
+                font-weight: 900
+                letter-spacing: .02em
+                &::before
+                    counter-increment: menu
+                    content: counter(menu, decimal-leading-zero)
+                    position: static
+                    height: auto
+                    background: none
+                    transform: none
+                    color: $granate
+                    font-size: .875rem
+                    letter-spacing: .1em
+                &::after
+                    display: none
+        &.is-open .hispt-header__nav
+            visibility: visible
+            opacity: 1
+            transform: none
+        &.menu-animated .hispt-header__nav
+            transition: opacity .25s, transform .25s, visibility 0s linear .25s
+        &.menu-animated.is-open .hispt-header__nav
+            transition: opacity .25s, transform .25s
+        & .hispt-header__claim
+            display: block
+            margin: auto 0 0
+            padding-top: 2rem
+            color: rgba(white, .6)
+            font-family: $serif
+            font-size: 1.125rem
+            font-style: italic
+
+    // Con el menú abierto la página de detrás no se desplaza
+    body.menu-open
+        overflow: hidden
+
+    .hispt-footer__inner
+        grid-template-columns: minmax(0, 1fr)
+        gap: 2rem
