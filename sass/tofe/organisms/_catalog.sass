@@ -1,6 +1,3 @@
-// Catálogo de productos de Dumasoft (/productos/) y ficha de cada producto. Clases propias (catalog, catalog-card,
-// catalog-chip, catalog-install, catalog-cta y product-sheet), así no cambia nada en BookRiders ni en HISPT.
-
 $catalog-border: #E5E7EB
 $catalog-muted: #6B7280
 $catalog-soft: #F7F7F8
@@ -29,7 +26,6 @@ $catalog-mobile: 47.5rem
     height: $size
     border-radius: $radius
 
-// Los botones, a su tamaño (en tofe .btn es flex y ocuparía todo el ancho)
 .catalog, .product-sheet
     & .btn
         display: inline-flex
@@ -38,13 +34,11 @@ $catalog-mobile: 47.5rem
         & i
             font-size: .95rem
 
-// Página de productos: cabecera, una sección por línea de producto y llamada final
 .catalog
     flex: 1
     color: var(--secondary-color)
     &__hero
         padding-top: 4rem
-        padding-bottom: 3rem
         text-align: center
     &__eyebrow
         +catalog-eyebrow
@@ -81,8 +75,7 @@ $catalog-mobile: 47.5rem
             color: $catalog-muted
             font-size: .875rem
     &__section
-        padding: 4.5rem 0
-        scroll-margin-top: 1rem
+        padding: 2rem 0
         &--dark
             background: var(--secondary-color)
             color: white
@@ -112,7 +105,6 @@ $catalog-mobile: 47.5rem
         gap: 1.5rem
         &--two
             grid-template-columns: repeat(2, minmax(0, 1fr))
-        // Una línea con un solo producto: tarjeta horizontal a todo el ancho
         &--one
             grid-template-columns: minmax(0, 1fr)
             & .catalog-card
@@ -127,7 +119,6 @@ $catalog-mobile: 47.5rem
             & .catalog-card__text
                 flex: 0 1 auto
 
-// Tarjeta de producto: imagen arriba, datos y pie. Toda la tarjeta lleva a la ficha (el enlace del nombre la cubre)
 .catalog-card
     position: relative
     display: flex
@@ -216,14 +207,13 @@ $catalog-mobile: 47.5rem
         color: $catalog-muted
         font-size: .9375rem
         line-height: 1.6
-    // Lo que se puede pulsar dentro de la tarjeta queda por encima del enlace que la cubre
     & .catalog-install
         position: relative
         z-index: 1
     &__footer
         display: flex
         align-items: center
-        justify-content: space-between
+        justify-content: flex-end
         gap: .75rem
         padding-top: 1rem
         border-top: 1px solid $catalog-border
@@ -238,7 +228,6 @@ $catalog-mobile: 47.5rem
     &:hover &__more i
         transform: translateX(3px)
 
-// Etiquetas pequeñas: estado (con punto de color) y plataforma
 .catalog-chip
     display: inline-flex
     align-items: center
@@ -251,13 +240,6 @@ $catalog-mobile: 47.5rem
     font-size: .75rem
     font-family: var(--bold-font), sans-serif
     line-height: 1.4
-    &--available, &--development
-        &::before
-            content: ""
-            width: .375rem
-            height: .375rem
-            border-radius: 50%
-            background: currentColor
     &--available
         border-color: transparent
         background: #E1F5EE
@@ -267,7 +249,6 @@ $catalog-mobile: 47.5rem
         background: #FAEEDA
         color: #854F0B
 
-// Comando de terminal con botón de copiar
 .catalog-install
     display: flex
     align-items: center
@@ -299,7 +280,6 @@ $catalog-mobile: 47.5rem
         &:hover
             background: rgba(255, 255, 255, .1)
 
-// Llamada final a contactar
 .catalog-cta
     margin: 4.5rem 0 2rem
     padding: 3.5rem 2rem
@@ -320,7 +300,6 @@ $catalog-mobile: 47.5rem
     & .btn
         display: inline-flex
 
-// Ficha de producto
 .product-sheet
     flex: 1
     color: var(--secondary-color)
@@ -370,6 +349,10 @@ $catalog-mobile: 47.5rem
         margin: 1.5rem 0
         font-size: 1.0625rem
         line-height: 1.7
+        & > :first-child
+            margin-top: 0
+        & > :last-child
+            margin-bottom: 0
     &__highlight
         display: flex
         align-items: baseline
@@ -386,7 +369,6 @@ $catalog-mobile: 47.5rem
         flex-wrap: wrap
         gap: .75rem
         margin-top: 1.75rem
-    // Captura dentro de una ventana de navegador
     &__window
         margin: 0
         overflow: hidden
@@ -427,8 +409,7 @@ $catalog-mobile: 47.5rem
             color: var(--principal-color)
             font-size: 7rem
     &__section
-        padding: 4rem 0
-        border-top: 1px solid $catalog-border
+        padding: 2rem 0
         & > h2
             margin: 0 0 2rem
             font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem)
@@ -483,7 +464,6 @@ $catalog-mobile: 47.5rem
             color: $catalog-muted
             font-size: .875rem
             text-align: center
-    // Pasos numerados para empezar a usar una librería
     &__steps
         display: grid
         grid-template-columns: repeat(3, minmax(0, 1fr))
@@ -514,32 +494,45 @@ $catalog-mobile: 47.5rem
             color: $catalog-muted
             font-size: .9375rem
             line-height: 1.5
-    // Registro de cambios como línea de tiempo
     &__changelog
+        --timeline-dot: 12px
+        --timeline-line: 2px
+        --timeline-y: .75rem
+        --timeline-gap: 2rem
         position: relative
         margin: 0
-        padding: 0 0 0 1.75rem
+        padding: 0 0 0 var(--timeline-gap)
         list-style: none
-        border-left: 2px solid #D1D5DB
         & > li
             position: relative
             padding-bottom: 2rem
             &::before
                 content: ""
                 position: absolute
-                top: .3rem
-                left: calc(-1.75rem - 9px)
-                box-sizing: border-box
-                width: 16px
-                height: 16px
-                border: 2px solid var(--background-web)
+                z-index: 1
+                top: calc(var(--timeline-y) - var(--timeline-dot) / 2)
+                left: calc(var(--timeline-line) / 2 - var(--timeline-gap) - var(--timeline-dot) / 2)
+                width: var(--timeline-dot)
+                height: var(--timeline-dot)
                 border-radius: 50%
                 background: var(--principal-color)
+                box-shadow: 0 0 0 4px color-mix(in srgb, var(--principal-color) 15%, var(--background-web))
+            &::after
+                content: ""
+                position: absolute
+                top: var(--timeline-y)
+                bottom: calc(-1 * var(--timeline-y))
+                left: calc(-1 * var(--timeline-gap))
+                width: var(--timeline-line)
+                background: #E5E7EB
             &:last-child
                 padding-bottom: 0
+                &::after
+                    display: none
         & h3
             margin: 0 0 .5rem
             font-size: 1.0625rem
+            line-height: 1.5rem
         & time
             margin-left: .5rem
             color: $catalog-muted
@@ -561,7 +554,7 @@ $catalog-mobile: 47.5rem
     .product-sheet__hero
         gap: 2.5rem
     .product-sheet__steps
-        grid-template-columns: 1fr
+        grid-template-columns: minmax(0, 1fr)
 
 @media screen and (max-width: $catalog-mobile)
     .catalog__hero
@@ -576,6 +569,7 @@ $catalog-mobile: 47.5rem
         & .catalog-card
             flex-direction: column
         & .catalog-card__media
+            flex: none
             border-right: 0
             border-bottom: 1px solid $catalog-border
         & .catalog-card__body
@@ -583,5 +577,5 @@ $catalog-mobile: 47.5rem
     .catalog-cta
         padding: 2.5rem 1.25rem
     .product-sheet__hero
-        grid-template-columns: 1fr
+        grid-template-columns: minmax(0, 1fr)
         padding-top: 2rem

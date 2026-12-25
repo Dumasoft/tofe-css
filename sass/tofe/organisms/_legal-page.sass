@@ -1,11 +1,7 @@
-// Páginas legales de Dumasoft (política de privacidad). Usan la cabecera del catálogo (catalog__hero)
-// y añaden sus clases con el prefijo legal-page, así no cambia el .privacy que usan otros proyectos.
-
 $legal-border: #E5E7EB
 $legal-muted: #6B7280
 
 .legal-page
-    counter-reset: legal-section
     &__updated
         gap: .375rem
         color: $legal-muted
@@ -37,7 +33,6 @@ $legal-muted: #6B7280
         & section
             padding: 2rem 0
             border-top: 1px solid $legal-border
-            counter-increment: legal-section
             &:first-child
                 padding-top: 0
                 border-top: 0
@@ -48,10 +43,6 @@ $legal-muted: #6B7280
             margin: 0 0 1rem
             font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem)
             line-height: 1.3
-            &::before
-                content: counter(legal-section, decimal-leading-zero)
-                color: var(--principal-color)
-                font-size: .875rem
         & h3
             margin: 1.5rem 0 .5rem
             font-size: 1.0625rem

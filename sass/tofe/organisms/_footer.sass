@@ -1,10 +1,14 @@
+@use '../settings/variables'
+
+$footer-dumasoft-gutter: 2.25rem
+
 .footer
     font-weight: 200
     font-size: .8rem
     & span
         display: block
     &--dumasoft
-        padding: 3rem 1rem 1.6rem
+        padding: 3rem 0 1.6rem
         background-color: var(--secondary-color)
         & .social
             font-size: 32px
@@ -20,13 +24,19 @@
             color: white !important
         & i
             color: var(--principal-color) !important
+        & .footer--sections, & .sub--footer
+            box-sizing: border-box
+            width: 100%
+            max-width: variables.$max-width-container
+            margin: 0 auto
+            padding-left: $footer-dumasoft-gutter
+            padding-right: $footer-dumasoft-gutter
         & .footer--sections
             display: grid
-            grid-template-columns: repeat(5,  1fr)
-            gap: 2rem
+            grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr))
+            gap: 3rem
             align-items: start
-            width: 80%
-            margin: 0 auto 25px
+            margin-bottom: 25px
             padding-bottom: 25px
             border-bottom: 1px solid var(--border-footer)
             & .footer--section
@@ -44,9 +54,16 @@
                     margin: 0
                     font-size: 14px
                     line-height: 30px
+                    & li
+                        display: flex
+                        align-items: baseline
+                        gap: 10px
                     & i
-                        margin-right: 10px
+                        flex: none
+                        width: 1rem
                         font-size: 16px
+                & > p
+                    max-width: 20rem
 
     &--hispt
         padding: 1.6rem 1rem
@@ -57,7 +74,6 @@
             color: var(--red-duma)
         & p
             font-size: .8rem
-    // Pie de la web pública de BookRiders: la ola, la marca y tres columnas de enlaces, y abajo el copyright
     &--bookriders
         margin-top: auto
         font-weight: normal
@@ -133,21 +149,19 @@
 
 .sub
     &--footer
-        width: 80%
-        margin: 0 auto
-        display: grid
-        grid-template-columns: 80% 1fr
-        gap: 2rem
-        & span
-            justify-self: end
-
-
-z
+        display: flex
+        flex-wrap: wrap
+        justify-content: space-between
+        align-items: center
+        gap: .5rem 2rem
+        & p
+            margin: 0
 
 @media screen and (max-width: 47.5rem)
     .footer--dumasoft
         .footer--sections
             grid-template-columns: 1fr
-    .sub--footer
-        grid-template-columns: 1fr
-        width: 100%
+            gap: 2rem
+        .sub--footer
+            flex-direction: column
+            align-items: flex-start

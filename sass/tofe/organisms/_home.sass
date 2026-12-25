@@ -1,10 +1,7 @@
-// Home de Dumasoft: secciones que acompañan a la rejilla de presentación («Por qué lo hacemos»,
-// «¿Sabías que…?» y «Novedades»). Se apoyan en las clases del catálogo (catalog__section, catalog__header,
-// catalog-chip) y añaden las suyas con el prefijo home-, así no cambia nada en BookRiders ni en HISPT.
-
 $home-muted: #6B7280
 $home-soft: #F7F7F8
 $home-tablet: 64rem
+$home-gutter: 2.25rem
 $home-mobile: 47.5rem
 
 =home-link
@@ -20,12 +17,14 @@ $home-mobile: 47.5rem
     &:hover i
         transform: translateX(3px)
 
-// Enlace al producto dentro de la rejilla de presentación
 .presentation-dumasoft .presentation-grid--link
     +home-link
     margin-top: .25rem
 
-// Por qué lo hacemos
+.home-principles > .o-container, .home-feature__inner, .home-news__inner
+    padding-left: $home-gutter
+    padding-right: $home-gutter
+
 .home-principles
     padding-top: 2rem
     &__grid
@@ -57,7 +56,6 @@ $home-mobile: 47.5rem
             color: $home-muted
             line-height: 1.6
 
-// ¿Sabías que…?: banda oscura con un dato a la izquierda y una ilustración a la derecha
 .home-feature
     &__inner
         display: grid
@@ -88,7 +86,6 @@ $home-mobile: 47.5rem
             max-width: 100%
             height: 17.5rem
 
-// Novedades: cabecera a la izquierda y línea de tiempo a la derecha
 .home-news
     &__inner
         display: grid
