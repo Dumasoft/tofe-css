@@ -149,7 +149,7 @@
                 `<div><dt><code>${nombre}</code></dt><dd>${escapar(valor(nombre))}</dd></div>`).join('')
             if (!valor('--principal-color')) {
                 seccion.querySelector('.colores').outerHTML = `<p class="aviso">No se encuentra el CSS de este proyecto. Compílalo primero:
-                    <code>cd sass/projects/${estado.proyecto} && sass --style=compressed .:.</code></p>`
+                    <code>sass --style=compressed sass/projects:sass/projects</code></p>`
             }
         })
         return seccion
