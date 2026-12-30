@@ -1,5 +1,4 @@
 (() => {
-    const LIBRERIA = '../sass/projects'
     const estado = { proyecto: 'bookriders', ancho: 'escritorio', tema: 'claro' }
     const $ = (id) => document.getElementById(id)
     const nodo = (html) => {
@@ -9,18 +8,25 @@
     }
     const escapar = (texto) => texto.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
-    // Los proyectos se clonan junto a tofe-css: de ahí salen las fuentes, los iconos y las imágenes
-    const recursos = (proyecto) => `../../project-${proyecto}/${proyecto}/recursos`
+    // En el ordenador, los CSS salen de sass/ y las fuentes, los iconos y las imágenes de los proyectos, que se clonan junto a
+    // tofe-css. GitHub Pages solo publica docs/: allí todo sale de lo que prepara generate_docs.sh. Con ?publicado se ve igual
+    const local = ['', 'localhost', '127.0.0.1'].includes(location.hostname) && !new URLSearchParams(location.search).has('publicado')
+    const recursos = (proyecto) => local ? `../../project-${proyecto}/${proyecto}/recursos` : `publicado/${proyecto}`
+    const estilos = (proyecto) => local ? `../sass/projects/${proyecto}` : `publicado/${proyecto}/style`
+    const iconos = (proyecto) => local ? [`${recursos(proyecto)}/style/${CATALOGO.proyectos[proyecto].iconos}`]
+        : ['fontawesome/css/all.min.css', 'fontawesome/css/catalogo.css']
+    const fuente = local ? '../sass' : 'https://github.com/Dumasoft/tofe-css/blob/master/sass'
 
     // Las fotos de los ejemplos no existen: se cambian por un hueco gris de su proporción
     const HUECOS = { foto: [200, 200], portada: [200, 300], paisaje: [800, 500] }
     const hueco = ([ancho, alto]) => 'data:image/svg+xml,' + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}"><rect width="100%" height="100%" fill="#c9ced3"/></svg>`)
 
-    // El código se enseña como en Django; para verlo, se resuelven sus include y static
+    // El código se enseña como en Django; para verlo, se resuelven sus include y static. Las rutas van completas: las de una
+    // variable CSS se buscan desde la hoja que la usa, no desde la página
     const resolver = (html, proyecto) => html
         .replace(/{% include 'svg\/([\w.]+)' %}/g, (_, archivo) => CATALOGO.svg[`${proyecto}/${archivo}`] || '')
-        .replace(/{% static '([^']+)' %}/g, (_, ruta) => `${recursos(proyecto)}/${ruta}`)
+        .replace(/{% static '([^']+)' %}/g, (_, ruta) => new URL(`${recursos(proyecto)}/${ruta}`, location.href).href)
         .replace(/src="(foto|portada|paisaje)\.jpg"/g, (_, nombre) => `src="${hueco(HUECOS[nombre])}"`)
 
     function pagina(elemento, contenido) {
@@ -28,7 +34,8 @@
         const ctx = elemento.ctx || 'web'
         const admin = ctx === 'admin'
         const hoja = (ruta) => `<link rel="stylesheet" href="${ruta}">`
-        const fuentes = proyecto.fuentes.map(([familia, archivo, peso]) => `@font-face { font-family: "${familia}";
+        // Publicado no hacen falta: las rutas del CSS ya llevan a sus fuentes
+        const fuentes = !local ? '' : proyecto.fuentes.map(([familia, archivo, peso]) => `@font-face { font-family: "${familia}";
             src: url("${recursos(estado.proyecto)}/fonts/${archivo}"); font-display: swap; ${peso ? `font-weight: ${peso};` : ''} }`).join('\n')
         const caja = elemento.fila ? 'display: flex; flex-wrap: wrap; align-items: center; gap: 12px;'
             : elemento.columna ? 'display: grid; gap: 12px;' : ''
@@ -39,8 +46,8 @@
         return `<!doctype html><html lang="es" class="${estado.tema === 'oscuro' ? 'dark-theme' : ''}"><head><meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             ${admin ? hoja('django/base.css') : ''}
-            ${proyecto.css[ctx].map((css) => hoja(`${LIBRERIA}/${estado.proyecto}/${css}.css`)).join('')}
-            ${hoja(`${recursos(estado.proyecto)}/style/${proyecto.iconos}`)}
+            ${proyecto.css[ctx].map((css) => hoja(`${estilos(estado.proyecto)}/${css}.css`)).join('')}
+            ${iconos(estado.proyecto).map(hoja).join('')}
             ${admin ? (elemento.css || []).map((css) => hoja(`django/${css}.css`)).join('') + hoja('django/responsive.css') : ''}
             <style>${fuentes}
                 body { min-height: 0 !important; height: auto !important; margin: 0 !important; display: block !important; }
@@ -80,7 +87,7 @@
 
     const archivos = (elemento) => elemento.sass.map((ruta) => {
         const archivo = `${ruta.replace('propio/', `projects/${estado.proyecto}/`)}.sass`
-        return `<a href="../sass/${archivo}">${archivo}</a>`
+        return `<a href="${fuente}/${archivo}">${archivo}</a>`
     }).join('')
 
     function ficha(elemento) {
