@@ -140,6 +140,24 @@ escritorio y móvil, con el HTML para copiar y los archivos Sass de los que sale
 
 Las fuentes, los iconos y algunas imágenes se leen de los proyectos, así que tienen que estar en la misma carpeta.
 
+### Publicarlo
+
+GitHub Pages publica la carpeta `docs/` de la rama `master` en https://dumasoft.github.io/tofe-css/. Como solo ve esa carpeta,
+los CSS, las fuentes y las imágenes se copian antes a `docs/publicado/`:
+
+```bash
+./generate_docs.sh
+```
+
+Ejecútalo cuando cambies un estilo y sube lo que genere. `docs/publicado/` no se edita a mano.
+
+El repositorio es público, así que ahí no va Font Awesome Pro: el catálogo publicado usa la versión gratuita, de
+`docs/fontawesome/`, y algún icono se ve distinto. Si un ejemplo usa un icono que solo existe en Pro, ponle uno parecido en
+`docs/fontawesome/css/catalogo.css`. Antes de añadir una fuente, comprueba que su licencia permite publicarla y apúntala en
+`docs/FUENTES.md`.
+
+### Añadir un elemento
+
 Los ejemplos están en `docs/elementos/`: `comunes.js` para los compartidos y un archivo por proyecto. Para añadir uno:
 
 ```js
