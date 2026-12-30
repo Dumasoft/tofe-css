@@ -4,23 +4,6 @@ $home-tablet: 64rem
 $home-gutter: 2.25rem
 $home-mobile: 47.5rem
 
-=home-link
-    display: inline-flex
-    align-items: center
-    gap: .375rem
-    color: var(--principal-color)
-    font-family: var(--bold-font), sans-serif
-    font-size: .875rem
-    text-decoration: none
-    & i
-        transition: transform .2s
-    &:hover i
-        transform: translateX(3px)
-
-.presentation-dumasoft .presentation-grid--link
-    +home-link
-    margin-top: .25rem
-
 .home-principles > .o-container, .home-feature__inner, .home-news__inner
     padding-left: $home-gutter
     padding-right: $home-gutter
@@ -94,9 +77,6 @@ $home-mobile: 47.5rem
         align-items: start
     &__header
         margin: 0
-    &__more
-        +home-link
-        margin-top: 1.5rem
     &__list
         color: var(--secondary-color)
         & h3 a

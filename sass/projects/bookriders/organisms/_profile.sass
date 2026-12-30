@@ -1,7 +1,5 @@
 // Página de perfil de BookRiders: foto, datos, totales y pestañas
 .profile
-    & .fa-infinity
-        color: var(--principal-color)
     &--stat i
         --fa-primary-color: var(--secondary-color)
         --fa-secondary-color: var(--principal-color)
@@ -95,15 +93,6 @@
         border-radius: 12px
         background: white
 
-.upload-file-label
-    width: 280px
-    box-sizing: border-box
-
-.button-upload-image
-    width: 280px
-    & .btn
-        width: 280px
-
 // En móvil: la foto encima de los datos y las pestañas en una sola fila que se desliza
 @media screen and (max-width: 47.5rem)
     .profile
@@ -118,5 +107,5 @@
             scrollbar-width: none
         &--tabs li a
             white-space: nowrap
-    .image-profile img, .upload-file-label, .button-upload-image, .button-upload-image .btn
+    .image-profile img
         max-width: 100%

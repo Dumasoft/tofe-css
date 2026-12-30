@@ -1,22 +1,5 @@
 .menu
     padding: 0 2.5rem
-    &-section
-        list-style: none
-        font-size: 1rem
-        margin-top: 1rem
-        &-title
-            width: 100% !important
-            margin-bottom: .2rem
-            cursor: pointer
-            list-style: none
-            display: flex
-            align-items: center
-            justify-content: space-between
-            &::after
-                font-family: var(--fontawesome-font), sans-serif
-                content: "\f054"
-                transition: transform .2s ease
-                color: var(--principal-color)
     & span
         color: #fff
         font-family: var(--regular-font), sans-serif
@@ -42,9 +25,6 @@
         display: grid
         grid-template-columns: 170px calc(100% - 170px)
         transition: background-color 500ms linear
-        & .menspan
-            color: #fff
-            font-family: var(--regular-font), sans-serif
         & ul
             margin-left: auto
             & li
@@ -108,51 +88,10 @@
         grid-template-columns: 1fr auto
         align-items: center
         padding-bottom: 1.2rem
-        & .menu--breadcrumb
-            justify-self: start
-            & span
-                font-family: var(--regular-font), sans-serif
-                font-optical-sizing: auto
-                font-weight: 700
-                font-style: normal
-                color: #9E989D
-                margin: 0 5px
-                &:first-child
-                    margin-left: 0
-                &.select
-                    color: var(--secondary-color)
-                &.separator
-                    color: var(--principal-color)
         & .options
             justify-self: end
             display: grid
             grid-template-columns: 1fr 1fr
-    &--lateral
-        padding: 1rem
-        & ul
-            padding: 0
-            margin: 0
-            list-style: none
-            & li
-                padding: .8rem !important
-                margin-bottom: .2rem !important
-                border-radius: 8px !important
-                list-style: none !important
-                & a
-                    color: #9E989D !important
-                    font-size: 1rem
-                    display: block
-                    width: 100%
-                    & span
-                        margin-left: .6rem !important
-                &:hover
-                    background: var(--principal-color) !important
-                    & a
-                        color: white !important
-                &.active
-                    background: var(--principal-color) !important
-                    & a
-                        color: white !important
 
 // Menú lateral del admin de BookRiders y Dumasoft. Fijo al hacer scroll, con los
 // títulos de sección y los iconos de las opciones alineados en la misma columna. Es un popover: en escritorio
@@ -261,9 +200,6 @@
     color: #fff
 .menu--movil ul li:hover a
     color: var(--link-menu-hover)
-
-details[open] .menu-section-title::after
-    transform: rotate(90deg)
 
 @media screen and (max-width: 47.5rem)
     .menu

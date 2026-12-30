@@ -217,16 +217,6 @@ $catalog-mobile: 47.5rem
         gap: .75rem
         padding-top: 1rem
         border-top: 1px solid $catalog-border
-    &__more
-        color: var(--principal-color)
-        font-family: var(--bold-font), sans-serif
-        font-size: .875rem
-        white-space: nowrap
-        & i
-            margin-left: .25rem
-            transition: transform .2s
-    &:hover &__more i
-        transform: translateX(3px)
 
 .catalog-chip
     display: inline-flex
@@ -279,26 +269,6 @@ $catalog-mobile: 47.5rem
         cursor: pointer
         &:hover
             background: rgba(255, 255, 255, .1)
-
-.catalog-cta
-    margin: 4.5rem 0 2rem
-    padding: 3.5rem 2rem
-    border: 1px solid $catalog-border
-    border-radius: 1.5rem
-    background: white
-    box-shadow: $catalog-shadow
-    color: var(--secondary-color)
-    text-align: center
-    & h2
-        margin: 0 0 .75rem
-        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem)
-    & p
-        max-width: 32rem
-        margin: 0 auto 1.75rem
-        color: $catalog-muted
-        line-height: 1.6
-    & .btn
-        display: inline-flex
 
 .product-sheet
     flex: 1
@@ -574,8 +544,6 @@ $catalog-mobile: 47.5rem
             border-bottom: 1px solid $catalog-border
         & .catalog-card__body
             padding: 1.5rem
-    .catalog-cta
-        padding: 2.5rem 1.25rem
     .product-sheet__hero
         grid-template-columns: minmax(0, 1fr)
         padding-top: 2rem

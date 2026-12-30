@@ -1,48 +1,10 @@
-.presentation
-    &--content
-        max-width: 1160px
-        margin: 0 auto
-        padding: 40px 0
-    &--double-column
-        display: grid
-        grid-template-columns: 1fr 1fr
-        gap: 20px
-    &--item
-        padding: 0 40px
-    & svg
-        padding: 40px 0
-
-.presentation--title
-    & h1
-        font-size: 52px
-        line-height: 60px
-    & p
-        font-size: 17px
-        font-weight: 500
-        color: var(--text-breadcrumb)
-        line-height: 30px
-
 @media screen and (max-width: 61.125rem)
     .presentation-grid
         grid-template-columns: repeat(2, 1fr)
-    .presentation--title
-        & h1
-            font-size: 32px
-            line-height: 50px
-            padding: 0
-        & p
-            padding: 20px 0
 
 @media screen and (max-width: 38.75rem)
     .presentation-grid
         grid-template-columns: 1fr
-    .presentation--title
-        & h1
-            font-size: 24px
-            line-height: 50px
-            padding: 0
-        & p
-            padding: 20px 0
 
 @media (min-width: 1024px)
     .presentation-grid--description p

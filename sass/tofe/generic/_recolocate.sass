@@ -5,9 +5,6 @@ html, body
 .svg--color
     fill: var(--principal-color)
 
-.swagger-ui .information-container, .swagger-ui .topbar
-    display: none
-
 .menu svg .simbol--dog
     fill: var(--simbol-menu)
     fill-rule: nonzero
@@ -15,19 +12,6 @@ html, body
     fill: var(--simbol-menu)
     fill-rule: nonzero
 .menu svg .simbol--duma
-    fill: #fff
-    fill-rule: nonzero
-.logo--admin
-    display: grid
-.logo--admin svg
-    width: 120px
-.logo--admin svg .simbol--dog
-    fill: var(--simbol-menu)
-    fill-rule: nonzero
-.logo--admin svg .simbol--soft
-    fill: var(--simbol-menu)
-    fill-rule: nonzero
-.logo--admin svg .simbol--duma
     fill: #fff
     fill-rule: nonzero
 
@@ -39,19 +23,11 @@ a
 a:hover, a:focus
     color: var(--link-normal-hover)
 
-.check.normal input:checked~.checkmark
-    background-color: #373a36
-.check.normal:hover input~.checkmark
-    background-color: var(--principal-color)
-
 .menu--rojo_duma
     display: grid
     grid-template-columns: 170px calc(100% - 170px)
     background-color: var(--principal-color)
     transition: background-color 500ms linear
-.menu--rojo_duma .menspan
-    color: #fff
-    font-family: "nasalization", sans-serif
 .menu--rojo_duma ul li a
     padding: 0 10px
     color: #fff
@@ -85,31 +61,9 @@ a:hover, a:focus
 .modal--close:focus a
     color: var(--boton-close-modal)
 
-.presentation-app--item
-    background: var(--background-presentation-app)
-
 @media screen and (max-width: 47.5rem)
     .footer--dumasoft
         grid-template-columns: 1fr
-
-.contact--form input:focus-visible,
-.contact--form textarea:focus-visible
-    outline-color: var(--principal-color)
-.note--content p
-    font-weight: 300
-    font-size: .855rem
-    line-height: 22px
-.note--content h1,
-.note--content h2,
-.note--content h3,
-.note--content h4,
-.note--content h5,
-.note--content h6
-    background-color: rgba(0, 0, 0, 0)
-    color: var(--body-quiet-color)
-    padding: 0
-    width: 100%
-    border-bottom: 1px dashed #d8d1d2
 
 .field-get_notes,
 .field-get_quotes,
@@ -117,13 +71,6 @@ a:hover, a:focus
 .field-personal_books,
 .field-get_child_notes
     display: block !important
-
-.fa-green
-    color: #4db24d
-.fa-red
-    color: #d2401e
-.fa-green, .fa-red
-    font-size: 15px
 
 table th, table td
     padding: 6px 13px
