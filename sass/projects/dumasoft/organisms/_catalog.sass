@@ -1,6 +1,6 @@
-$catalog-border: #E5E7EB
-$catalog-muted: #6B7280
-$catalog-soft: #F7F7F8
+$catalog-border: var(--border-soft, #E5E7EB)
+$catalog-muted: var(--text-muted, #6B7280)
+$catalog-soft: var(--surface-soft, #F7F7F8)
 $catalog-code: #0F1B24
 $catalog-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .08)
 $catalog-shadow-hover: 0 2px 4px rgba(26, 45, 60, .06), 0 20px 40px -12px rgba(26, 45, 60, .22)
@@ -36,7 +36,7 @@ $catalog-mobile: 47.5rem
 
 .catalog
     flex: 1
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
     &__hero
         padding-top: 4rem
         text-align: center
@@ -126,8 +126,8 @@ $catalog-mobile: 47.5rem
     overflow: hidden
     border: 1px solid $catalog-border
     border-radius: 1rem
-    background: white
-    color: var(--secondary-color)
+    background: var(--surface, white)
+    color: var(--text-strong, var(--secondary-color))
     scroll-margin-top: 1rem
     transition: transform .2s, box-shadow .2s, border-color .2s
     &:hover
@@ -165,7 +165,7 @@ $catalog-mobile: 47.5rem
         &--icon
             color: var(--principal-color)
             font-size: 4rem
-            background: color-mix(in srgb, var(--principal-color) 8%, white)
+            background: color-mix(in srgb, var(--principal-color) 8%, var(--surface, white))
     &__status
         position: absolute
         top: .875rem
@@ -182,7 +182,7 @@ $catalog-mobile: 47.5rem
         gap: .875rem
     &__icon
         +catalog-square(2.5rem, .625rem)
-        background: color-mix(in srgb, var(--principal-color) 12%, white)
+        background: color-mix(in srgb, var(--principal-color) 12%, var(--surface, white))
         color: var(--principal-color)
         font-size: 1.125rem
     &__name
@@ -225,8 +225,8 @@ $catalog-mobile: 47.5rem
     padding: .25rem .625rem
     border: 1px solid $catalog-border
     border-radius: 999px
-    background: white
-    color: #374151
+    background: var(--surface, white)
+    color: var(--text-strong, #374151)
     font-size: .75rem
     font-family: var(--bold-font), sans-serif
     line-height: 1.4
@@ -272,7 +272,7 @@ $catalog-mobile: 47.5rem
 
 .product-sheet
     flex: 1
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
     &__breadcrumb
         display: flex
         flex-wrap: wrap
@@ -289,7 +289,7 @@ $catalog-mobile: 47.5rem
         & i
             font-size: .625rem
         & span
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
     &__hero
         display: grid
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr)
@@ -330,7 +330,7 @@ $catalog-mobile: 47.5rem
         margin: 0 0 1.5rem
         padding: .875rem 1rem
         border-radius: .75rem
-        background: color-mix(in srgb, var(--principal-color) 8%, white)
+        background: color-mix(in srgb, var(--principal-color) 8%, var(--surface, white))
         font-size: .9375rem
         & i
             color: var(--principal-color)
@@ -344,7 +344,7 @@ $catalog-mobile: 47.5rem
         overflow: hidden
         border: 1px solid $catalog-border
         border-radius: 1rem
-        background: white
+        background: var(--surface, white)
         box-shadow: 0 0 0 1px rgba(26, 45, 60, .02), 0 40px 80px -32px rgba(26, 45, 60, .4)
         & img
             display: block
@@ -375,7 +375,7 @@ $catalog-mobile: 47.5rem
         &--icon
             aspect-ratio: 4 / 3
             border-radius: 1.5rem
-            background: color-mix(in srgb, var(--principal-color) 8%, white)
+            background: color-mix(in srgb, var(--principal-color) 8%, var(--surface, white))
             color: var(--principal-color)
             font-size: 7rem
     &__section
@@ -401,7 +401,7 @@ $catalog-mobile: 47.5rem
             padding: 1.125rem 1.25rem
             border: 1px solid $catalog-border
             border-radius: .75rem
-            background: white
+            background: var(--surface, white)
             font-size: .9375rem
             line-height: 1.5
         & i
@@ -418,7 +418,7 @@ $catalog-mobile: 47.5rem
             overflow: hidden
             border: 1px solid $catalog-border
             border-radius: .75rem
-            background: white
+            background: var(--surface, white)
             transition: box-shadow .2s, transform .2s
             &:hover
                 transform: translateY(-2px)
@@ -446,7 +446,7 @@ $catalog-mobile: 47.5rem
             padding: 1.5rem
             border: 1px solid $catalog-border
             border-radius: 1rem
-            background: white
+            background: var(--surface, white)
             counter-increment: step
             &::before
                 content: counter(step)

@@ -1,10 +1,10 @@
 // Página de contacto de Dumasoft. Usa la cabecera del catálogo (catalog__hero) y añade sus clases
 // con el prefijo contact-page / contact-form, así no cambia el .contact que usan otros proyectos.
 
-$contact-border: #E5E7EB
-$contact-muted: #6B7280
-$contact-soft: #F7F7F8
-$contact-error: #DC2626
+$contact-border: var(--border-soft, #E5E7EB)
+$contact-muted: var(--text-muted, #6B7280)
+$contact-soft: var(--surface-soft, #F7F7F8)
+$contact-error: var(--text-error, #DC2626)
 $contact-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .08)
 $contact-tablet: 64rem
 
@@ -28,9 +28,9 @@ $contact-tablet: 64rem
             padding: 1.25rem
             border: 1px solid $contact-border
             border-radius: 1rem
-            background: white
+            background: var(--surface, white)
         & a, & span:not([class])
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
             font-size: 1.0625rem
             text-decoration: none
             overflow-wrap: anywhere
@@ -57,7 +57,7 @@ $contact-tablet: 64rem
         padding: 2.5rem
         border: 1px solid $contact-border
         border-radius: 1.5rem
-        background: white
+        background: var(--surface, white)
         box-shadow: $contact-shadow
     &__sent
         padding: 2rem 0
@@ -77,7 +77,7 @@ $contact-tablet: 64rem
         height: 4rem
         margin-bottom: 1.25rem
         border-radius: 50%
-        background: color-mix(in srgb, var(--principal-color) 12%, white)
+        background: color-mix(in srgb, var(--principal-color) 12%, var(--surface, white))
         color: var(--principal-color)
         font-size: 1.75rem
     &__again
@@ -107,7 +107,7 @@ $contact-tablet: 64rem
         display: grid
         gap: .5rem
         & label
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
             font-family: var(--bold-font), sans-serif
             font-size: .875rem
         & input, & textarea
@@ -117,14 +117,14 @@ $contact-tablet: 64rem
             border: 1px solid $contact-border
             border-radius: .75rem
             background: $contact-soft
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
             font: inherit
             font-size: 1rem
             outline: 0
             transition: border-color .2s, box-shadow .2s, background .2s
             &:focus
                 border-color: var(--principal-color)
-                background: white
+                background: var(--surface, white)
                 box-shadow: 0 0 0 4px color-mix(in srgb, var(--principal-color) 15%, transparent)
         & textarea
             min-height: 10rem
@@ -141,7 +141,7 @@ $contact-tablet: 64rem
         gap: .625rem
         padding: .875rem 1rem
         border-radius: .75rem
-        background: color-mix(in srgb, $contact-error 8%, white)
+        background: color-mix(in srgb, $contact-error 8%, var(--surface, white))
         color: $contact-error
         font-size: .9375rem
         & i

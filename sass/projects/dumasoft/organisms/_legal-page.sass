@@ -1,5 +1,5 @@
-$legal-border: #E5E7EB
-$legal-muted: #6B7280
+$legal-border: var(--border-soft, #E5E7EB)
+$legal-muted: var(--text-muted, #6B7280)
 
 .legal-page
     &__updated
@@ -12,7 +12,7 @@ $legal-muted: #6B7280
         margin-bottom: 3rem
         padding: 2rem
         border-radius: 1.25rem
-        background: color-mix(in srgb, var(--principal-color) 6%, white)
+        background: color-mix(in srgb, var(--principal-color) 6%, var(--surface, white))
         & h2
             margin: 0 0 1rem
             font-size: 1.25rem

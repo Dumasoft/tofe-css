@@ -24,7 +24,7 @@ $list-control: 40px
             align-items: center
             gap: .75rem
             margin: 0
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
             font-family: var(--regular-font), sans-serif
             font-size: .875rem
             font-weight: 600
@@ -36,7 +36,7 @@ $list-control: 40px
             height: $list-control !important
             margin: 0
             padding: 0 2.25rem 0 .75rem !important
-            background-color: white
+            background-color: var(--surface, white)
             background-size: 18px
             font-family: var(--regular-font), sans-serif
             font-size: .875rem !important
@@ -68,7 +68,7 @@ $list-control: 40px
         box-sizing: border-box
         border: 1px solid var(--border)
         border-radius: 12px
-        background: white
+        background: var(--surface, white)
     & #result_list
         border-collapse: collapse
         & th, & td
@@ -83,7 +83,7 @@ $list-control: 40px
                 background: none
             & .text a, & .text span
                 padding: .85rem 1rem
-                color: var(--secondary-color)
+                color: var(--text-strong, var(--secondary-color))
                 font-size: .8125rem
                 font-weight: 600
                 text-transform: none
@@ -102,7 +102,7 @@ $list-control: 40px
         & tbody
             & tr
                 border-top: 1px solid var(--border)
-                background: white !important
+                background: var(--surface, white) !important
                 &:hover
                     background: var(--background-presentation-app) !important
                 &.selected, &:has(.action-select:checked)
@@ -120,7 +120,7 @@ $list-control: 40px
             & th
                 min-width: 9rem
             & th a
-                color: var(--secondary-color)
+                color: var(--text-strong, var(--secondary-color))
                 font-weight: 600
                 text-decoration: none
                 &:hover, &:focus
@@ -134,8 +134,8 @@ $list-control: 40px
                 padding: .4rem .9rem
                 border: 1px solid var(--border)
                 border-radius: 999px
-                background: white
-                color: var(--secondary-color) !important
+                background: var(--surface, white)
+                color: var(--text-strong, var(--secondary-color)) !important
                 font-size: .875rem
                 font-weight: 600
                 line-height: 1.4
@@ -170,7 +170,7 @@ $list-control: 40px
                 padding: 0 .75rem
                 border: 1px solid var(--border)
                 border-radius: 8px
-                background: white
+                background: var(--surface, white)
                 font-size: .9375rem
                 &:focus
                     outline: none

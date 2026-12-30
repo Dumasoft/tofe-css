@@ -1,5 +1,5 @@
-$home-muted: #6B7280
-$home-soft: #F7F7F8
+$home-muted: var(--text-muted, #6B7280)
+$home-soft: var(--surface-soft, #F7F7F8)
 $home-tablet: 64rem
 $home-gutter: 2.25rem
 $home-mobile: 47.5rem
@@ -26,7 +26,7 @@ $home-mobile: 47.5rem
         height: 3.5rem
         margin-bottom: 1rem
         border-radius: .875rem
-        background: color-mix(in srgb, var(--principal-color) 12%, white)
+        background: color-mix(in srgb, var(--principal-color) 12%, var(--surface, white))
         color: var(--principal-color)
         font-size: 1.5rem
     &__item
@@ -78,7 +78,7 @@ $home-mobile: 47.5rem
     &__header
         margin: 0
     &__list
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         & h3 a
             color: inherit
             text-decoration: none

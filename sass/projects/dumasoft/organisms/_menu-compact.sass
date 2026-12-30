@@ -70,7 +70,7 @@
 #header:has(> .menu--admin-bar)
     display: block
     padding: 0
-    background: var(--principal-color)
+    background: var(--background-menu, var(--principal-color))
 
 .menu.menu--compact.menu--admin-bar
     & .menu--admin-toggle
@@ -149,9 +149,9 @@
     padding: .5rem
     border: 1px solid var(--border)
     border-radius: 12px
-    background: #fff
+    background: var(--surface, #fff)
     box-shadow: 0 12px 32px rgba(0, 0, 0, .12)
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
     &__header
         display: flex
         align-items: center
@@ -170,7 +170,7 @@
             overflow: hidden
             text-overflow: ellipsis
             white-space: nowrap
-            color: #888
+            color: var(--text-muted, #888)
             font-size: .8125rem
     &__role
         align-self: flex-start
@@ -178,7 +178,7 @@
         padding: .125rem .5rem
         border-radius: 999px
         background: var(--background-input)
-        color: var(--secondary-color) !important
+        color: var(--text-strong, var(--secondary-color)) !important
         font-size: .75rem !important
     &__items
         margin: .375rem 0 !important
@@ -194,7 +194,7 @@
         border-radius: 8px
         background: none
         // !important: el admin de Django pinta de blanco los enlaces de la cabecera con #header a:link
-        color: var(--secondary-color) !important
+        color: var(--text-strong, var(--secondary-color)) !important
         font: inherit
         font-size: .875rem
         text-align: left
@@ -202,10 +202,10 @@
         cursor: pointer
         &:hover, &:focus-visible
             background: var(--background-input)
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
         & i
             width: 1.125rem
-            color: #888
+            color: var(--text-muted, #888)
             text-align: center
         & span
             color: inherit

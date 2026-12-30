@@ -2,8 +2,8 @@
 // Los campos usan contact-form (página de contacto); las clases propias llevan el prefijo login-page,
 // así no cambia el .container--login que usan BookRiders y HISPT.
 
-$login-border: #E5E7EB
-$login-muted: #6B7280
+$login-border: var(--border-soft, #E5E7EB)
+$login-muted: var(--text-muted, #6B7280)
 $login-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 24px 48px -12px rgba(26, 45, 60, .18)
 
 .login-page
@@ -13,8 +13,8 @@ $login-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 24px 48px -12px rgba(26, 45, 6
     min-height: 100vh
     padding: 2rem 1rem
     box-sizing: border-box
-    background: color-mix(in srgb, var(--principal-color) 5%, #F7F7F8)
-    color: var(--secondary-color)
+    background: color-mix(in srgb, var(--principal-color) 5%, var(--background-login, #F7F7F8))
+    color: var(--text-strong, var(--secondary-color))
     &__card
         display: grid
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr)
@@ -23,7 +23,7 @@ $login-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 24px 48px -12px rgba(26, 45, 6
         overflow: hidden
         border: 1px solid $login-border
         border-radius: 1.5rem
-        background: white
+        background: var(--surface, white)
         box-shadow: $login-shadow
     &__brand
         display: flex
@@ -47,7 +47,7 @@ $login-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 24px 48px -12px rgba(26, 45, 6
         &--mobile
             display: none
             & .simbol--duma
-                fill: var(--secondary-color)
+                fill: var(--text-strong, var(--secondary-color))
     &__claim
         margin: 0
         color: rgba(255, 255, 255, .75)
@@ -96,7 +96,7 @@ $login-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 24px 48px -12px rgba(26, 45, 6
     align-items: center
     gap: .625rem
     justify-self: start
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
     font-size: .9375rem
     cursor: pointer
     & input

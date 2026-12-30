@@ -59,7 +59,7 @@
             & i
                 font-size: 1.8rem
     &--rojo_duma
-        background-color: var(--principal-color)
+        background-color: var(--background-menu, var(--principal-color))
         & ul
             & li
                 &:hover
@@ -203,7 +203,7 @@
         outline-offset: 2px
 
 .menu--movil
-    background-color: var(--principal-color)
+    background-color: var(--background-menu, var(--principal-color))
     border-top: 1px solid #373a36
 .menu--movil ul li a
     color: #fff
