@@ -1,0 +1,193 @@
+// Portada del admin de HISPT: totales, medidas por cultura, lo que falta por completar y últimos cambios.
+// Con .hispt-admin delante para ganar a los estilos de Django y a admin.css, que también lleva los !important
+
+@use '../settings/variables' as *
+
+// Django deja la portada en 600px
+.hispt-admin.dashboard #content
+    width: auto
+
+.hispt-admin .hispt-panel
+    max-width: 75rem
+    & h1
+        margin: .5rem 0 1.75rem
+        color: $black
+        font-family: $sans
+        font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem)
+        font-weight: 900
+        line-height: 1.1
+    & h2
+        margin: 0
+        padding: 0 0 .625rem
+        border-bottom: 1px solid $black
+        color: $black
+        font-family: $sans
+        font-size: .875rem !important
+        font-weight: 700
+        letter-spacing: .1em
+        text-transform: uppercase
+    & ul
+        margin: 0
+        padding: 0
+        list-style: none
+    & li
+        list-style: none
+    & a:link, & a:visited
+        color: $black
+        text-decoration: none
+    & a:hover
+        color: $granate
+    & a:focus-visible
+        outline: 2px solid $granate
+        outline-offset: 2px
+
+    // Totales: columnas entre una regla gruesa y una fina
+    & .hispt-panel__stats
+        display: grid
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        margin-bottom: 3rem
+        border-top: 4px solid $black
+        border-bottom: 1px solid $black
+        & li + li
+            border-left: 1px solid $rule
+        & li:not(:first-child) a
+            padding-left: 1.5rem
+        & a
+            display: flex
+            flex-direction: column
+            padding: 1.25rem 1rem 1.25rem 0
+            &:hover .hispt-panel__stat-total
+                color: $granate-dark
+    & .hispt-panel__stat-label
+        font-weight: 600
+    & .hispt-panel__stat-total
+        margin: .375rem 0
+        color: $granate
+        font-size: 2.75rem
+        font-weight: 900
+        line-height: 1
+    & .hispt-panel__stat-detail
+        color: $muted
+        font-family: $serif
+        font-style: italic
+
+    & .hispt-panel__grid
+        display: grid
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr)
+        gap: 3rem
+        align-items: start
+        margin-bottom: 3rem
+
+    & .hispt-panel__scroll
+        overflow-x: auto
+    & .hispt-panel__table
+        width: 100%
+        & tr
+            background: none
+        & th, & td
+            padding: .75rem .5rem
+            border: 0
+            border-bottom: 1px solid $rule
+            background: none
+            font-size: .9375rem
+            font-variant-numeric: tabular-nums
+            text-align: right
+            white-space: nowrap
+            word-break: normal
+            &:first-child
+                padding-left: 0
+                text-align: left
+        & thead th
+            color: $muted
+            font-size: .8125rem
+            font-weight: 600
+            text-transform: none
+        & tbody th
+            font-weight: 600
+        & tbody a
+            text-decoration: none
+            &:hover
+                text-decoration: underline
+        & .is-empty
+            color: $muted
+
+    & .hispt-panel__pending
+        & li
+            border-bottom: 1px solid $rule
+        & a
+            display: grid
+            grid-template-columns: minmax(0, 1fr) auto
+            gap: .5rem 1rem
+            padding: .75rem 0
+            font-size: .9375rem
+        & progress
+            grid-column: 1 / -1
+            appearance: none
+            width: 100%
+            height: 4px
+            border: 0
+            background: $rule
+            &::-webkit-progress-bar
+                background: $rule
+            &::-webkit-progress-value
+                background: $granate
+            &::-moz-progress-bar
+                background: $granate
+    & .hispt-panel__count
+        color: $muted
+        & b
+            color: $black
+
+    & .hispt-panel__changes li
+        display: grid
+        grid-template-columns: 6rem minmax(0, 1fr) auto
+        gap: 1rem
+        align-items: baseline
+        padding: .75rem 0
+        border-bottom: 1px solid $rule
+        font-size: .9375rem
+    & .hispt-panel__action
+        color: $granate
+        font-weight: 600
+    & .hispt-panel__object
+        overflow-wrap: anywhere
+        & a
+            font-weight: 600
+        & span
+            margin-left: .5rem
+            color: $muted
+    & .hispt-panel__when
+        color: $muted
+        font-family: $serif
+        font-style: italic
+
+    & .hispt-panel__more
+        margin: 1rem 0 0
+        font-weight: 600
+
+    & .hispt-panel__empty
+        margin: 0
+        padding: 1.25rem 0
+        color: $muted
+        font-family: $serif
+        font-size: 1rem
+        font-style: italic
+
+@media screen and (max-width: $tablet)
+    .hispt-admin .hispt-panel
+        & .hispt-panel__grid
+            grid-template-columns: minmax(0, 1fr)
+
+@media screen and (max-width: $mobile)
+    .hispt-admin .hispt-panel
+        & .hispt-panel__stats
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+            & li:nth-child(3)
+                border-left: 0
+                & a
+                    padding-left: 0
+            & li:nth-child(n + 3)
+                border-top: 1px solid $rule
+        & .hispt-panel__changes li
+            grid-template-columns: minmax(0, 1fr)
+            gap: .25rem

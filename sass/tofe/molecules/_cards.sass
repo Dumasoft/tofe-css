@@ -1,0 +1,32 @@
+.card
+    &--no-results
+        background: #FFF7E6
+        color: var(--text-pastel, inherit)
+        border-radius: 12px
+        padding: 1rem
+        margin: 1rem 0
+        display: grid
+        grid-template-columns: 20px 1fr
+        grid-gap: 1rem
+        & .card--icon
+            font-size: 1rem
+            color: #926800
+            padding: 6px 0
+    &--add
+        background: var(--surface-soft, #F3F5F4)
+        border-radius: 12px
+        padding: 1rem
+        margin: 1rem 0
+        display: grid
+        grid-template-columns: 1fr 1fr
+        grid-gap: 1rem
+        justify-content: center
+        align-items: center
+    &--footer
+        padding-top: 0.3rem
+        display: flex
+        flex-direction: row-reverse
+        & span
+            margin: 0 7px
+        & i
+            font-size: 20px

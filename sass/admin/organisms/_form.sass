@@ -10,11 +10,8 @@ div.readonly
     margin-left: 0 !important
 div.readonly table
     width: 100% !important
-form .django-ckeditor-widget, form .cke
-    width: 100%
-    box-sizing: border-box
 form .related-widget-wrapper-link
-    color: #373a36
+    color: var(--text-strong, #373a36)
 form .flatpickr--container
     display: grid
     grid-template-columns: 1fr 1fr
@@ -52,11 +49,6 @@ form .related-widget-wrapper img
     display: none
 form fieldset
     padding: 0
-/*form .form-row
-    padding: 10px 0 !important
-    display: grid
-    grid-template-columns: calc(50% - 5px) calc(50% - 5px)
-    gap: 10px*/
 .flex-container
     display: grid !important
 .flex-container.form-multiline
@@ -102,7 +94,6 @@ form .form-row label
 form .form-row label.required
     color: #f8485e
 
-
 .related-widget-wrapper
     overflow: hidden
     float: left
@@ -110,13 +101,6 @@ form .form-row label.required
 
 .add-related, .change-related
     font-size: 1.5rem
-
-input.thin--dumasoft,
-textarea.thin--dumasoft
-    color: #373a36
-input.thin--dumasoft:focus,
-textarea.thin--dumasoft:focus
-    border: 1px solid #f8485e
 
 .sticky
     & #nav-filter
@@ -137,12 +121,6 @@ form fieldset .fieldBox
     & [type=checkbox]:not(:checked),
     & [type=checkbox]:checked
         display: none
-
-.tool-admin
-    font-size: 1rem
-    margin: 0 5px
-
-
 
 .errornote
     border: none !important

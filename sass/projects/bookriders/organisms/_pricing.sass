@@ -1,0 +1,130 @@
+.pricing
+    display: grid
+    grid-template-columns: 1fr 1fr 1fr
+    gap: 30px
+    padding: 60px 0
+    &--badge
+        position: absolute
+        top: 0
+        left: 50%
+        transform: translate(-50%, -50%)
+        display: inline-flex
+        align-items: center
+        gap: 8px
+        padding: 8px 18px
+        border-radius: 8px
+        background: #F2DC9B
+        color: white
+        font-size: 12px
+        font-weight: 700
+        text-transform: uppercase
+        letter-spacing: 0.05em
+        white-space: nowrap
+        & i
+            font-size: 14px
+        // Colores como los de los botones
+        &--primary
+            background: var(--principal-color)
+        &--gray
+            background: var(--gray-button)
+    &--card
+        position: relative
+        border-radius: 24px
+        border: 1px solid #D9D9D9
+        padding: 30px
+        background: var(--surface, white)
+        min-height: 400px
+        // Título del plan: h1 en el perfil y h3 en la portada, donde va bajo el h2 de la sección
+        & h1, & h3
+            font-size: 24px
+        & h3
+            margin: .67em 0
+        & p
+            font-size: 1rem
+            color: #9E989D
+            & b
+                color: var(--text-strong, black)
+        & ul
+            list-style: none
+            padding: 0
+            margin: 0
+            & li
+                position: relative
+                list-style: none
+                padding-left: 28px
+                margin-bottom: 12px
+                line-height: 1.5
+                &::before
+                    content: ""
+                    position: absolute
+                    left: 0
+                    top: 0.35em
+                    width: 16px
+                    height: 16px
+                    background-color: currentColor
+                    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 9 17 20 6'/%3E%3C/svg%3E") no-repeat center / contain
+                    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 9 17 20 6'/%3E%3C/svg%3E") no-repeat center / contain
+
+    // Plan que tiene el usuario en su cuenta
+    &--current
+        border: 2px solid var(--principal-color)
+
+    // El botón de cambiar de plan, separado de lo que incluye
+    &--card > .btn
+        margin: .5rem 0 1rem
+
+    &--basic
+        & .pricing--icon
+            color: #9E989D
+    &--plus
+        & .pricing--icon
+            color: #349BE8
+    &--unlimited
+        & .pricing--icon
+            color: #59C2B5
+    &--icon
+        font-size: 32px
+
+@media screen and (max-width: 48rem)
+    .pricing
+        grid-template-columns: 1fr
+
+// Comparación del plan actual con el nuevo antes de cambiar, con el nuevo resaltado. Las reglas generales de
+// tablas (normalize y container) llevan !important en el fondo, el relleno y la letra: aquí también hace falta
+.plan-change
+    width: 100%
+    margin: 1.5rem 0
+    border: 1px solid var(--border)
+    border-radius: 8px
+    border-collapse: separate
+    border-spacing: 0
+    overflow: hidden
+    & thead
+        background: none
+    & tr
+        background: none !important
+    & th, & td
+        padding: .75rem 1rem !important
+        border: 0
+        vertical-align: middle
+        text-align: left
+    & tbody tr > *
+        border-top: 1px solid var(--border)
+    & thead th
+        font-size: .75rem !important
+        font-weight: 600 !important
+        text-transform: none
+        color: var(--text-breadcrumb)
+    & tbody th
+        font-size: .875rem !important
+        color: var(--text-breadcrumb)
+    & td
+        font-size: .9375rem !important
+        color: var(--text-strong, var(--secondary-color))
+    & tr > :last-child
+        background: color-mix(in srgb, var(--principal-color) 8%, white) !important
+    & thead th:last-child
+        color: var(--principal-color)
+    @media screen and (max-width: 47.5rem)
+        & th, & td
+            padding: .625rem .5rem !important

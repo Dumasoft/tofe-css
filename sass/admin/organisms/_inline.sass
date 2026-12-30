@@ -1,0 +1,191 @@
+.inline-group
+    border: none
+    margin: 2rem 1.9rem 0 !important
+    & fieldset.module
+        border: none
+        margin: 0
+        padding: 0
+    & h2.inline-heading
+        background: none !important
+        border: none !important
+        color: var(--text-strong, var(--secondary-color)) !important
+        font-size: 1.25rem !important
+        padding: 0 0 .75rem !important
+        margin: 0 !important
+        text-transform: none
+        letter-spacing: 0
+    & input[type=text], & input[type=url], & input[type=number], & input[type=email], & .vTextField,
+    & select, & textarea
+        width: 100%
+        min-height: 44px
+        margin: 0 !important
+        padding: .6rem 1rem !important
+        box-sizing: border-box
+        border: 1px solid var(--border) !important
+        border-radius: 8px !important
+        background: var(--background-input) !important
+        color: var(--text-strong, black) !important
+        font-family: var(--regular-font), sans-serif
+        font-size: 1rem !important
+        &:focus
+            outline: none
+            border-color: var(--principal-color) !important
+    & textarea
+        min-height: 8rem
+        resize: vertical
+    & input[type=checkbox]
+        width: 1.1rem
+        height: 1.1rem
+        min-height: 0
+        margin: 0 !important
+        accent-color: var(--principal-color)
+        cursor: pointer
+    & .add-row
+        background: none !important
+        border: none !important
+        padding: .75rem 0 0 !important
+        & a
+            padding: 0 !important
+            background: none !important
+            color: var(--principal-color) !important
+            font-weight: 600
+            &::before
+                content: "+ "
+
+.inline-group .tabular
+    border: none
+    overflow: visible
+    & .wrapper
+        overflow-x: auto
+        border: 1px solid var(--border)
+        border-radius: 10px
+    & table
+        width: 100%
+        border-collapse: collapse
+    & th
+        padding: .75rem 1rem !important
+        border: none
+        background: var(--background-input)
+        color: var(--text-breadcrumb)
+        font-size: .75rem
+        font-weight: 600
+        text-transform: uppercase
+        letter-spacing: .04em
+        text-align: left
+    & tr.form-row td
+        padding: .75rem 1rem !important
+        border: none
+        border-top: 1px solid var(--border)
+        background: var(--surface, white)
+        vertical-align: middle !important
+    & th.original, & tr.form-row td.original
+        width: 0
+        padding: 0 !important
+    & th.column-order, & tr.form-row td.field-order
+        width: 7rem
+    & th:last-child, & tr.form-row td.delete
+        width: 6rem
+        text-align: center
+    & tr.add-row td
+        padding: .75rem 1rem !important
+        border-top: 1px solid var(--border)
+        background: var(--surface, white)
+
+.inline-group .inline-related:not(.tabular)
+    margin-bottom: 1rem
+    padding: 0 1.25rem 1rem
+    border: 1px solid var(--border)
+    border-radius: 10px
+    background: var(--surface, white)
+    & h3
+        display: flex
+        align-items: center
+        justify-content: space-between
+        gap: 1rem
+        margin: 0 -1.25rem 1rem
+        padding: .9rem 1.25rem !important
+        border: none
+        border-bottom: 1px solid var(--border)
+        background: var(--background-input) !important
+        border-radius: 10px 10px 0 0
+        color: var(--text-strong, var(--secondary-color))
+        font-size: 1rem
+        font-weight: 600
+        & b
+            color: var(--text-breadcrumb)
+            font-weight: 400
+        & .delete
+            float: none
+            margin-left: auto
+            & input[type=checkbox]
+                position: absolute
+                opacity: 0
+            & label
+                margin: 0 !important
+                color: var(--red) !important
+                font-family: var(--regular-font), sans-serif
+                font-size: .875rem !important
+                font-weight: 600
+                cursor: pointer
+    & .form-row
+        padding: 0 0 1rem !important
+        border: none
+    & .form-row.form-multiline
+        display: flex !important
+        flex-wrap: wrap
+        gap: 0 1rem
+        & > .fieldBox
+            flex: 1 1 12rem
+            min-width: 0
+            margin: 0 !important
+            padding: 0 !important
+            border: none !important
+    & .flex-container
+        display: flex !important
+        flex-direction: column
+        align-items: stretch
+        gap: .4rem
+    & label
+        float: none
+        width: auto !important
+        margin: 0 !important
+        padding: 0 !important
+        color: var(--text-strong, var(--secondary-color)) !important
+        font-family: var(--regular-font), sans-serif
+        font-size: .875rem !important
+        font-weight: 600
+        &.required::after
+            content: " *"
+            color: var(--principal-color)
+    & .help
+        order: 3
+        margin: 0 !important
+        padding: 0 !important
+        color: var(--text-breadcrumb)
+        font-size: .8125rem
+    & .flatpickr--container
+        grid-template-columns: 1fr
+        width: 100%
+        & .flatpickr
+            grid-template-columns: 1fr 44px
+            gap: 0
+            & input
+                border-radius: 8px 0 0 8px !important
+            & a
+                box-sizing: border-box
+                width: 44px
+                height: 100%
+                border: 1px solid var(--border)
+                border-left: none
+                border-radius: 0 8px 8px 0
+                cursor: pointer
+    & .editormd
+        width: 100%
+        box-sizing: border-box
+        & textarea
+            min-height: 12rem !important
+            border: none !important
+            border-radius: 0 0 8px 8px !important
+            background: var(--surface, white) !important
+            &:focus
+                border: none !important

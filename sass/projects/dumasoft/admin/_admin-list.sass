@@ -1,0 +1,237 @@
+// Tablas de los listados del admin de Dumasoft (admin/change_list.html). Todo va dentro de .admin-list, que solo
+// pone esa plantilla en el body, para no cambiar los listados de los demás proyectos.
+// Los !important pisan los de las reglas generales de table y a.btn (tofe) y select (_select2.sass)
+
+$list-control: 40px
+
+// Una tabla ancha se desplaza dentro de su caja: sin esto ensancha el contenido y lo saca de la pantalla
+.admin-list #main > .content, .admin-list #changelist .changelist-form-container > div
+    min-width: 0
+
+.admin-list #changelist
+    // Acciones: el desplegable, su botón y el contador en una línea, a la altura del buscador
+    & .actions
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        gap: .5rem .75rem
+        padding: 0 0 1rem
+        background: none
+        color: var(--text-breadcrumb)
+        & label
+            display: flex
+            flex: 0 1 auto
+            align-items: center
+            gap: .75rem
+            margin: 0
+            color: var(--text-strong, var(--secondary-color))
+            font-family: var(--regular-font), sans-serif
+            font-size: .875rem
+            font-weight: 600
+        & select
+            flex: 0 1 auto
+            width: auto
+            min-width: 14rem
+            max-width: 100%
+            height: $list-control !important
+            margin: 0
+            padding: 0 2.25rem 0 .75rem !important
+            background-color: var(--surface, white)
+            background-size: 18px
+            font-family: var(--regular-font), sans-serif
+            font-size: .875rem !important
+            &:focus
+                border-color: var(--principal-color) !important
+        & .button
+            height: $list-control
+            margin: 0
+            padding: 0 1rem
+            border: none
+            border-radius: 8px
+            background: var(--secondary-color)
+            box-shadow: none
+            color: white
+            font-family: var(--regular-font), sans-serif
+            font-size: .875rem
+            &:hover, &:focus
+                background: var(--dark-secondary-color)
+        & span.all, & span.action-counter, & span.clear, & span.question
+            flex: 0 1 auto
+            margin: 0
+            font-size: .875rem
+        & a
+            color: var(--principal-color)
+            font-weight: 600
+
+    // La tabla va en una caja redondeada que se desplaza en horizontal si no cabe
+    & .results
+        box-sizing: border-box
+        border: 1px solid var(--border)
+        border-radius: 12px
+        background: var(--surface, white)
+    & #result_list
+        border-collapse: collapse
+        & th, & td
+            border: none
+            font-family: var(--regular-font), sans-serif
+            line-height: 1.4
+            vertical-align: middle
+        & thead
+            background: var(--background-input)
+            & th
+                padding: 0 !important
+                background: none
+            & .text a, & .text span
+                padding: .85rem 1rem
+                color: var(--text-strong, var(--secondary-color))
+                font-size: .8125rem
+                font-weight: 600
+                text-transform: none
+            // La casilla de marcar todas, alineada con las de las filas
+            & .action-checkbox-column
+                text-align: left
+                & .text span
+                    padding-right: 0
+            & .text a:hover, & .text a:focus
+                background: none
+                color: var(--principal-color)
+            & .sorted .text a
+                color: var(--principal-color)
+            & .sortoptions
+                padding: .8rem .75rem 0 0
+        & tbody
+            & tr
+                border-top: 1px solid var(--border)
+                background: var(--surface, white) !important
+                &:hover
+                    background: var(--background-presentation-app) !important
+                &.selected, &:has(.action-select:checked)
+                    background: rgba(248, 72, 94, .08) !important
+            & th, & td
+                padding: .8rem 1rem !important
+                color: var(--color-web-text)
+                font-size: .9375rem !important
+            & td.action-checkbox
+                width: 1.5rem
+                padding-right: 0 !important
+                text-align: left
+            & .circle-color
+                align-self: center
+            & th
+                min-width: 9rem
+            & th a
+                color: var(--text-strong, var(--secondary-color))
+                font-weight: 600
+                text-decoration: none
+                &:hover, &:focus
+                    color: var(--principal-color)
+            // Botón dentro de una fila (descargar el PDF): una píldora como la de los filtros, para que no compita con
+            // los datos; se llena de color al pasar por encima
+            & .btn--icon
+                display: inline-flex
+                gap: .5rem
+                width: auto
+                padding: .4rem .9rem
+                border: 1px solid var(--border)
+                border-radius: 999px
+                background: var(--surface, white)
+                color: var(--text-strong, var(--secondary-color)) !important
+                font-size: .875rem
+                font-weight: 600
+                line-height: 1.4
+                text-decoration: none
+                white-space: nowrap
+                transition: background-color .2s, border-color .2s, color .2s
+                & i, & svg, & span
+                    float: none
+                    padding: 0
+                    background: none
+                    transition: none
+                & i, & svg
+                    color: var(--principal-color)
+                    font-size: 1rem !important
+                &:hover, &:focus-visible
+                    border-color: var(--principal-color)
+                    background: var(--principal-color)
+                    color: white !important
+                    & i, & svg
+                        color: white
+                &:focus-visible
+                    outline: 2px solid var(--principal-color)
+                    outline-offset: 2px
+            // El «no» de los sí/no, en gris: no es un error y en rojo llamaba más la atención que el propio dato
+            & img[src*="icon-no"]
+                filter: grayscale(1)
+                opacity: .45
+            // Columnas editables (list_editable)
+            & input[type=text], & input[type=number], & input[type=url], & input[type=email]
+                box-sizing: border-box
+                height: $list-control
+                padding: 0 .75rem
+                border: 1px solid var(--border)
+                border-radius: 8px
+                background: var(--surface, white)
+                font-size: .9375rem
+                &:focus
+                    outline: none
+                    border-color: var(--principal-color)
+            & input[type=number]
+                width: 6rem
+        & input[type=checkbox]
+            width: 1rem
+            height: 1rem
+            vertical-align: middle
+            accent-color: var(--principal-color)
+            cursor: pointer
+
+    // Pie: paginación y, en los listados editables, el botón de guardar
+    & .changelist-footer
+        flex-wrap: wrap
+        gap: 1rem
+        padding: 1rem 0
+        border: none
+        & .pagination--bookriders
+            margin: 0
+        & p
+            margin: 0
+            color: var(--text-breadcrumb)
+            font-size: .875rem
+        & input[type=submit]
+            height: $list-control
+            margin: 0 0 0 auto
+            padding: 0 1.25rem
+            border-radius: 8px
+            background: var(--principal-color)
+            font-weight: 700
+            &:hover, &:focus
+                background: var(--dark-primary-color)
+
+    @media screen and (max-width: 47.5rem)
+        // El buscador ocupa la línea y el botón de añadir baja a la siguiente: juntos no cabían
+        & .library--header
+            grid-template-columns: minmax(0, 1fr)
+            gap: .75rem
+            & .filter--items
+                display: flex
+                & label
+                    flex: 1 1 0
+                    min-width: 0
+                    margin-right: .75rem
+            & .filter--input
+                width: 100% !important
+                margin-right: 0 !important
+            & .library--add
+                margin-left: 0
+        & .actions
+            & label
+                flex: 1 1 100%
+                min-width: 0
+            & select
+                flex: 1 1 0
+                min-width: 0
+        & #result_list
+            & th, & td
+                white-space: nowrap
+            // El título sí parte la línea, para dejar ver las demás columnas
+            & tbody th
+                white-space: normal

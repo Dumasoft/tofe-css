@@ -1,0 +1,127 @@
+html, body
+    font-family: var(--regular-font), sans-serif
+h1, h2, h3, h4, h5, h6
+    font-family: var(--bold-font), sans-serif
+
+body
+    background-size: cover
+body .container
+    &--login
+        display: grid
+        place-items: center
+        &--bookriders
+            padding: 2rem 1rem
+            & .form
+                width: 100%
+                max-width: 550px
+            & .card
+                width: 100%
+                font-size: 14px
+                background-color: var(--surface, white)
+                border: 1px solid var(--border)
+                border-radius: 12px
+                padding: 2rem 2.5rem
+                &--header
+                    text-align: center
+                    margin-bottom: 1.5rem
+                    & svg
+                        width: 2rem
+                        fill: var(--text-strong, black)
+                    h1
+                        font-size: 26px
+                        margin: 12px 0 6px
+                    h2
+                        font-family: var(--regular-font), sans-serif
+                        font-size: 15px
+                        font-weight: normal
+                        color: var(--text-breadcrumb)
+                        margin: 0
+                &--footer
+                    justify-content: center
+                    align-content: center
+                    flex-direction: column !important
+                    text-align: center
+                    a
+                        color: var(--principal-color)
+                        font-family: var(--bold-font), sans-serif
+                        text-decoration: underline !important
+                        text-underline-offset: 4px
+                // Ayuda y errores de cada campo: texto pequeño junto al campo, en vez del bloque rojo común
+                & .helptext
+                    display: block
+                    margin-top: 4px
+                    font-size: 12px
+                    color: var(--text-breadcrumb)
+                & .errorlist
+                    margin: 0
+                    padding: 0
+                    background-color: transparent
+                    color: var(--red)
+                    font-size: 12px
+                    // Errores generales del formulario (credenciales, demasiados intentos): recuadro suave
+                    &.nonfield
+                        margin-bottom: 1rem
+                        padding: 10px 12px
+                        border-radius: 8px
+                        background-color: color-mix(in srgb, var(--red) 10%, white)
+                & input[aria-invalid="true"]
+                    border-color: var(--red)
+                // Campos pintados uno a uno (registro): separación entre campos y filas de dos columnas
+                & .form-field
+                    margin-bottom: 1rem
+                & .form-row
+                    display: grid
+                    grid-template-columns: repeat(2, minmax(0, 1fr))
+                    gap: 12px
+                // Fila de "Recuérdame" y "¿Has olvidado la contraseña?" del login
+                & .flex--space
+                    display: flex
+                    flex-wrap: wrap
+                    justify-content: space-between
+                    align-items: center
+                    gap: 8px
+        & .errorlist
+            list-style: none
+            background-color: tomato
+            padding: 10px
+            font-size: 12px
+            color: white
+        & .card
+            margin: auto
+            display: grid
+            box-sizing: border-box
+        & .card--body
+            & input
+                width: 100%
+                box-sizing: border-box
+                border: 1px solid var(--text-breadcrumb)
+                margin-top: 5px
+                outline: none
+                color: var(--text-strong, var(--secondary-color))
+                font-weight: 200
+                font-size: 14px
+                height: 40px
+                border-radius: 8px
+                padding: 5px 10px
+                font-family: var(--regular-font), sans-serif
+                &:focus
+                    border: 1px solid var(--principal-color)
+            & label
+                font-size: 1.05rem
+                font-weight: 700
+                font-family: var(--bold-font), sans-serif
+        & .card--footer
+            & .submit-row
+                align-content: center
+                justify-content: center
+                display: flex
+                margin-top: 14px
+                & button
+                    width: 100%
+
+@media screen and (max-width: 47.5rem)
+    body .container--login--bookriders .card
+        padding: 1.5rem 1.25rem
+        & .form-row
+            grid-template-columns: minmax(0, 1fr)
+            gap: 0

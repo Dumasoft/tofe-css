@@ -1,0 +1,71 @@
+@use '../../../tofe/settings/variables'
+
+$footer-dumasoft-gutter: 2.25rem
+
+.footer
+    &--dumasoft
+        padding: 3rem 0 1.6rem
+        background-color: var(--secondary-color)
+        & .social
+            font-size: 32px
+        & svg
+            width: 150px
+            & .simbol--dog
+                fill: var(--principal-color)
+            & .simbol--soft
+                fill: var(--principal-color)
+            & .simbol--duma
+                fill: white
+        & a, & p, & h1, & span
+            color: white !important
+        & i
+            color: var(--principal-color) !important
+        & .footer--sections, & .sub--footer
+            box-sizing: border-box
+            width: 100%
+            max-width: variables.$max-width-container
+            margin: 0 auto
+            padding-left: $footer-dumasoft-gutter
+            padding-right: $footer-dumasoft-gutter
+        & .footer--sections
+            display: grid
+            grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr))
+            gap: 3rem
+            align-items: start
+            margin-bottom: 25px
+            padding-bottom: 25px
+            border-bottom: 1px solid var(--border-footer)
+            & .footer--section
+                & h1
+                    margin: 0 0 15px
+                    font-size: 16px
+                & p
+                    font-size: 14px
+                    font-weight: 100
+                    font-family: var(--regular-font), sans-serif
+                    line-height: 20px
+                & ul
+                    list-style: none
+                    padding: 0
+                    margin: 0
+                    font-size: 14px
+                    line-height: 30px
+                    & li
+                        display: flex
+                        align-items: baseline
+                        gap: 10px
+                    & i
+                        flex: none
+                        width: 1rem
+                        font-size: 16px
+                & > p
+                    max-width: 20rem
+
+@media screen and (max-width: 47.5rem)
+    .footer--dumasoft
+        .footer--sections
+            grid-template-columns: 1fr
+            gap: 2rem
+        .sub--footer
+            flex-direction: column
+            align-items: flex-start

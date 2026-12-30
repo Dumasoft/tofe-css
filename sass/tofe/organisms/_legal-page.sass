@@ -1,0 +1,46 @@
+// Páginas legales, comunes a BookRiders y Dumasoft: la caja del texto, la ficha del titular y la lista de cookies
+.legal-page
+    box-sizing: border-box
+    width: 100%
+    max-width: 48rem
+    margin: 0 auto
+    padding: 2rem 1.5rem 4rem
+    color: var(--text-strong, var(--secondary-color))
+    &__updated
+        color: var(--text-breadcrumb)
+        font-size: .875rem
+    // Ficha del titular y lista de cookies: bloques con el nombre a la izquierda y el texto a la derecha
+    &__owner, &__cookies
+        display: grid
+        margin: 0 0 1rem
+        border: 1px solid #E5E7EB
+        border-radius: .75rem
+        & dt
+            font-family: var(--bold-font), sans-serif
+        & dd
+            margin: 0
+    &__owner
+        grid-template-columns: 7rem minmax(0, 1fr)
+        gap: .5rem 1rem
+        padding: 1rem 1.25rem
+    &__cookies
+        & > div
+            display: grid
+            grid-template-columns: 7rem minmax(0, 1fr)
+            gap: .25rem 1rem
+            padding: 1rem 1.25rem
+            & + div
+                border-top: 1px solid #E5E7EB
+        & dd
+            grid-column: 2
+            & + dd
+                color: var(--text-breadcrumb)
+                font-size: .875rem
+
+@media screen and (max-width: 47.5rem)
+    .legal-page
+        padding: 1.5rem 1rem 3rem
+        &__owner, &__cookies > div
+            grid-template-columns: minmax(0, 1fr)
+        &__cookies dd
+            grid-column: 1
