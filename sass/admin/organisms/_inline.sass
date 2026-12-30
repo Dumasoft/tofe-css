@@ -8,7 +8,7 @@
     & h2.inline-heading
         background: none !important
         border: none !important
-        color: var(--secondary-color) !important
+        color: var(--text-strong, var(--secondary-color)) !important
         font-size: 1.25rem !important
         padding: 0 0 .75rem !important
         margin: 0 !important
@@ -24,7 +24,7 @@
         border: 1px solid var(--border) !important
         border-radius: 8px !important
         background: var(--background-input) !important
-        color: black !important
+        color: var(--text-strong, black) !important
         font-family: var(--regular-font), sans-serif
         font-size: 1rem !important
         &:focus
@@ -76,7 +76,7 @@
         padding: .75rem 1rem !important
         border: none
         border-top: 1px solid var(--border)
-        background: white
+        background: var(--surface, white)
         vertical-align: middle !important
     & th.original, & tr.form-row td.original
         width: 0
@@ -89,14 +89,14 @@
     & tr.add-row td
         padding: .75rem 1rem !important
         border-top: 1px solid var(--border)
-        background: white
+        background: var(--surface, white)
 
 .inline-group .inline-related:not(.tabular)
     margin-bottom: 1rem
     padding: 0 1.25rem 1rem
     border: 1px solid var(--border)
     border-radius: 10px
-    background: white
+    background: var(--surface, white)
     & h3
         display: flex
         align-items: center
@@ -108,7 +108,7 @@
         border-bottom: 1px solid var(--border)
         background: var(--background-input) !important
         border-radius: 10px 10px 0 0
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         font-size: 1rem
         font-weight: 600
         & b
@@ -150,7 +150,7 @@
         width: auto !important
         margin: 0 !important
         padding: 0 !important
-        color: var(--secondary-color) !important
+        color: var(--text-strong, var(--secondary-color)) !important
         font-family: var(--regular-font), sans-serif
         font-size: .875rem !important
         font-weight: 600
@@ -186,6 +186,6 @@
             min-height: 12rem !important
             border: none !important
             border-radius: 0 0 8px 8px !important
-            background: white !important
+            background: var(--surface, white) !important
             &:focus
                 border: none !important

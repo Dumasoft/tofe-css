@@ -1,7 +1,7 @@
 // Página de perfil de BookRiders: foto, datos, totales y pestañas
 .profile
     &--stat i
-        --fa-primary-color: var(--secondary-color)
+        --fa-primary-color: var(--text-strong, var(--secondary-color))
         --fa-secondary-color: var(--principal-color)
         --fa-secondary-opacity: 1
     &--info
@@ -9,7 +9,7 @@
         align-items: center
         gap: .9rem
         margin-bottom: .75rem
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         & a
             color: var(--principal-color)
             font-weight: 700
@@ -32,7 +32,7 @@
         & strong
             font-size: 1.5rem
             line-height: 1.1
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
         & span
             font-size: .85rem
             color: var(--text-breadcrumb)
@@ -69,11 +69,11 @@
                 & i
                     color: var(--principal-color)
                 &:hover
-                    color: var(--secondary-color)
+                    color: var(--text-strong, var(--secondary-color))
             &.active a
                 border-bottom-color: var(--principal-color)
                 font-weight: 700
-                color: var(--secondary-color)
+                color: var(--text-strong, var(--secondary-color))
     & .pricing
         padding: 2.5rem 0 0
         &--card
@@ -91,7 +91,7 @@
         object-position: center center
         border: 1px solid var(--border)
         border-radius: 12px
-        background: white
+        background: var(--surface, white)
 
 // En móvil: la foto encima de los datos y las pestañas en una sola fila que se desliza
 @media screen and (max-width: 47.5rem)

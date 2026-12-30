@@ -17,7 +17,7 @@
     box-sizing: border-box
     -ms-touch-action: manipulation
     touch-action: manipulation
-    background: #fff
+    background: var(--surface, #fff)
     -webkit-box-shadow: 1px 0 0 #e6e6e6, -1px 0 0 #e6e6e6, 0 1px 0 #e6e6e6, 0 -1px 0 #e6e6e6, 0 3px 13px rgba(0, 0, 0, .08)
     box-shadow: 1px 0 0 #e6e6e6, -1px 0 0 #e6e6e6, 0 1px 0 #e6e6e6, 0 -1px 0 #e6e6e6, 0 3px 13px rgba(0, 0, 0, .08)
 .flatpickr-calendar.open, .flatpickr-calendar.inline
@@ -110,8 +110,8 @@
     display: flex
 .flatpickr-months .flatpickr-month
     background: rgba(0, 0, 0, 0)
-    color: rgba(0, 0, 0, .9)
-    fill: rgba(0, 0, 0, .9)
+    color: var(--text-strong, rgba(0, 0, 0, .9))
+    fill: var(--text-strong, rgba(0, 0, 0, .9))
     height: 34px
     line-height: 1
     text-align: center
@@ -133,8 +133,8 @@
     height: 34px
     padding: 10px
     z-index: 3
-    color: rgba(0, 0, 0, .9)
-    fill: rgba(0, 0, 0, .9)
+    color: var(--text-strong, rgba(0, 0, 0, .9))
+    fill: var(--text-strong, rgba(0, 0, 0, .9))
 .flatpickr-months .flatpickr-prev-month.flatpickr-disabled,
 .flatpickr-months .flatpickr-next-month.flatpickr-disabled
     display: none
@@ -217,7 +217,7 @@
 .flatpickr-current-month input.cur-year[disabled],
 .flatpickr-current-month input.cur-year[disabled]:hover
     font-size: 100%
-    color: rgba(0, 0, 0, .5)
+    color: var(--text-muted, rgba(0, 0, 0, .5))
     background: rgba(0, 0, 0, 0)
     pointer-events: none
 .flatpickr-current-month .flatpickr-monthDropdown-months
@@ -277,7 +277,7 @@ span.flatpickr-weekday
     cursor: default
     font-size: 90%
     background: rgba(0, 0, 0, 0)
-    color: rgba(0, 0, 0, .54)
+    color: var(--text-muted, rgba(0, 0, 0, .54))
     line-height: 1
     margin: 0
     text-align: center
@@ -334,7 +334,7 @@ span.flatpickr-weekday
     border-radius: 150px
     -webkit-box-sizing: border-box
     box-sizing: border-box
-    color: #393939
+    color: var(--text-strong, #393939)
     font-weight: 400
     width: 14.2857143%
     flex-basis: 14.2857143%
@@ -362,7 +362,7 @@ span.flatpickr-weekday
 .flatpickr-day.prevMonthDay:focus,
 .flatpickr-day.nextMonthDay:focus
     outline: 0
-    background: #e6e6e6
+    background: var(--surface-soft, #e6e6e6)
     border-color: #e6e6e6
 .flatpickr-day.today
     border-color: #959ea9
@@ -422,7 +422,7 @@ span.flatpickr-weekday
 .flatpickr-day.notAllowed,
 .flatpickr-day.notAllowed.prevMonthDay,
 .flatpickr-day.notAllowed.nextMonthDay
-    color: rgba(57, 57, 57, .3)
+    color: var(--text-muted, rgba(57, 57, 57, .3))
     background: rgba(0, 0, 0, 0)
     border-color: rgba(0, 0, 0, 0)
     cursor: default
@@ -453,7 +453,7 @@ span.flatpickr-weekday
     display: block
     width: 100%
     max-width: none
-    color: rgba(57, 57, 57, .3)
+    color: var(--text-muted, rgba(57, 57, 57, .3))
     background: rgba(0, 0, 0, 0)
     cursor: default
     border: none
@@ -516,7 +516,7 @@ span.flatpickr-weekday
     padding: 0
     height: inherit
     line-height: inherit
-    color: #393939
+    color: var(--text-strong, #393939)
     font-size: 14px
     position: relative
     -webkit-box-sizing: border-box
@@ -535,7 +535,7 @@ span.flatpickr-weekday
     height: inherit
     float: left
     line-height: inherit
-    color: #393939
+    color: var(--text-strong, #393939)
     font-weight: bold
     width: 2%
     user-select: none
@@ -549,7 +549,7 @@ span.flatpickr-weekday
 .flatpickr-time .flatpickr-am-pm:hover,
 .flatpickr-time input:focus,
 .flatpickr-time .flatpickr-am-pm:focus
-    background: #eee
+    background: var(--surface-soft, #eee)
 
 .flatpickr-input
     border-radius: 8px
@@ -558,7 +558,7 @@ span.flatpickr-weekday
     border: 1px solid var(--border) !important
     font-size: 24px
     box-sizing: border-box
-    color: #000 !important
+    color: var(--text-strong, #000) !important
 .flatpickr
     display: grid
     align-items: center

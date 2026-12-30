@@ -6,7 +6,7 @@
     padding-bottom: 1rem
     & .help
         margin-top: 10px
-        color: black
+        color: var(--text-strong, black)
     & span
         &.info
             margin-top: 8px
@@ -20,7 +20,7 @@
         font-size: 24px
         width: 100%
         box-sizing: border-box
-        color: black !important
+        color: var(--text-strong, black) !important
         &:focus
             border: 1px solid var(--principal-color) !important
     & input
@@ -33,7 +33,7 @@
             height: 50px
             width: 100%
             box-sizing: border-box
-            color: black !important
+            color: var(--text-strong, black) !important
             &:focus
                 border: 1px solid var(--principal-color) !important
         &::placeholder
@@ -100,7 +100,7 @@ body:has(.errornote-custom)
         margin: 0
         font-size: 16px
         font-weight: 500
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         cursor: pointer
 
 div.book-options
@@ -108,7 +108,7 @@ div.book-options
     margin-right: .625rem
     border: 1px solid var(--border)
     border-radius: 8px
-    background: white
+    background: var(--surface, white)
     & > div + div
         border-top: 1px solid var(--border)
     & label
@@ -120,7 +120,7 @@ div.book-options
         cursor: pointer
         font-family: var(--regular-font), sans-serif
         font-size: .875rem
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
     & input
         width: 1.1rem
         height: 1.1rem

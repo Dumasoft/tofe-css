@@ -32,7 +32,7 @@
         border-radius: 24px
         border: 1px solid #D9D9D9
         padding: 30px
-        background: white
+        background: var(--surface, white)
         min-height: 400px
         // Título del plan: h1 en el perfil y h3 en la portada, donde va bajo el h2 de la sección
         & h1, & h3
@@ -43,7 +43,7 @@
             font-size: 1rem
             color: #9E989D
             & b
-                color: black
+                color: var(--text-strong, black)
         & ul
             list-style: none
             padding: 0
@@ -120,7 +120,7 @@
         color: var(--text-breadcrumb)
     & td
         font-size: .9375rem !important
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
     & tr > :last-child
         background: color-mix(in srgb, var(--principal-color) 8%, white) !important
     & thead th:last-child

@@ -8,11 +8,11 @@
         & a
             padding: .5rem 1rem
             border-radius: 999px
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
             font-size: .875rem
             text-decoration: none
             &:hover
-                background: #E9EAEB
+                background: var(--surface-soft, #E9EAEB)
             &[aria-current="page"]
                 background: var(--secondary-color)
                 color: white
@@ -20,7 +20,7 @@
         padding: 3rem
         border: 1px solid #E5E7EB
         border-radius: 1.5rem
-        background: white
+        background: var(--surface, white)
         font-size: .9375rem
         line-height: 1.7
         & h1

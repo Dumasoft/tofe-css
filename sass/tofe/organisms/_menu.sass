@@ -53,7 +53,7 @@
         & ul
             & li
                 & a, & span
-                    color: var(--secondary-color)
+                    color: var(--text-strong, var(--secondary-color))
                     font-size: 1.5rem
         & .menu--smarthphone
             & i
@@ -130,7 +130,7 @@
             height: 100dvh
             max-height: none
             max-width: 85vw
-            background: white
+            background: var(--surface, white)
             box-shadow: 0 0 24px rgba(0, 0, 0, .15)
         &::backdrop
             background: var(--background-modal)
@@ -152,7 +152,7 @@
         cursor: pointer
         list-style: none
         font-family: var(--bold-font), sans-serif
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         transition: background-color .15s ease
         &::-webkit-details-marker
             display: none
@@ -189,7 +189,7 @@
                 transition: color .15s ease
             &:hover
                 background-color: color-mix(in srgb, var(--principal-color) 12%, transparent)
-                color: var(--secondary-color)
+                color: var(--text-strong, var(--secondary-color))
                 & i
                     color: var(--principal-color)
         &.active > a

@@ -6,7 +6,7 @@
     flex-direction: column
     min-width: 180px
     padding: 6px
-    background: white
+    background: var(--surface, white)
     border: 1px solid #e5e7eb
     border-radius: 10px
     box-shadow: 0 8px 24px rgba(0,0,0,0.08)
@@ -20,13 +20,13 @@
         border: none
         background: transparent
         font-size: 14px
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         text-align: left
         border-radius: 8px
         cursor: pointer
         transition: background 0.15s ease, color 0.15s ease
         &:hover
-            background: #f3f4f6
+            background: var(--surface-soft, #f3f4f6)
         &.danger
             color: #ef4444
             &:hover

@@ -7,7 +7,7 @@
     &__app
         border: 1px solid var(--border)
         border-radius: 8px
-        background: white
+        background: var(--surface, white)
         overflow: hidden
     &__title
         display: flex
@@ -17,7 +17,7 @@
         cursor: pointer
         list-style: none
         font-family: var(--bold-font), sans-serif
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         &::-webkit-details-marker
             display: none
         &::after
@@ -59,7 +59,7 @@
         & tbody th
             text-align: left
             font-size: .875rem !important
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
         & td
             width: 4.5rem
             text-align: center

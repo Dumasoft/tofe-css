@@ -13,7 +13,7 @@
         font-size: 1.05rem
         line-height: 1
     &--icon
-        --fa-primary-color: var(--secondary-color)
+        --fa-primary-color: var(--text-strong, var(--secondary-color))
         --fa-secondary-color: var(--principal-color)
         --fa-secondary-opacity: 1
     // Estado de la verificación en dos pasos: gris si está desactivada, con el tono de la marca si está activada
@@ -27,7 +27,7 @@
         // El gris de los campos y no el fondo de la web: en Dumasoft el fondo es blanco (en BookRiders son iguales)
         background: var(--background-input)
         & .profile--icon
-            background: white
+            background: var(--surface, white)
             --fa-primary-color: var(--text-breadcrumb)
             --fa-secondary-color: var(--text-breadcrumb)
             --fa-secondary-opacity: .4
@@ -36,11 +36,11 @@
             line-height: 1.5
         & strong
             display: block
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
         &--on
             background: color-mix(in srgb, var(--principal-color) 12%, white)
             & .profile--icon
-                --fa-primary-color: var(--secondary-color)
+                --fa-primary-color: var(--text-strong, var(--secondary-color))
                 --fa-secondary-color: var(--principal-color)
                 --fa-secondary-opacity: 1
     & .library--header
@@ -50,7 +50,7 @@
         padding: 1rem
         border: 1px solid var(--border)
         border-radius: 12px
-        background: white
+        background: var(--surface, white)
         & svg
             display: block
             width: 200px

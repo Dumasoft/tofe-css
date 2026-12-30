@@ -223,9 +223,9 @@ blockquote
 [type=checkbox]:disabled:checked+label:before
     box-shadow: none
     border-color: #bbb
-    background-color: #e9e9e9
+    background-color: var(--surface-soft, #e9e9e9)
 [type=checkbox]:disabled:checked+label:after
-    color: #777
+    color: var(--text-muted, #777)
 [type=checkbox]:disabled+label
     color: #aaa
 [type=checkbox]:checked:focus+label:before,
@@ -239,4 +239,4 @@ tr:nth-child(even),
 tr:nth-child(even) .errorlist,
 tr:nth-child(odd) + .row-form-errors,
 tr:nth-child(odd) + .row-form-errors .errorlist
-    background-color: white !important
+    background-color: var(--surface, white) !important

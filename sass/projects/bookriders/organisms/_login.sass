@@ -17,7 +17,7 @@ body .container
             & .card
                 width: 100%
                 font-size: 14px
-                background-color: white
+                background-color: var(--surface, white)
                 border: 1px solid var(--border)
                 border-radius: 12px
                 padding: 2rem 2.5rem
@@ -26,6 +26,7 @@ body .container
                     margin-bottom: 1.5rem
                     & svg
                         width: 2rem
+                        fill: var(--text-strong, black)
                     h1
                         font-size: 26px
                         margin: 12px 0 6px
@@ -96,7 +97,7 @@ body .container
                 border: 1px solid var(--text-breadcrumb)
                 margin-top: 5px
                 outline: none
-                color: var(--secondary-color)
+                color: var(--text-strong, var(--secondary-color))
                 font-weight: 200
                 font-size: 14px
                 height: 40px

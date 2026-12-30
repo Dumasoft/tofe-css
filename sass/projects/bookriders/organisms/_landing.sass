@@ -3,6 +3,10 @@
 
 $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .08)
 
+// Las letras del logo son azul oscuro y no se verían sobre el fondo oscuro
+.landing-header .logo svg [fill="#1a2d3c"]
+    fill: var(--text-strong, #1a2d3c)
+
 // Cabecera: el usuario y el botón del menú, que abre una tarjeta (popover) debajo
 .landing-header__actions
     display: flex
@@ -11,7 +15,7 @@ $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .0
         display: flex
         align-items: center
         padding: 0 10px
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         font-size: 1.5rem
         cursor: pointer
         &:hover
@@ -26,7 +30,7 @@ $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .0
     padding: .75rem
     border: 1px solid #E5E7EB
     border-radius: 1rem
-    background: white
+    background: var(--surface, white)
     box-shadow: $landing-shadow
     &:popover-open
         display: flex
@@ -35,18 +39,18 @@ $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .0
     & > a
         padding: .5rem .625rem
         border-radius: .5rem
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         font-size: .875rem
         text-decoration: none
         &:hover
-            background: #F3F4F6
+            background: var(--surface-soft, #F3F4F6)
     &__footer
         margin-top: .5rem
         padding-top: .75rem
         border-top: 1px solid #E5E7EB
 
 .landing
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
     &__hero
         padding: 3rem 1.5rem 0
         text-align: center
@@ -64,13 +68,13 @@ $landing-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .0
         & svg
             display: block
             width: 100%
-            fill: var(--secondary-color)
+            fill: var(--text-strong, var(--secondary-color))
     &__title
         max-width: 40rem
         margin: 0 auto 1rem
         font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem)
         line-height: 1.25
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         &--hero
             max-width: 46rem
             font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem)
@@ -125,9 +129,11 @@ $landing-end: $landing-gap + 1.75rem
         display: block
         width: 2.25rem
         margin: 0 auto
+        & [fill="#1A2D3C"]
+            fill: var(--text-strong, #1A2D3C)
     &__end svg
         width: 1.75rem
-        fill: var(--secondary-color)
+        fill: var(--text-strong, var(--secondary-color))
     // Como en el diseño, puntos sueltos: uno grande a la altura de cada paso y uno pequeño en cada hueco, también
     // entre el cohete y el primer paso y entre el último y la estrella. Las imágenes las da la plantilla con su
     // ruta en static (--landing-dot y --landing-dot-big)
@@ -155,7 +161,7 @@ $landing-end: $landing-gap + 1.75rem
             margin-left: $landing-line * 2 + 1.5rem
             padding: 1rem 1.25rem
             border-radius: 1rem
-            background: white
+            background: var(--surface, white)
             box-shadow: $landing-shadow
             font-size: .95rem
             line-height: 1.5
@@ -175,7 +181,7 @@ $landing-end: $landing-gap + 1.75rem
     margin: 3rem auto 0
     overflow: hidden
     border-radius: 1rem
-    background: white
+    background: var(--surface, white)
     box-shadow: 0 0 0 1px rgba(26, 45, 60, .06), 0 40px 80px -32px rgba(26, 45, 60, .4)
     text-align: left
     font-size: .8125rem
@@ -213,7 +219,7 @@ $landing-end: $landing-gap + 1.75rem
             gap: .625rem
             padding: .4rem .625rem
             border-radius: .5rem
-            color: #6B7280
+            color: var(--text-muted, #6B7280)
             & i
                 width: 1rem
                 text-align: center
@@ -233,7 +239,7 @@ $landing-end: $landing-gap + 1.75rem
         padding: .5rem .75rem
         border: 1px solid #D9D9D9
         border-radius: .5rem
-        background: white
+        background: var(--surface, white)
         color: var(--text-breadcrumb)
     &__button
         padding: .5rem .875rem
@@ -246,7 +252,7 @@ $landing-end: $landing-gap + 1.75rem
     &__books
         padding: 0 1.25rem
         border-radius: .75rem
-        background: white
+        background: var(--surface, white)
     &__book
         display: grid
         grid-template-columns: 3.25rem minmax(0, 1fr) auto
@@ -290,7 +296,7 @@ $landing-end: $landing-gap + 1.75rem
         padding: .2rem .625rem
         border: 1px solid #E5E7EB
         border-radius: 999px
-        color: #6B7280
+        color: var(--text-muted, #6B7280)
         font-size: .75rem
         &--read
             border-color: var(--principal-color)
@@ -308,7 +314,7 @@ $landing-end: $landing-gap + 1.75rem
         margin: 0 auto
         padding: 6.5rem 2.5rem 2.75rem
         border-radius: 1.5rem
-        background: white
+        background: var(--surface, white)
         box-shadow: 0 30px 60px -30px rgba(26, 45, 60, .35)
         text-align: center
     &__emblem

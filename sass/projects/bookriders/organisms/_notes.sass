@@ -10,7 +10,7 @@
 
 .note
     margin-top: 30px
-    background: #fff
+    background: var(--surface, #fff)
     border-radius: 1rem
     padding: 1.9rem
     &--header
@@ -33,10 +33,10 @@
         & p, & li, & blockquote
             font-size: 16px !important
             line-height: 1.8 !important
-            color: var(--secondary-color) !important
+            color: var(--text-strong, var(--secondary-color)) !important
         & h1, h2, h3, h4, h5, h6
             font-family: var(--bold-font), sans-serif
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
         & h3
             font-size: 22px !important
         & h4
@@ -80,9 +80,9 @@
     margin: 1rem auto 3rem
     padding: 2.5rem 3rem
     box-sizing: border-box
-    background: #fff
+    background: var(--surface, #fff)
     border-radius: 1rem
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
     @media (max-width: 600px)
         padding: 1.5rem 1.2rem
     &__header
@@ -95,7 +95,7 @@
             font-family: var(--bold-font), sans-serif
             font-size: 2rem
             line-height: 1.2
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
     &__kicker
         font-family: var(--bold-font), sans-serif
         font-size: .8rem
@@ -115,7 +115,7 @@
         height: 40px
         border: 1px solid var(--border)
         border-radius: 10px
-        color: var(--secondary-color)
+        color: var(--text-strong, var(--secondary-color))
         transition: border-color .2s, color .2s
         &:hover
             border-color: var(--principal-color)
@@ -126,7 +126,7 @@
         align-items: center
         gap: .5rem
         font-size: .95rem
-        color: #55505A
+        color: var(--text-muted, #55505A)
         & > span
             margin-right: .5rem
         & i
@@ -148,7 +148,7 @@
             border-left: 3px solid var(--principal-color)
             border-radius: 0 8px 8px 0
             background: var(--background-input)
-            color: #55505A
+            color: var(--text-muted, #55505A)
             & p
                 margin: 0
         & h1, & h2, & h3, & h4, & h5, & h6
@@ -186,10 +186,10 @@
     align-items: center
     gap: .6rem
     padding: .7rem .8rem
-    background: #fff
+    background: var(--surface, #fff)
     border: 1px solid var(--border)
     border-radius: 10px
-    color: var(--secondary-color) !important
+    color: var(--text-strong, var(--secondary-color)) !important
     text-decoration: none !important
     transition: border-color .2s, box-shadow .2s
     &:hover
@@ -214,7 +214,7 @@
             color: #185FA5
         &--md
             background: #F4F4F2
-            color: var(--secondary-color)
+            color: var(--text-strong, var(--secondary-color))
         &--cornell
             background: #E1F5EE
             color: #0F6E56
