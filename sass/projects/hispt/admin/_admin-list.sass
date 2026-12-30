@@ -1,0 +1,303 @@
+// Listados del admin de HISPT: buscador, filtros desplegables, acciones, tabla y paginación.
+// Los !important pisan los de admin.css (select y .paginator), que es común a BookRiders y Dumasoft
+
+@use '../settings/variables' as *
+
+$control: 2.5rem
+
+.hispt-toolbar
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: .75rem 1.5rem
+    margin-bottom: 1.25rem
+    // Modelo sin buscador ni filtros
+    &:not(:has(*))
+        display: none
+
+.hispt-search-form
+    display: flex
+    flex: 1 1 18rem
+    flex-wrap: wrap
+    max-width: 28rem
+    & #searchbar
+        flex: 1
+        min-width: 0
+        height: $control
+        padding: 0 .875rem
+        border: 1px solid $black
+        border-right: 0
+        border-radius: 0
+        background: white
+        color: $black
+        font-family: $sans
+        font-size: 1rem
+        box-sizing: border-box
+        appearance: none
+        &:focus
+            outline: 1px solid $granate
+    & button
+        height: $control
+        padding: 0 1.25rem
+        border: 0
+        background: $black
+        color: white
+        font-family: $sans
+        font-size: .8125rem
+        font-weight: 700
+        letter-spacing: .1em
+        text-transform: uppercase
+        cursor: pointer
+        &:hover, &:focus-visible
+            background: $granate
+    & .help
+        flex-basis: 100%
+        margin: .375rem 0 0
+
+.hispt-admin .hispt-filters
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: .5rem
+    & a.hispt-filters__clear
+        padding: .5rem
+        color: $granate
+        font-size: .9375rem
+        text-underline-offset: 3px
+
+.hispt-admin .hispt-filter
+    position: relative
+    & summary
+        display: flex
+        align-items: center
+        gap: .25rem
+        height: $control
+        padding: 0 .875rem
+        border: 1px solid $rule
+        background: white
+        color: $black
+        font-size: .9375rem
+        list-style: none
+        white-space: nowrap
+        box-sizing: border-box
+        cursor: pointer
+        &::-webkit-details-marker
+            display: none
+        &::after
+            content: ''
+            width: .375rem
+            height: .375rem
+            margin: -.25rem 0 0 .5rem
+            border: solid currentColor
+            border-width: 0 2px 2px 0
+            transform: rotate(45deg)
+        &:hover
+            border-color: $black
+        &:focus-visible
+            outline: 2px solid $granate
+            outline-offset: 2px
+    &[open] summary, &.is-active summary
+        border-color: $black
+    &.is-active summary
+        color: $granate
+    & ul
+        position: absolute
+        top: calc(100% + 4px)
+        left: 0
+        z-index: 10
+        min-width: 100%
+        max-width: min(20rem, 85vw)
+        max-height: 20rem
+        margin: 0 !important
+        padding: .375rem 0 !important
+        overflow-y: auto
+        border: 1px solid $black
+        background: white
+        box-sizing: border-box
+    & li
+        list-style: none
+    & a:link, & a:visited
+        display: block
+        padding: .4375rem .875rem
+        color: $ink
+        font-size: .9375rem
+        text-decoration: none
+        white-space: nowrap
+        &:hover, &:focus-visible
+            background: $paper
+            color: $granate
+        &[aria-current]
+            color: $granate
+            font-weight: 700
+
+.hispt-admin .hispt-empty
+    margin: 0
+    padding: 2rem 0 !important
+    border-top: 1px solid $rule
+    color: $muted
+    font-family: $serif
+    font-size: 1.125rem
+    font-style: italic
+
+.hispt-admin #changelist
+    display: block
+    & .changelist-form-container > div
+        min-width: 0
+        max-width: 100%
+    & .actions
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        gap: .5rem .75rem
+        margin: 0
+        padding: 0 0 .75rem
+        background: none
+        color: $muted
+        font-size: .875rem
+        & label
+            display: flex
+            align-items: center
+            gap: .75rem
+            margin: 0
+        & select
+            width: auto
+            min-width: 14rem
+            height: $control !important
+            margin: 0
+            padding: 0 2.25rem 0 .75rem !important
+            border-color: $rule !important
+            border-radius: 0 !important
+            background-color: white
+            background-size: 18px
+            font-family: $sans
+            font-size: .9375rem !important
+        & .button
+            height: $control
+            margin: 0
+            padding: 0 1rem
+            background: $black
+            color: white
+            &:hover, &:focus-visible
+                background: $granate
+        & span.all, & span.action-counter, & span.clear, & span.question
+            margin: 0
+            font-size: .875rem
+    // Los botones de guardar y aplicar no llevan la sombra ni el degradado de Django
+    & .button, & input[type=submit]
+        border: 0
+        box-shadow: none
+
+    & .results
+        overflow-x: auto
+    & #result_list
+        border: 0
+        & thead th
+            padding: 0 !important
+            background: none
+            & .text
+                padding: 0
+            & .text a, & .text span
+                display: block
+                padding: .625rem .75rem
+                color: $muted
+                font-size: .8125rem
+                font-weight: 600
+                letter-spacing: 0
+                text-transform: none
+                white-space: nowrap
+            & .text a:hover
+                background: none
+                color: $granate
+            // Con sitio a la derecha para las flechas y el número de orden
+            &.sorted .text a
+                padding-right: 3rem
+                color: $black
+        // tofe2.css pinta las filas alternas con !important
+        & tr
+            background: none !important
+        & tbody tr
+            &:hover, &.selected, &:has(.action-select:checked)
+                background: $paper !important
+        & tbody th, & tbody td
+            padding: .6875rem .75rem
+            font-size: .9375rem
+            line-height: 1.4
+            vertical-align: middle
+        & tbody th
+            font-weight: 600
+        & .action-checkbox-column, & .action-checkbox
+            width: 1.5rem
+            padding-left: .25rem
+            & .text span
+                padding: 0
+        & input[type=checkbox]
+            width: 1rem
+            height: 1rem
+            margin: 0
+            accent-color: $granate
+            vertical-align: middle
+
+    // Django 6 lo mete en .changelist-footer y con una lista; Django 4, suelto en un párrafo
+    & .changelist-footer
+        padding: 0
+        border: 0
+    & .paginator
+        justify-content: flex-start
+        flex-wrap: wrap
+        gap: .375rem
+        margin: 1.25rem 0 0
+        padding: 0 !important
+        color: $muted
+        font-size: .9375rem
+        & ul
+            display: flex
+            flex-wrap: wrap
+            gap: .375rem
+            margin-right: .5rem !important
+        & li
+            list-style: none
+        & a, & .this-page
+            display: grid
+            place-content: center
+            min-width: 2.25rem
+            width: auto
+            height: 2.25rem
+            margin: 0
+            padding: 0 .5rem !important
+            border: 1px solid $rule
+            border-radius: 0
+            background: white
+            color: $black
+            font-size: .9375rem
+            font-weight: 600
+            text-decoration: none
+            box-sizing: border-box
+        & a:hover
+            border-color: $granate
+            background: white
+            color: $granate
+        // La página actual: Django 4 la marca con la clase y Django 6, con aria-current
+        & .this-page, & a[aria-current]
+            border-color: $black
+            background: $black
+            color: white
+
+@media screen and (max-width: $mobile)
+    .hispt-search-form
+        max-width: none
+    .hispt-admin .hispt-filters
+        width: 100%
+
+// Lo que conviene mirar en un listado (los accesos fallidos de la auditoría)
+.hispt-admin .hispt-warning
+    color: $granate
+    font-weight: 600
+
+// Visor de logs (logvisor): sus propias variables, con los colores y las esquinas rectas de HISPT
+.hispt-admin .logvisor
+    --logvisor-radius: 0
+    --logvisor-all: #{$black}
+    --logvisor-critical: #{$granate}
+    --logvisor-border: #{$black}
+    --logvisor-hairline: #{$rule}
+    --logvisor-surface: #{$paper}

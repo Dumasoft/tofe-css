@@ -1,0 +1,20 @@
+// Estilo de las etiquetas sin clase: fondo y texto de la página, enlaces y tablas
+html, body
+    background-color: var(--background-web)
+    color: var(--color-web-text)
+
+a
+    color: var(--link-normal)
+    transition: color 200ms linear
+    &:hover, &:focus
+        color: var(--link-normal-hover)
+
+#header
+    background: var(--principal-color)
+
+table
+    width: 100%
+    & th, & td
+        border: 1px solid #ddd
+    & thead
+        background: #cccccc

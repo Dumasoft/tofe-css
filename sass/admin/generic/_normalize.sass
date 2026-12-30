@@ -1,20 +1,8 @@
-@font-face
-    font-family: "nunito-regular"
-    src: url("../fonts/NunitoSans-Regular.ttf")
-
-@font-face
-    font-family: "nunito-bold"
-    src: url("../fonts/NunitoSans-Bold.ttf")
-
-@font-face
-    font-family: "Nasalization"
-    src: url("../fonts/nasalization.ttf")
-
 html, body
     font-family: var(--regular-font), sans-serif
 h1
     font-size: 35px
-    color: var(--secondary-color)
+    color: var(--text-strong, var(--secondary-color))
 h2
     font-size: 24px !important
 p
@@ -28,10 +16,11 @@ span
     &.date, &.language
         color: var(--principal-color)
 
+// Django 6 pone el nombre de un campo de varias casillas en un legend en vez de en un label
 .module
-    & label
+    & label, & .book-field > legend
         font-size: 24px
-        color: black
+        color: var(--text-strong, black)
         margin-bottom: .5rem
         font-family: var(--bold-font), sans-serif
         &.required
@@ -42,16 +31,16 @@ span
 a.btn--primary
     color: #fff
 a:hover.btn--primary
-    color: #373a36
-#branding h1, #branding h1 a:link, #branding h1 a:visited
+    color: var(--text-strong, #373a36)
+#branding h1 a:link, #branding h1 a:visited
     color: #fff
 #branding h1, #branding h1 a:hover
-    color: #373a36
+    color: var(--text-strong, #373a36)
 #header a:link, #header a:visited
     color: #fff
     text-decoration: none
 #header a:hover
-    color: #373a36
+    color: var(--text-strong, #373a36)
 #user-tools a
     border: none
 div.breadcrumbs

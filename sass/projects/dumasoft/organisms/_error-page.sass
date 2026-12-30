@@ -1,0 +1,25 @@
+// Páginas de error
+.blinking-cursor
+    font-weight: 100
+    font-size: 30px
+    color: var(--principal-color)
+    animation: 1s blink step-end infinite
+
+@keyframes blink
+    from, to
+        color: rgba(0, 0, 0, 0)
+    50%
+        color: var(--principal-color)
+
+.error--info
+    display: grid
+    justify-content: center
+    align-content: center
+.logo--error
+    width: 450px
+.logo--simbol
+    fill: var(--principal-color)
+.logo--text
+    font-family: "NasalizationRg-Regular", "Nasalization", sans-serif
+    font-size: 646.023px
+    fill: var(--color-web-text)

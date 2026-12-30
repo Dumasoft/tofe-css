@@ -1,0 +1,56 @@
+// Colores y fuentes del tema de BookRiders
+@use '../../../tofe/tools/mixins' as *
+
+html
+    &:root
+        --text-breadcrumb: #9E989D
+        --red: #FC5656
+        --red-duma: #F8485E
+        --background-web: #F4F4F4
+        --background-modal: rgba(0, 0, 0, 0.4)
+        --background-presentation-grid: #1A2D3C
+        --principal-color: #59C2B5
+        --secondary-color: #1A2D3C
+        --principal-color-modal: white
+        --color-title-modal: #1A2D3C
+        --color-web-text: #373A36
+        --link-normal: #373A36
+        --link-normal-hover: #59C2B5
+        --link-menu-hover: #373A36
+        --boton-close-modal: #373A36
+        --simbol-menu: #373A36
+        --menu-dark: #373A36
+        --dark-secondary-color: #1A2D3C
+        --dark-primary-color: #59C2B5
+        --border: #CCCCCC
+        --regular-font: 'nunito-regular'
+        --bold-font: 'nunito-bold'
+        --background-input: #f4f4f4
+        --fontawesome-font: 'Font Awesome 7 Pro'
+        --yellow-pastel: #FADEA0
+        --blue-button: #349BE8
+        --gray-button: #9E989D
+        // Tema oscuro: solo lo que cambia
+        &.dark-theme
+            +dark-base
+            // Las usa el CSS del admin de Django
+            --body-bg: #1F2529
+            --body-fg: #F2F4F5
+            --darkened-bg: #2C3338
+            --background-web: #15191C
+            --background-input: #2C3338
+            --border: #434B51
+            --principal-color-modal: #1F2529
+            --color-title-modal: #F2F4F5
+            --boton-close-modal: white
+            // Solo existen en oscuro: en claro cada estilo usa el valor de reserva de su var()
+            --surface: #1F2529
+            --surface-soft: #2C3338
+            --text-strong: #F2F4F5
+            --text-muted: #B4BBC0
+            --background-modal: rgba(255, 255, 255, 0.4)
+            --background-presentation-grid: #1e201d
+            --color-web-text: white
+            --link-normal: white
+            --link-menu-hover: #F8485E
+            --simbol-menu: #F8485E

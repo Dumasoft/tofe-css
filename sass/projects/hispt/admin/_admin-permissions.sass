@@ -1,0 +1,91 @@
+// Permisos y grupos del admin de HISPT. La tabla (.permissions) y las casillas (.book-options) son las de tofe/,
+// comunes a BookRiders y Dumasoft: aquí solo se les pone la letra, los colores y las esquinas rectas de HISPT
+
+@use '../settings/variables' as *
+
+.hispt-admin .permissions
+    width: 100%
+    & .permissions__app
+        border-color: #8C8C8C
+        border-radius: 0
+    & .permissions__title
+        background: $paper
+        color: $black
+        font-family: $sans
+        font-weight: 600
+        &::after
+            color: $granate
+        &:hover
+            color: $granate
+        &:focus-visible
+            outline: 2px solid $granate
+            outline-offset: -2px
+    & .permissions__count
+        color: $muted
+        font-family: $sans
+        font-weight: 400
+    & .permissions__table
+        margin: 0
+        & th, & td
+            border-top-color: $rule
+            font-family: $sans
+        & tbody th
+            color: $ink
+            font-weight: 400
+        & input[type=checkbox]
+            margin: 0 auto !important
+
+.hispt-admin div.book-options
+    margin: 0
+    border-color: #8C8C8C
+    border-radius: 0
+    & > div + div
+        border-top-color: $rule
+    & label
+        color: $ink
+        font-family: $sans
+        font-size: 1rem
+        font-weight: 400
+    // Sin grupos todavía: sin la caja vacía
+    &:not(:has(label))
+        display: none
+
+// Portada de una sección: sus modelos, cada uno con su acceso para añadir
+.hispt-admin .hispt-models
+    max-width: 64rem
+    margin: 0
+    padding: 0
+    list-style: none
+    & li
+        display: flex
+        align-items: center
+        justify-content: space-between
+        gap: 1rem
+        margin: 0
+        border-bottom: 1px solid $rule
+        list-style: none
+    & a
+        display: flex
+        align-items: center
+        gap: .875rem
+        padding: 1rem 0
+        color: $black
+        text-decoration: none
+        &:hover
+            color: $granate
+        &:focus-visible
+            outline: 2px solid $granate
+            outline-offset: 2px
+    & li > a:first-child
+        flex: 1
+        font-size: 1.125rem
+        font-weight: 600
+    & i, & svg
+        width: 1.25rem
+        color: $muted
+        text-align: center
+    & .hispt-models__add
+        font-size: .75rem
+        font-weight: 700
+        letter-spacing: .1em
+        text-transform: uppercase

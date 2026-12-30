@@ -1,39 +1,76 @@
+// Perfil y verificación en dos pasos, comunes a BookRiders y Dumasoft
 .profile
-    & .fa-infinity
-        color: var(--principal-color)
+    // Icono de los datos: un cuadrado redondeado con el tono de la marca y el icono a dos colores. Con .profile
+    // delante para que no lo pisen el ancho y la altura de línea de Font Awesome, que se carga después
+    .profile &--icon
+        display: grid
+        flex: none
+        place-items: center
+        width: 2.5rem
+        height: 2.5rem
+        border-radius: .75rem
+        background: color-mix(in srgb, var(--principal-color) 14%, white)
+        font-size: 1.05rem
+        line-height: 1
     &--icon
-        background: var(--secondary-color)
-        color: white
-        padding: 10px
-        width: 20px
-        text-align: center
-    &--info
-        margin-bottom: 10px
-        display: grid
-        grid-gap: 1rem
-        grid-template-columns: 40px calc(100% - 40px - 1rem)
+        --fa-primary-color: var(--text-strong, var(--secondary-color))
+        --fa-secondary-color: var(--principal-color)
+        --fa-secondary-opacity: 1
+    // Estado de la verificación en dos pasos: gris si está desactivada, con el tono de la marca si está activada
+    &--status
+        display: flex
         align-items: center
-        font-weight: 100
-    &--content
+        gap: 1rem
+        margin: 1rem 0 1.5rem
+        padding: 1rem 1.25rem
+        border-radius: 12px
+        // El gris de los campos y no el fondo de la web: en Dumasoft el fondo es blanco (en BookRiders son iguales)
+        background: var(--background-input)
+        & .profile--icon
+            background: var(--surface, white)
+            --fa-primary-color: var(--text-breadcrumb)
+            --fa-secondary-color: var(--text-breadcrumb)
+            --fa-secondary-opacity: .4
+        & p
+            margin: 0
+            line-height: 1.5
+        & strong
+            display: block
+            color: var(--text-strong, var(--secondary-color))
+        &--on
+            background: color-mix(in srgb, var(--principal-color) 12%, white)
+            & .profile--icon
+                --fa-primary-color: var(--text-strong, var(--secondary-color))
+                --fa-secondary-color: var(--principal-color)
+                --fa-secondary-opacity: 1
+    & .library--header
+        align-items: center
+    &--qr
+        display: inline-block
+        padding: 1rem
+        border: 1px solid var(--border)
+        border-radius: 12px
+        background: var(--surface, white)
+        & svg
+            display: block
+            width: 200px
+            height: 200px
+    &--secret
+        padding: .2rem .5rem
+        border-radius: 8px
+        background: var(--background-input)
+        word-break: break-all
+    &--codes
         display: grid
-        grid-template-columns: 300px calc(100% - 300px)
-    .profile--header
-        padding: 0 0 30px 0
-
-.image-profile
-    display: block
-    text-align: left
-    & img
-        width: 280px
-        height: 280px
-        object-fit: cover
-        object-position: center center
-
-.upload-file-label
-    width: 280px
-    box-sizing: border-box
-
-.button-upload-image
-    width: 280px
-    & .btn
-        width: 280px
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr))
+        gap: .8rem
+        margin: 1rem 0 2rem
+        & code
+            padding: .8rem 1rem
+            border: 1px solid var(--border)
+            border-radius: 8px
+            background: var(--background-input)
+            font-family: monospace
+            font-size: 1rem
+            letter-spacing: .1em
+            text-align: center

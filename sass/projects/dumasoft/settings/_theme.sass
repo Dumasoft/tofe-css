@@ -1,0 +1,62 @@
+// Colores y fuentes del tema de Dumasoft
+@use '../../../tofe/tools/mixins' as *
+
+html
+    &:root
+        --text-breadcrumb: #9E989D
+        --red: #FC5656
+        --red-duma: #F8485E
+        --background-web: white
+        --background-modal: rgba(0, 0, 0, 0.4)
+        --background-presentation-grid: white
+        --background-presentation-app: #F9F5F1
+        --border-presentation-grid: #d3d4d2
+        --border-footer: #444444
+        --principal-color: #F8485E
+        --secondary-color: #1A2D3C
+        --principal-color-modal: #F8485E
+        --color-title-modal: white
+        --color-web-text: #373A36
+        --link-normal: #373A36
+        --link-normal-hover: #F8485E
+        --link-menu-hover: #373A36
+        --boton-close-modal: #373A36
+        --simbol-menu: #373A36
+        --menu-dark: #373A36
+        --dark-secondary-color: #1a1c1a
+        --dark-primary-color: #be3744
+        --border: #CCCCCC
+        --secondary-font: 'Sora'
+        --regular-font: 'Inter'
+        --bold-font: 'Sora'
+        --background-input: #f4f4f4
+        --fontawesome-font: 'Font Awesome 7 Pro'
+        --blue-button: #349BE8
+        --gray-button: #9E989D
+        // Tema oscuro: solo lo que cambia
+        &.dark-theme
+            +dark-base
+            // Las usa el CSS del admin de Django
+            --body-bg: #2A2D29
+            --body-fg: #F3F4F2
+            --darkened-bg: #373A36
+            --background-input: #373A36
+            --border: #4C504A
+            // Solo existen en oscuro: en claro cada estilo usa el valor de reserva de su var()
+            --background-menu: #373A36
+            --background-login: #1e201d
+            --text-error: #FF8A8A
+            --surface: #2A2D29
+            --surface-soft: #373A36
+            --border-soft: #42463F
+            --text-strong: #F3F4F2
+            --text-muted: #B7BBB3
+            --background-web: #1e201d
+            --background-modal: rgba(255, 255, 255, 0.4)
+            --background-presentation-grid: #1e201d
+            --background-presentation-app: #373A36
+            --border-presentation-grid: #373A36
+            --color-web-text: white
+            --link-normal: white
+            --link-menu-hover: #F8485E
+            --simbol-menu: #F8485E

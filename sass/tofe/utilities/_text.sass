@@ -1,0 +1,23 @@
+.text-right
+  text-align: right
+.text-left
+  text-align: left
+.text-center
+  text-align: center
+.text-justify
+  text-align: justify
+.text-lowercase
+    text-transform: lowercase
+
+.divider
+    &--line
+        display: flex
+        align-items: center
+        text-align: center
+        gap: 1rem
+        color: var(--text-muted, #777)
+        &::before, &::after
+            content: ""
+            flex: 1
+            height: 1px
+            background-color: #ddd

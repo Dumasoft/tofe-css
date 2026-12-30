@@ -1,0 +1,166 @@
+// Página de contacto de Dumasoft. Usa la cabecera del catálogo (catalog__hero) y añade sus clases
+// con el prefijo contact-page / contact-form, así no cambia el .contact que usan otros proyectos.
+
+$contact-border: var(--border-soft, #E5E7EB)
+$contact-muted: var(--text-muted, #6B7280)
+$contact-soft: var(--surface-soft, #F7F7F8)
+$contact-error: var(--text-error, #DC2626)
+$contact-shadow: 0 1px 2px rgba(26, 45, 60, .06), 0 8px 24px rgba(26, 45, 60, .08)
+$contact-tablet: 64rem
+
+.contact-page
+    &__body
+        display: grid
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr)
+        gap: 3rem
+        align-items: start
+        padding-bottom: 5rem
+    &__channels
+        display: grid
+        gap: 1rem
+        margin: 0 0 2rem
+        padding: 0
+        list-style: none
+        & li
+            display: flex
+            align-items: center
+            gap: 1rem
+            padding: 1.25rem
+            border: 1px solid $contact-border
+            border-radius: 1rem
+            background: var(--surface, white)
+        & a, & span:not([class])
+            color: var(--text-strong, var(--secondary-color))
+            font-size: 1.0625rem
+            text-decoration: none
+            overflow-wrap: anywhere
+        & a:hover
+            color: var(--principal-color)
+    &__label
+        display: block
+        margin-bottom: .125rem
+        color: $contact-muted
+        font-size: .8125rem
+    &__privacy
+        display: flex
+        gap: .625rem
+        margin: 0
+        color: $contact-muted
+        font-size: .875rem
+        line-height: 1.6
+        & i
+            margin-top: .25rem
+            color: var(--principal-color)
+        & a
+            color: var(--principal-color)
+    &__card
+        padding: 2.5rem
+        border: 1px solid $contact-border
+        border-radius: 1.5rem
+        background: var(--surface, white)
+        box-shadow: $contact-shadow
+    &__sent
+        padding: 2rem 0
+        text-align: center
+        & h2
+            margin: 0 0 .75rem
+            font-size: 1.75rem
+        & p
+            margin: 0 0 1.5rem
+            color: $contact-muted
+            line-height: 1.6
+    &__sent-icon
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        width: 4rem
+        height: 4rem
+        margin-bottom: 1.25rem
+        border-radius: 50%
+        background: color-mix(in srgb, var(--principal-color) 12%, var(--surface, white))
+        color: var(--principal-color)
+        font-size: 1.75rem
+    &__again
+        display: inline-flex
+        align-items: center
+        gap: .375rem
+        color: var(--principal-color)
+        font-family: var(--bold-font), sans-serif
+        font-size: .875rem
+        text-decoration: none
+
+.contact-form
+    display: grid
+    gap: 1.25rem
+    & h2
+        margin: 0
+        font-size: 1.5rem
+    & .btn
+        justify-self: start
+        height: 2.75rem
+    &__row
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        align-items: start
+        gap: 1.25rem
+    &__field
+        display: grid
+        gap: .5rem
+        & label
+            color: var(--text-strong, var(--secondary-color))
+            font-family: var(--bold-font), sans-serif
+            font-size: .875rem
+        & input, & textarea
+            box-sizing: border-box
+            width: 100%
+            padding: .75rem 1rem
+            border: 1px solid $contact-border
+            border-radius: .75rem
+            background: $contact-soft
+            color: var(--text-strong, var(--secondary-color))
+            font: inherit
+            font-size: 1rem
+            outline: 0
+            transition: border-color .2s, box-shadow .2s, background .2s
+            &:focus
+                border-color: var(--principal-color)
+                background: var(--surface, white)
+                box-shadow: 0 0 0 4px color-mix(in srgb, var(--principal-color) 15%, transparent)
+        & textarea
+            min-height: 10rem
+            resize: vertical
+        &--error
+            & input, & textarea
+                border-color: $contact-error
+    &__error
+        margin: 0
+        color: $contact-error
+        font-size: .8125rem
+    &__alert
+        display: flex
+        gap: .625rem
+        padding: .875rem 1rem
+        border-radius: .75rem
+        background: color-mix(in srgb, $contact-error 8%, var(--surface, white))
+        color: $contact-error
+        font-size: .9375rem
+        & i
+            margin-top: .2rem
+    // Campo trampa para bots: fuera de la vista sin usar display: none (algunos bots lo detectan)
+    &__trap
+        position: absolute
+        left: -10000px
+        width: 1px
+        height: 1px
+        overflow: hidden
+
+@media screen and (max-width: $contact-tablet)
+    .contact-page__body
+        grid-template-columns: minmax(0, 1fr)
+        gap: 2rem
+
+@media screen and (max-width: 47.5rem)
+    .contact-page__card
+        padding: 1.5rem
+    .contact-form__row
+        grid-template-columns: minmax(0, 1fr)

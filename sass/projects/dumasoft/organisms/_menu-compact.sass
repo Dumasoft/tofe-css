@@ -1,0 +1,218 @@
+// Cabecera compacta de Dumasoft: barra más baja, logo y enlaces más pequeños y alineados con el contenido
+// (.o-container). Clase propia para que la cabecera de BookRiders y HISPT no cambie.
+.menu.menu--compact
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1.5rem
+    height: 3.5rem
+    padding: 0 max(1rem, calc((100% - 1140px) / 2 + 1rem))
+    & .logo
+        display: flex
+        align-items: center
+        & svg
+            width: 9.5rem
+            height: auto
+            padding: 0
+    & .menu--desktop
+        align-items: center
+        gap: .25rem
+        margin: 0 0 0 auto
+        & li
+            height: auto
+    & .menu--desktop a
+        padding: .4375rem .875rem
+        border-radius: 999px
+        color: #fff
+        font-size: .9375rem
+        line-height: 1.2
+        text-decoration: none
+        transition: background-color .15s ease
+        &:hover, &:focus-visible
+            background-color: rgba(255, 255, 255, .16)
+            color: #fff
+        &[aria-current="page"]
+            background-color: rgba(255, 255, 255, .22)
+    & .menu--smarthphone i
+        font-size: 1.25rem
+    @media screen and (max-width: 47.5rem)
+        & .menu--desktop
+            display: none
+
+// Desplegable de móvil a juego con la cabecera compacta de Dumasoft. El JS solo cambia su display
+.menu--movil.menu--movil-compact
+    z-index: 10
+    // El texto de los enlaces queda alineado con el logo (.25rem + .75rem de relleno)
+    padding: .5rem .25rem .75rem
+    border-top: 1px solid rgba(255, 255, 255, .2)
+    box-shadow: 0 8px 16px rgba(26, 45, 60, .12)
+    & ul
+        display: flex
+        flex-direction: column
+        gap: .125rem
+        & li a
+            padding: .625rem .75rem
+            border-radius: .5rem
+            color: #fff
+            font-size: 1rem
+            line-height: 1.25
+            text-decoration: none
+            transition: background-color .15s ease
+            &:hover, &:focus-visible
+                background-color: rgba(255, 255, 255, .16)
+                color: #fff
+            &[aria-current="page"]
+                background-color: rgba(255, 255, 255, .22)
+
+// Cabecera del admin de Dumasoft: la misma barra compacta de la web (.menu--compact: alto, relleno, separación y
+// logo iguales que en la home), con el botón del menú lateral (solo en móvil) y la cuenta a la derecha.
+// Anula el relleno que Django pone a #header.
+#header:has(> .menu--admin-bar)
+    display: block
+    padding: 0
+    background: var(--background-menu, var(--principal-color))
+
+.menu.menu--compact.menu--admin-bar
+    & .menu--admin-toggle
+        display: none
+        padding: .25rem
+        border: 0
+        background: none
+        color: #fff
+        font-size: 1.25rem
+        cursor: pointer
+    // Botón de la cuenta: iniciales y nombre (en móvil solo las iniciales). Del alto y la letra de los enlaces de
+    // la home (.menu--desktop a): 2rem y .9375rem
+    & .account-menu__trigger
+        display: flex
+        align-items: center
+        gap: .5rem
+        height: 2rem
+        margin-left: auto
+        padding: .25rem .75rem .25rem .25rem
+        border: 0
+        border-radius: 999px
+        background: rgba(255, 255, 255, .12)
+        color: #fff
+        font: inherit
+        font-size: .9375rem
+        line-height: 1.2
+        cursor: pointer
+        & .account-menu__avatar
+            width: 1.5rem
+            height: 1.5rem
+            font-size: .6875rem
+        transition: background-color .15s ease
+        &:hover, &:focus-visible
+            background: rgba(255, 255, 255, .22)
+    & .account-menu__chevron
+        font-size: .625rem
+        opacity: .8
+    @media screen and (max-width: 47.5rem)
+        & .menu--admin-toggle
+            display: block
+        // En móvil solo las iniciales: el nombre no cabe
+        & .account-menu__trigger
+            padding: .25rem
+            & .account-menu__name, & .account-menu__chevron
+                display: none
+
+// Menú de la cuenta del admin de Dumasoft (popover que abre .account-menu__trigger): bajo la barra, a la derecha.
+// Con .menu delante: está dentro de la barra y ganan a sus reglas (.menu span, .menu a)
+.menu .account-menu__avatar
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    flex-shrink: 0
+    width: 2rem
+    height: 2rem
+    border-radius: 50%
+    background: #fff
+    color: var(--principal-color)
+    font-family: var(--bold-font), sans-serif
+    font-size: .8125rem
+    letter-spacing: .02em
+    &--large
+        width: 2.75rem
+        height: 2.75rem
+        background: var(--principal-color)
+        color: #fff
+        font-size: 1rem
+
+.menu .account-menu
+    position: fixed
+    // Bajo la barra y alineado con su contenido (el mismo relleno que .menu--compact)
+    inset: 3.75rem max(1rem, calc((100% - 1140px) / 2 + 1rem)) auto auto
+    width: 17.5rem
+    max-width: calc(100vw - 2rem)
+    margin: 0
+    padding: .5rem
+    border: 1px solid var(--border)
+    border-radius: 12px
+    background: var(--surface, #fff)
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .12)
+    color: var(--text-strong, var(--secondary-color))
+    &__header
+        display: flex
+        align-items: center
+        gap: .75rem
+        padding: .75rem .625rem 1rem
+        border-bottom: 1px solid var(--border)
+    &__who
+        display: flex
+        flex-direction: column
+        min-width: 0
+        line-height: 1.3
+        & b
+            font-family: var(--bold-font), sans-serif
+            font-size: .9375rem
+        & > span
+            overflow: hidden
+            text-overflow: ellipsis
+            white-space: nowrap
+            color: var(--text-muted, #888)
+            font-size: .8125rem
+    &__role
+        align-self: flex-start
+        margin-top: .375rem
+        padding: .125rem .5rem
+        border-radius: 999px
+        background: var(--background-input)
+        color: var(--text-strong, var(--secondary-color)) !important
+        font-size: .75rem !important
+    &__items
+        margin: .375rem 0 !important
+        padding: 0 !important
+        list-style: none
+    &__items a, &__logout button
+        display: flex
+        align-items: center
+        gap: .75rem
+        width: 100%
+        padding: .625rem
+        border: 0
+        border-radius: 8px
+        background: none
+        // !important: el admin de Django pinta de blanco los enlaces de la cabecera con #header a:link
+        color: var(--text-strong, var(--secondary-color)) !important
+        font: inherit
+        font-size: .875rem
+        text-align: left
+        text-decoration: none
+        cursor: pointer
+        &:hover, &:focus-visible
+            background: var(--background-input)
+            color: var(--text-strong, var(--secondary-color))
+        & i
+            width: 1.125rem
+            color: var(--text-muted, #888)
+            text-align: center
+        & span
+            color: inherit
+            font-size: inherit
+    &__logout
+        margin: 0
+        padding-top: .375rem
+        border-top: 1px solid var(--border)
+        & button, & button i
+            color: var(--principal-color) !important

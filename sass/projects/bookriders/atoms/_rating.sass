@@ -1,0 +1,26 @@
+.rating
+    margin-top: 18px
+    display: flex
+    gap: 10px
+    & i
+        & svg
+            width: 30px
+            fill: #9E989D
+        &.resalt
+            & svg
+                fill: #59C2B5
+        &.no-resalt
+            & svg
+                fill: var(--text-muted, #1A2D3C)
+    & .resalt
+        & svg
+            fill: #59C2B5
+            width: 18px
+    & .no-resalt
+        & svg
+            fill: var(--text-muted, #1A2D3C)
+            width: 18px
+
+.rating-date
+    display: grid
+    grid-template-columns: 1fr 1fr

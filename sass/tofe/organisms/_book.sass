@@ -1,33 +1,12 @@
-.book
-    &--data
-        display: grid
-        grid-template-columns: 250px 1fr
-        gap: 20px
-        & h1, & h2, & p
-            padding: 0 !important
-            margin: 8px 0 !important
-        & h2
-            color: var(--text-breadcrumb)
-        & .date
-            text-align: left
-            margin: 8px 0 !important
-
-    &--abstract
-        margin-top: 24px
-    &--cover
-        width: 250px
-        height: 350px
-        overflow: hidden
-        & img
-            width: 100%
-            height: 100%
-            object-fit: cover
-
+// Campos de los formularios (.book-field), comunes a BookRiders y Dumasoft
 .book-field
     display: grid
     grid-template-columns: 1fr
     margin-bottom: 1.2rem
     padding-bottom: 1rem
+    & .help
+        margin-top: 10px
+        color: var(--text-strong, black)
     & span
         &.info
             margin-top: 8px
@@ -41,11 +20,11 @@
         font-size: 24px
         width: 100%
         box-sizing: border-box
-        color: black !important
+        color: var(--text-strong, black) !important
         &:focus
             border: 1px solid var(--principal-color) !important
     & input
-        &.vTextField
+        &.vTextField, &[type=password]
             border-radius: 8px
             padding: .6rem 1rem
             background: var(--background-input) !important
@@ -54,74 +33,101 @@
             height: 50px
             width: 100%
             box-sizing: border-box
-            color: black !important
+            color: var(--text-strong, black) !important
             &:focus
                 border: 1px solid var(--principal-color) !important
         &::placeholder
             color: #9E989D !important
             font-weight: 100
-    & .clr-field
-        & input
-            padding: .6rem 1rem
-            background: var(--background-input)
-            border: 1px solid var(--border)
-            font-size: 24px
-            border-right: none
-            border-radius: 8px 0 0 8px
-            width: calc(100% - 50px)
-            color: black
-            &::placeholder
-                color: #9E989D !important
-                font-weight: 100
-        & button
-            width: 50px
-            border-right: 1px solid var(--border)
-            border-top: 1px solid var(--border)
-            border-bottom: 1px solid var(--border)
-            border-top-right-radius: 8px
-            border-bottom-right-radius: 8px
+    & .radiolist label
+        font-size: 16px
+
+.errornote-custom
+    display: flex
+    align-items: flex-start
+    gap: 10px
+    padding: 12px 16px
+    border-left: 3px solid #E24B4A
+    background: #FEF2F2
+    margin-bottom: 20px
+    & i
+        font-size: 18px
+        color: #A32D2D
+        margin-top: 2px
+    &__title
+        margin: 0
+        font-size: 14px
+        font-weight: 600
+        color: #791F1F
+    &__subtitle
+        margin: 4px 0 0
+        font-size: 13px
+        color: #A32D2D
+
+body:has(.errornote-custom)
+    & .errornote
+        display: none
+    & ul.errorlist
+        background: none
 
 .book-field
+    & .readonly, & bdi
+        overflow-wrap: anywhere
     &.has-error
         & input
             border: 1px solid red
             &:focus, &:hover
                 outline: none
 
-.book-error
-    & ul
-        &.errorlist
-            margin-top: 6px
-            padding: 0
-            list-style: none
-            color: #d63638
+.book-line--inline
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 0 1rem
+    & > .book-field__label
+        flex-basis: 100%
+    & > .book-field
+        flex: 1 1 7rem
+        min-width: 0
+        &:has(.book-check)
+            flex: 0 0 auto
 
-.book
-    &-row
-        display: grid
-        padding: 1rem
-        border-bottom: 1px solid var(--border)
-        grid-template-columns: 1fr auto
-        align-items: center
-        grid-gap: 1rem
-        & h1
-            font-size: 1.5rem
-            font-weight: 700
-            color: #1A2D3C
-            margin: 0 0 1rem 0
-        & h2
-            font-size: 1.25rem
-            font-weight: 400
-            color: #9e989d
-            background: none !important
-            padding: 0
-    &-clasification
-        & i
-            font-size: 3rem
-
-
-.edit--form
+.book-check
     display: flex
     align-items: center
-    justify-content: right
-    font-size: 28px
+    gap: .6rem
+    & .vCheckboxLabel
+        margin: 0
+        font-size: 16px
+        font-weight: 500
+        color: var(--text-strong, var(--secondary-color))
+        cursor: pointer
+
+div.book-options
+    flex: 1
+    margin-right: .625rem
+    border: 1px solid var(--border)
+    border-radius: 8px
+    background: var(--surface, white)
+    & > div + div
+        border-top: 1px solid var(--border)
+    & label
+        display: flex
+        align-items: center
+        gap: .75rem
+        margin: 0
+        padding: .75rem 1rem
+        cursor: pointer
+        font-family: var(--regular-font), sans-serif
+        font-size: .875rem
+        color: var(--text-strong, var(--secondary-color))
+    & input
+        width: 1.1rem
+        height: 1.1rem
+        margin: 0
+        accent-color: var(--principal-color)
+        cursor: pointer
+
+@media screen and (max-width: 47.5rem)
+    .book-line--inline > .book-field:has(.flatpickr)
+        flex-basis: 100%
