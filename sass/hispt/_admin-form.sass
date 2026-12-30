@@ -1,0 +1,587 @@
+// Formularios del admin de HISPT: campos, desplegables, bloques repetibles (inlines), errores y botones de guardar.
+// Los !important pisan los de admin.css (_form, _select2, _inline), que es común a BookRiders y Dumasoft
+
+@use 'variables' as *
+
+$control: 2.75rem
+
+=field
+    width: 100%
+    min-height: $control
+    margin: 0 !important
+    padding: .5rem .75rem !important
+    border: 1px solid #8C8C8C !important
+    border-radius: 0 !important
+    background-color: white !important
+    color: $black !important
+    font-family: $sans
+    font-size: 1rem !important
+    line-height: 1.4
+    box-sizing: border-box
+    &:focus
+        border-color: $granate !important
+        outline: 1px solid $granate
+
+.hispt-admin.change-form, .hispt-admin.change-list #changelist-form .results, .hispt-admin .aligned
+    & input[type=text], & input[type=password], & input[type=email], & input[type=url], & input[type=number],
+    & input[type=tel], & input[type=date], & input[type=time], & .vTextField, & textarea, & select
+        +field
+    & select
+        height: $control !important
+        padding-right: 2.5rem !important
+        background-size: 20px
+    & select[multiple]
+        height: auto !important
+        min-height: 10rem
+        background-image: none
+    & textarea
+        width: 100% !important
+        max-width: 100%
+        height: 9rem
+        min-height: 7rem
+        resize: vertical
+    & input[type=file]
+        max-width: 100%
+        font-family: $sans
+
+.hispt-admin.change-form
+    & #content-main > form
+        max-width: 64rem
+    & fieldset.module
+        margin: 0 0 2.5rem
+        padding: 0
+        border: 0
+
+    // Una fila con varios campos: columnas iguales que se apilan si no caben
+    & .form-row
+        padding: 1rem 0 0 !important
+        border: 0
+        overflow: visible
+        // En móvil Django la hace rejilla y Django 4, además, da a los campos el ancho de la pantalla
+        &:not(.form-multiline, .hidden)
+            display: block !important
+        & > div, & .fieldBox
+            width: auto
+            max-width: 100%
+    & #content-main .hidden
+        display: none !important
+    & .form-multiline
+        display: grid !important
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr))
+        gap: 1rem 1.5rem
+        align-items: start
+        & > div
+            min-width: 0
+    & .form-row > .form-multiline
+        padding: 0 !important
+    & .fieldBox
+        width: auto
+        margin: 0 !important
+        padding: 0 !important
+        border: 0 !important
+    // Cada campo: el nombre, el control y debajo la ayuda (Django 6 la pone antes del control)
+    & .flex-container:not(.form-multiline)
+        display: flex !important
+        flex-direction: column
+        align-items: stretch
+        gap: .375rem
+        & > .help, & > .errorlist
+            order: 3
+    & .form-row label
+        float: none
+        width: auto !important
+        min-width: 0
+        padding: 0 !important
+        line-height: 1.4
+        &.required::after
+            font-size: inherit
+            vertical-align: baseline
+    // Django 6 agrupa los campos compuestos (fecha y hora, permisos) en un fieldset con su legend
+    & .form-row fieldset
+        min-width: 0
+        margin: 0
+        padding: 0
+        border: 0
+        & > legend
+            float: none
+            margin: 0 0 .375rem
+            padding: 0
+            color: $black
+            font-family: $sans
+            font-size: .875rem
+            font-weight: 600
+            line-height: 1.4
+            &.required::after
+                content: ' *'
+                color: $granate
+    & .help, & .form-row div.help
+        margin: .25rem 0 0 !important
+        padding: 0 !important
+        color: $muted
+        font-size: .875rem
+        line-height: 1.4
+        & li
+            font-size: inherit !important
+    // Contraseña: el resumen de cómo se guarda y, debajo, el botón para cambiarla
+    & .readonly:has(> p > .button), & div:has(> p > a.button)
+        & p
+            margin: 0 0 .75rem
+        & .button
+            display: inline-block
+            padding: .625rem 1rem
+    & div.readonly
+        padding: .5rem 0
+        color: $black
+        font-size: 1rem
+        overflow-wrap: anywhere
+        & ul
+            margin: 0 0 0 1rem !important
+
+    // Casillas: el nombre al lado
+    // (en una fila con más campos, Django 4 no les pone la clase checkbox-row)
+    & .checkbox-row, & .flex-container.fieldBox:has(> input[type=checkbox])
+        flex-direction: row !important
+        flex-wrap: wrap
+        align-items: center !important
+        justify-content: flex-start
+        & > input, & > label
+            flex: none
+        & .checkbox
+            display: flex
+            align-items: center
+            gap: .5rem
+        & .help
+            flex-basis: 100%
+    // Se usa la casilla del navegador: fuera la que tofe2.css dibuja con el label
+    & input[type=checkbox] + label::before, & input[type=checkbox] + label::after
+        content: none !important
+    & fieldset input[type=checkbox]
+        display: inline-block !important
+        width: 1.125rem
+        height: 1.125rem
+        min-height: 0
+        margin: 0 !important
+        accent-color: $granate
+        & + label
+            font-size: 1rem !important
+
+    // Campo relacionado: el desplegable y, a su derecha, los botones de crear, cambiar, borrar y ver
+    & .related-widget-wrapper
+        display: flex
+        flex-wrap: nowrap
+        align-items: flex-start
+        float: none
+        width: 100%
+        gap: .375rem
+        overflow: visible
+        & > select, & > .select2-container
+            flex: 1 1 0 !important
+            width: auto !important
+            min-width: 0
+            margin: 0 !important
+        & img
+            display: block
+            width: 1rem
+            height: 1rem
+    & .related-widget-wrapper-link
+        flex-shrink: 0
+        width: $control
+        height: $control
+        margin: 0
+        border: 1px solid $rule !important
+        border-radius: 0
+        background: white
+        box-sizing: border-box
+        &:hover
+            border-color: $black !important
+        // Django los deja sin enlace hasta que se elige algo
+        &:not([href])
+            display: none
+
+    // Fecha y hora: el campo y el botón de su selector, en una sola caja
+    & .flatpickr
+        display: flex
+        width: 100%
+        gap: 0
+        & input
+            flex: 1
+            min-width: 0
+        & a
+            display: grid
+            flex: 0 0 $control
+            place-content: center
+            height: $control
+            margin: 0
+            border: 1px solid #8C8C8C
+            border-left: 0
+            background: $paper
+            color: $black
+            box-sizing: border-box
+            cursor: pointer
+            &:hover
+                color: $granate
+            & i
+                font-size: 1rem
+        // En el móvil flatpickr pone el campo nativo, que ya trae su icono
+        &:has(.flatpickr-mobile) a
+            display: none
+
+    // Permisos y grupos: dos listas con las flechas en medio
+    & .related-widget-wrapper > .selector
+        flex: 1
+        min-width: 0
+    // Django 4 pone el botón de añadir antes que las listas, que llevan order: 1
+    & .related-widget-wrapper:has(> .selector) > a
+        order: 2
+    & .selector
+        display: flex
+        gap: 0 .625rem
+        float: none
+        width: 100%
+        // Django 4 las titula con un h2 y no con un label
+        & h2
+            margin: 0
+            padding: .625rem .75rem !important
+            border: 1px solid #8C8C8C
+            border-bottom: 0
+            background: $paper !important
+            color: $black
+            font-size: .875rem !important
+            letter-spacing: 0
+            text-transform: none
+        & .selector-available, & .selector-chosen
+            flex: 1 1 0
+            float: none
+            width: auto
+            min-width: 0
+        & .selector-available-title, & .selector-chosen-title
+            padding: .625rem .75rem
+            border: 1px solid #8C8C8C
+            border-bottom: 0
+            border-radius: 0
+            background: $paper
+            color: $black
+            & label
+                color: $black !important
+            & .helptext
+                margin: .125rem 0 0
+                padding: 0
+                color: $muted
+                font-size: .8125rem
+        & .selector-filter
+            display: flex
+            align-items: center
+            gap: .5rem
+            padding: .5rem
+            border: 1px solid #8C8C8C
+            border-width: 0 1px
+            & label
+                flex-shrink: 0
+                margin: 0 !important
+            & input
+                min-height: 2.25rem
+        & select[multiple]
+            height: 14rem !important
+            border-radius: 0
+        & ul.selector-chooser
+            align-self: center
+            float: none
+            margin: 0
+            border-radius: 0
+            background: none
+
+    & .select2-container .select2-selection--single, & .select2-container .select2-selection--multiple
+        min-height: $control !important
+        height: auto !important
+        border: 1px solid #8C8C8C !important
+        border-radius: 0 !important
+        background: white !important
+        font-size: 1rem !important
+    & .select2-container--focus, & .select2-container--open
+        & .select2-selection--single, & .select2-selection--multiple
+            border-color: $granate !important
+    & .select2-selection--single
+        & .select2-selection__rendered
+            padding: 0 2.5rem 0 .75rem !important
+            line-height: calc(#{$control} - 2px) !important
+        & .select2-selection__arrow
+            height: calc(#{$control} - 2px) !important
+            &::after
+                font-size: .875rem !important
+                font-weight: 900
+    & .select2-selection--multiple
+        padding: .375rem .5rem !important
+        & .select2-selection__rendered
+            display: flex !important
+            flex-wrap: wrap
+            gap: .375rem
+        & .select2-selection__choice
+            margin: 0 !important
+            border: 1px solid $black !important
+            border-radius: 0 !important
+            background: white !important
+            color: $black
+        & .select2-selection__choice__remove
+            color: $granate !important
+        & .select2-search--inline .select2-search__field
+            width: 100%
+            min-height: 0
+            margin: 0 !important
+            padding: .25rem 0 !important
+            border: 0 !important
+            outline: 0
+
+    // Bloques repetibles
+    & .inline-group
+        margin: 0 0 2.5rem !important
+        & h2.inline-heading, & h2
+            padding: .625rem 0 !important
+            border-bottom: 1px solid $black !important
+            color: $black !important
+            font-size: .875rem !important
+            letter-spacing: .1em
+            text-transform: uppercase
+        & .add-row
+            padding: .875rem 0 0 !important
+            & a
+                color: $granate !important
+        & tr.add-row td
+            border: 0
+    & .inline-group .inline-related:not(.tabular)
+        margin: 1rem 0 0
+        border: 1px solid $rule
+        border-radius: 0
+        & h3
+            border-bottom: 1px solid $rule
+            border-radius: 0
+            background: $paper !important
+            color: $black
+            & b
+                color: $muted
+        & h3 .delete
+            display: flex
+            align-items: center
+            gap: .5rem
+            & input[type=checkbox]
+                position: static
+                opacity: 1
+            & label
+                color: $granate !important
+        // Los campos en columnas, como en el resto del formulario
+        & .form-row.form-multiline, & .form-row > .form-multiline
+            display: grid !important
+            gap: 1rem 1.5rem
+        & .form-row
+            padding: 1rem 0 0 !important
+        & .form-row .fieldBox
+            flex: none
+        & fieldset.module
+            margin: 0
+    & .inline-group .tabular
+        & .wrapper
+            border: 0
+            border-radius: 0
+        & tr, & tr.add-row td
+            background: none !important
+        & th
+            background: none
+            color: $muted
+            letter-spacing: 0
+            text-transform: none
+        & fieldset.module
+            margin: 0
+
+    // Botones: siempre a mano al pie de la pantalla
+    & .submit-row
+        position: sticky
+        bottom: 0
+        z-index: 5
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        gap: .75rem
+        margin: 0
+        padding: 1rem 0
+        border: 0
+        border-top: 1px solid $black
+        border-radius: 0
+        background: white
+        & input, & a
+            height: auto
+            margin: 0
+            padding: .75rem 1.25rem !important
+            border: 1px solid $black
+            border-radius: 0
+            background: white
+            color: $black !important
+            line-height: 1.2
+            text-decoration: none
+            box-sizing: border-box
+            &:hover, &:focus-visible
+                background: $black
+                color: white !important
+        & input.default
+            border-color: $granate
+            background: $granate
+            color: white !important
+            &:hover, &:focus-visible
+                border-color: $granate-dark
+                background: $granate-dark
+        & a.deletelink, & a.closelink
+            font-size: .8125rem
+            font-weight: 700
+            letter-spacing: .1em
+            text-transform: uppercase
+        & a.deletelink
+            margin-left: auto
+            border-color: transparent
+            color: $granate !important
+            &:hover, &:focus-visible
+                border-color: $granate
+                background: $granate
+                color: white !important
+
+// Lista que abre un campo con buscador: select2 la cuelga del body
+.hispt-admin > .select2-container
+    & .select2-search--dropdown, & .select2-results__options
+        border-color: $black !important
+    & .select2-search__field
+        font-family: $sans
+        font-size: 1rem
+
+// Editor de Markdown (librería editormd), que llevan todos los textarea
+.hispt-admin .editormd
+    --editormd-primary: #{$granate}
+    --editormd-text: #{$black}
+    --editormd-border: #{$rule}
+    --editormd-background: #{$paper}
+    --editormd-quiet: #{$muted}
+    width: 100%
+    border-color: #8C8C8C
+    border-radius: 0
+    box-sizing: border-box
+    & .editormd--toolbar
+        padding: .25rem .375rem !important
+        & a
+            border-radius: 0
+    & .editormd--toolbar ~ textarea
+        min-height: 12rem !important
+        height: 12rem
+        border: 0 !important
+        border-radius: 0 !important
+        outline: 0
+    & .editormd--preview
+        min-height: 12rem
+        border-radius: 0
+        color: $black
+        text-align: left
+    & .editormd--color-dropdown, & .editormd--color-remove, & .editormd--color-swatch
+        border-radius: 0
+.hispt-admin.change-form .errors .editormd
+    border: 2px solid $granate
+
+// Calendario y reloj: flatpickr los cuelga del body y los campos del admin les cambiaban el mes y el año
+.hispt-admin .flatpickr-calendar
+    border: 1px solid $black
+    border-radius: 0
+    box-shadow: none
+    font-family: $sans
+    & .flatpickr-monthDropdown-months, & input.numInput
+        width: auto
+        height: auto !important
+        min-height: 0
+        padding: 0 0 0 .5ch !important
+        border: 0 !important
+        background: none !important
+        font-size: inherit !important
+        outline: 0
+    & .numInputWrapper input.numInput
+        width: 100%
+    & .flatpickr-day.selected, & .flatpickr-day.selected:hover
+        border-color: $granate
+        background: $granate
+        color: white
+    & .flatpickr-day.today:not(.selected)
+        border-color: $granate
+
+// Errores
+.hispt-admin
+    & .errornote
+        margin: 0 0 1.5rem
+        padding: .875rem 1rem !important
+        border: 0 !important
+        border-left: 4px solid $granate !important
+        border-radius: 0
+        background: #FBEFF1 !important
+        color: $granate-dark !important
+        font-size: 1rem
+        font-weight: 600
+    & ul.errorlist
+        margin: 0 !important
+        padding: 0 !important
+        & li
+            color: $granate
+            font-size: .875rem
+            font-weight: 600
+            list-style: none
+    &.change-form .errors input, &.change-form .errors select, &.change-form .errors textarea,
+    &.change-form .errors .select2-container .select2-selection, &.change-list .results td:has(.errorlist) input
+        border: 2px solid $granate !important
+
+// Confirmar borrado
+.hispt-admin.delete-confirmation, .hispt-admin.delete-selected-confirmation
+    & #content > p, & #content li
+        font-size: 1rem
+        line-height: 1.6
+    & #content form > div
+        display: flex
+        flex-wrap: wrap
+        gap: .75rem
+        margin-top: 1.5rem
+    & #content form input[type=submit], & #content form a.button
+        height: auto
+        margin: 0
+        padding: .75rem 1.25rem
+        border: 1px solid $granate
+        background: $granate
+        color: white
+        line-height: 1.2
+        box-sizing: border-box
+    & #content form a.button
+        border-color: $black
+        background: white
+        color: $black
+        &:hover
+            background: $paper
+
+@media screen and (max-width: $mobile)
+    .hispt-admin.change-form .submit-row
+        // En móvil taparía medio formulario
+        position: static
+        & input, & a
+            width: 100%
+            text-align: center
+        & a.deletelink
+            margin-left: 0
+
+// Confirmar un borrado: los dos botones iguales a los de guardar
+.hispt-admin.delete-confirmation, .hispt-admin.delete-selected-confirmation
+    & #content form > div
+        display: flex
+        flex-wrap: wrap
+        gap: .75rem
+        margin-top: 2rem
+    & #content form input[type=submit], & #content form .cancel-link
+        height: auto
+        margin: 0
+        padding: .875rem 1.25rem !important
+        border: 1px solid $granate !important
+        border-radius: 0 !important
+        line-height: 1.2
+        box-sizing: border-box
+    & #content form .cancel-link
+        border-color: $black !important
+        background: white !important
+        color: $black !important
+        &:hover
+            color: $granate !important

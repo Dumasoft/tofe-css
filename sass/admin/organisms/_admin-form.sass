@@ -1,0 +1,107 @@
+// Campos de los formularios del admin de Dumasoft (admin/change_form.html). Todo va dentro de .admin-form, que solo
+// pone esa plantilla, para no cambiar los formularios de los demás proyectos
+
+$field-height: 50px
+$field-button: 42px
+
+.admin-form
+    // Los campos de una misma línea se alinean por su etiqueta; una casilla suelta, por el centro
+    & .book-line--inline
+        align-items: flex-start
+        & > .book-field:has(.book-check)
+            align-self: center
+
+    // Desplegable con sus botones (añadir, editar) siempre en la misma línea: Django los baja en pantallas medianas
+    & .related-widget-wrapper
+        flex-wrap: nowrap
+        gap: .5rem
+        & .select2-container
+            min-width: 0
+            margin-right: 0
+        & .related-widget-wrapper-link
+            flex-shrink: 0
+            box-sizing: border-box
+            width: $field-height
+            height: $field-height
+            margin: 0
+
+    // Desplegable de varias opciones (etiquetas): con caja, como los demás campos
+    & .select2-container .select2-selection--multiple
+        display: flex
+        align-items: center
+        min-height: $field-height !important
+        padding: .375rem .75rem !important
+        border: 1px solid var(--border) !important
+        border-radius: 8px !important
+        background: var(--background-input) !important
+        font-size: 16px !important
+
+    // Fecha u hora: el campo y el botón de su selector forman una sola caja
+    & .flatpickr
+        grid-template-columns: minmax(0, 1fr) $field-button
+        gap: 0
+        & .flatpickr-input
+            width: 100%
+            height: $field-height
+            margin: 0
+            padding: .6rem .75rem !important
+            border-right: none !important
+            border-radius: 8px 0 0 8px
+            font-size: 16px
+            &:focus
+                border-color: var(--principal-color) !important
+        & .input-button
+            display: flex
+            align-items: center
+            justify-content: center
+            box-sizing: border-box
+            height: $field-height
+            border: 1px solid var(--border)
+            border-radius: 0 8px 8px 0
+            background: var(--background-input)
+            color: var(--secondary-color)
+            cursor: pointer
+            &:hover, &:focus-visible
+                color: var(--principal-color)
+            &:focus-visible
+                outline: 2px solid var(--principal-color)
+                outline-offset: 2px
+        & i, & svg
+            font-size: 1.125rem
+        // En el móvil flatpickr pone el campo nativo, que ya trae su icono
+        &:has(.flatpickr-mobile)
+            grid-template-columns: minmax(0, 1fr)
+            & .flatpickr-input
+                border-right: 1px solid var(--border) !important
+                border-radius: 8px
+            & .input-button
+                display: none
+    & .has-error .flatpickr-input
+        border-color: red !important
+
+    // Fecha y hora juntas, con más sitio para la fecha
+    & .book-datetime
+        display: grid
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr)
+        gap: .5rem
+        max-width: 32rem
+
+    // En el móvil el desplegable con sus botones necesita toda la línea
+    @media screen and (max-width: 47.5rem)
+        & .book-line--inline > .book-field:has(.related-widget-wrapper)
+            flex-basis: 100%
+
+// Formulario de tareas: etiquetas más pequeñas que el título de su grupo
+.model-task .admin-form
+    & .book-field > label, & .book-field > legend
+        font-size: 1rem
+    & .book-field
+        margin-bottom: .5rem
+
+// Mes del calendario: los select del admin miden 50px de alto y aquí salía cortado
+body:has(.admin-form) .flatpickr-calendar .flatpickr-monthDropdown-months
+    height: auto !important
+    padding: 0 0 0 .5ch !important
+    border: none !important
+    background: none
+    font-size: inherit !important
