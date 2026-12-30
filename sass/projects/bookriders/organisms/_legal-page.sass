@@ -1,0 +1,44 @@
+// Páginas legales del pie (privacidad, aviso legal y cookies): enlaces a las tres y una tarjeta con el texto
+.legal-page
+    &__nav
+        display: flex
+        justify-content: center
+        gap: .25rem
+        margin-bottom: 1.5rem
+        & a
+            padding: .5rem 1rem
+            border-radius: 999px
+            color: var(--secondary-color)
+            font-size: .875rem
+            text-decoration: none
+            &:hover
+                background: #E9EAEB
+            &[aria-current="page"]
+                background: var(--secondary-color)
+                color: white
+    &__card
+        padding: 3rem
+        border: 1px solid #E5E7EB
+        border-radius: 1.5rem
+        background: white
+        font-size: .9375rem
+        line-height: 1.7
+        & h1
+            margin: 0
+            font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem)
+            line-height: 1.2
+        & h2
+            margin: 2.25rem 0 .75rem
+            font-size: 1.125rem
+        & p, & ul
+            margin: 0 0 1rem
+        & ul
+            padding-left: 1.25rem
+            & li + li
+                margin-top: .5rem
+        & a
+            color: var(--principal-color)
+
+@media screen and (max-width: 47.5rem)
+    .legal-page__card
+        padding: 1.75rem 1.25rem

@@ -1,141 +1,8 @@
-@use '../settings/variables'
-
-$footer-dumasoft-gutter: 2.25rem
-
 .footer
     font-weight: 200
     font-size: .8rem
     & span
         display: block
-    &--dumasoft
-        padding: 3rem 0 1.6rem
-        background-color: var(--secondary-color)
-        & .social
-            font-size: 32px
-        & svg
-            width: 150px
-            & .simbol--dog
-                fill: var(--principal-color)
-            & .simbol--soft
-                fill: var(--principal-color)
-            & .simbol--duma
-                fill: white
-        & a, & p, & h1, & span
-            color: white !important
-        & i
-            color: var(--principal-color) !important
-        & .footer--sections, & .sub--footer
-            box-sizing: border-box
-            width: 100%
-            max-width: variables.$max-width-container
-            margin: 0 auto
-            padding-left: $footer-dumasoft-gutter
-            padding-right: $footer-dumasoft-gutter
-        & .footer--sections
-            display: grid
-            grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr))
-            gap: 3rem
-            align-items: start
-            margin-bottom: 25px
-            padding-bottom: 25px
-            border-bottom: 1px solid var(--border-footer)
-            & .footer--section
-                & h1
-                    margin: 0 0 15px
-                    font-size: 16px
-                & p
-                    font-size: 14px
-                    font-weight: 100
-                    font-family: var(--regular-font), sans-serif
-                    line-height: 20px
-                & ul
-                    list-style: none
-                    padding: 0
-                    margin: 0
-                    font-size: 14px
-                    line-height: 30px
-                    & li
-                        display: flex
-                        align-items: baseline
-                        gap: 10px
-                    & i
-                        flex: none
-                        width: 1rem
-                        font-size: 16px
-                & > p
-                    max-width: 20rem
-
-    &--hispt
-        padding: 1.6rem 1rem
-        display: grid
-        grid-template-columns: repeat(5,  1fr)
-        background: var(--red-duma)
-        & .copyright
-            color: var(--red-duma)
-        & p
-            font-size: .8rem
-    &--bookriders
-        margin-top: auto
-        font-weight: normal
-        & > svg
-            display: block
-            width: 100%
-            height: auto
-        & .content
-            margin-top: -1px
-            padding: 3.5rem 1.5rem 2rem
-            background-color: var(--secondary-color)
-            color: rgba(255, 255, 255, .7)
-        & a
-            color: rgba(255, 255, 255, .7)
-            font-size: .875rem
-            text-decoration: none
-            &:hover
-                color: white
-        & .footer--columns
-            display: grid
-            grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr))
-            gap: 2.5rem
-            max-width: 67rem
-            margin: 0 auto
-            padding-bottom: 2.5rem
-            border-bottom: 1px solid rgba(255, 255, 255, .12)
-        & .footer--brand
-            & svg
-                width: 11rem
-                margin-bottom: 1rem
-            & p
-                max-width: 17rem
-                margin: 0
-                font-size: .875rem
-                line-height: 1.6
-        & .footer--column
-            & h2
-                margin: 0 0 1rem
-                color: white
-                font-size: .75rem
-                letter-spacing: .08em
-                text-transform: uppercase
-            & ul
-                display: grid
-                gap: .625rem
-                margin: 0
-                padding: 0
-                list-style: none
-        & .footer--bottom
-            display: flex
-            flex-wrap: wrap
-            justify-content: space-between
-            gap: 1rem
-            max-width: 67rem
-            margin: 0 auto
-            padding-top: 1.5rem
-            font-size: .8125rem
-            & span
-                display: inline
-            & a
-                font-family: var(--bold-font), sans-serif
-                font-size: .8125rem
     &--copyright
         display: grid
         grid-template-columns: 55px 100px
@@ -146,7 +13,6 @@ $footer-dumasoft-gutter: 2.25rem
         &.copyright
             color: var(--red-duma)
 
-
 .sub
     &--footer
         display: flex
@@ -156,12 +22,3 @@ $footer-dumasoft-gutter: 2.25rem
         gap: .5rem 2rem
         & p
             margin: 0
-
-@media screen and (max-width: 47.5rem)
-    .footer--dumasoft
-        .footer--sections
-            grid-template-columns: 1fr
-            gap: 2rem
-        .sub--footer
-            flex-direction: column
-            align-items: flex-start

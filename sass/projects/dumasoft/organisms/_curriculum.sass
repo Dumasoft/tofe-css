@@ -1,3 +1,82 @@
+.progress
+    background: rgba(255, 255, 255, .1)
+    justify-content: flex-start
+    border-radius: 100px
+    align-items: center
+    position: relative
+    padding: 0 5px
+    display: flex
+    height: 20px
+.progress--value
+    border-radius: 100px
+    height: 10px
+    width: 0
+.progress--value.basic
+    animation: basic_progress 3s normal forwards
+    box-shadow: 0 10px 40px -10px var(--pastel-red)
+    background: var(--pastel-red)
+.progress--value.medium
+    animation: basic_medium 3s normal forwards
+    box-shadow: 0 10px 40px -10px var(--pastel-purple)
+    background: var(--pastel-purple)
+.progress--value.expert
+    animation: basic_expert 3s normal forwards
+    box-shadow: 0 10px 40px -10px var(--pastel-blue)
+    background: var(--pastel-blue)
+.progress--value.advanced
+    animation: basic_advanced 3s normal forwards
+    box-shadow: 0 10px 40px -10px var(--pastel-green)
+    background: var(--pastel-green)
+
+@keyframes basic_progress
+    0%
+        width: 0
+    100%
+        width: 25%
+
+@keyframes basic_medium
+    0%
+        width: 0
+    100%
+        width: 50%
+
+@keyframes basic_expert
+    0%
+        width: 0
+    100%
+        width: 75%
+
+@keyframes basic_advanced
+    0%
+        width: 0
+    100%
+        width: 100%
+
+.curriculum
+    display: grid
+    grid-template-columns: 30% 70%
+.curriculum--info, .curriculum--history
+    padding: 10px
+.curriculum--info
+    background-color: #373a36
+    color: #fff
+.curriculum--info p
+    margin: 0 0 5px 0
+    font-size: .7rem
+.curriculum--info .progress
+    margin-bottom: 10px
+.curriculum--history .tags
+    display: flex
+.curriculum--history h4
+    color: var(--principal-color)
+.curriculum--history .projects
+    background-color: #d2e4f9
+    text-align: justify
+    padding: 15px
+    margin: 10px 0
+.curriculum--history .projects ul li
+    margin: 5px 0
+
 .curriculum
     & h1, & h2, & h3, & h4
         font-family: "Source Sans Pro", sans-serif
