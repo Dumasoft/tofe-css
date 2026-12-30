@@ -1,4 +1,6 @@
 // Colores y fuentes del tema de Dumasoft
+@use '../../../tofe/tools/mixins' as *
+
 html
     &:root
         --text-breadcrumb: #9E989D
@@ -14,8 +16,6 @@ html
         --secondary-color: #1A2D3C
         --principal-color-modal: #F8485E
         --color-title-modal: white
-        --background-content-modal: white
-        --color-label-modal: #1A2D3C
         --color-web-text: #373A36
         --link-normal: #373A36
         --link-normal-hover: #F8485E
@@ -35,13 +35,11 @@ html
         --gray-button: #9E989D
         // Tema oscuro: solo lo que cambia
         &.dark-theme
-            // Campos sin estilo propio, calendarios y barras del navegador
-            color-scheme: dark
+            +dark-base
             // Las usa el CSS del admin de Django
             --body-bg: #2A2D29
             --body-fg: #F3F4F2
             --darkened-bg: #373A36
-            --error-fg: #FF8A8A
             --background-input: #373A36
             --border: #4C504A
             // Solo existen en oscuro: en claro cada estilo usa el valor de reserva de su var()
@@ -53,13 +51,8 @@ html
             --border-soft: #42463F
             --text-strong: #F3F4F2
             --text-muted: #B7BBB3
-            --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3Cpath d='M320.3 493.3L534.9 278.7L557.5 256.1L512.2 210.8L489.6 233.4L320.2 402.8L150.8 233.4L128.2 210.8L82.9 256.1L105.5 278.7L297.5 470.7L320.1 493.3z' fill='white'/%3E%3C/svg%3E")
             --background-web: #1e201d
-            --background-content-modal: #2A2D29
-            --color-label-modal: white
             --background-modal: rgba(255, 255, 255, 0.4)
-            // Texto sobre los fondos pastel, que siguen claros en oscuro
-            --text-pastel: #373A36
             --background-presentation-grid: #1e201d
             --background-presentation-app: #373A36
             --border-presentation-grid: #373A36

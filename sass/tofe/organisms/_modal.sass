@@ -8,7 +8,7 @@
     &--header
         background-color: var(--principal-color-modal)
     &--content, &--footer
-        background-color: var(--background-content-modal)
+        background-color: var(--surface, white)
     &--close:hover a, &--close:focus a
         color: var(--boton-close-modal)
 
@@ -83,7 +83,7 @@
             color: var(--text-strong, #000) !important
         & label
             font-size: 24px
-            color: var(--color-label-modal)
+            color: var(--text-strong, var(--secondary-color))
             margin-bottom: .5rem
             font-family: var(--bold-font), sans-serif
             &.required

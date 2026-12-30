@@ -126,6 +126,7 @@ crea HTML con estas clases.
 - El tema de cada proyecto está en `sass/projects/<proyecto>/settings/_theme.sass`. El modo oscuro solo declara lo que cambia.
 - Algunas variables solo existen en oscuro, como `--surface` (fondo de las tarjetas) o `--text-strong` (títulos). Se usan con
   el color claro de reserva: `background: var(--surface, white)`. Así el modo claro no depende de ellas.
+- Lo que es igual en todos los temas oscuros está en el mixin `dark-base`, en `sass/tofe/tools/_mixins.sass`.
 - Los colores comunes a los tres están en `sass/tofe/generic/_color.sass`.
 - Cada proyecto declara solo las fuentes que tiene en su carpeta `recursos/fonts`.
 
