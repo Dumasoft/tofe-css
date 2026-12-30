@@ -1,5 +1,14 @@
 @use '../settings/variables'
 
+.modal
+    &--general
+        background-color: var(--background-web)
+    &--content
+        color: var(--color-web-text)
+    &--header, &--footer
+        background-color: var(--principal-color-modal)
+    &--close:hover a, &--close:focus a
+        color: var(--boton-close-modal)
 
 .modal
     position: fixed
